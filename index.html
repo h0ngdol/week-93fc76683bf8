@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>某一周 · 像素互动故事问卷(试用版)</title>
+<meta name="claude:search" content="以猫猫大学生为主角的像素风互动故事问卷试用版(韧性情境测量)。在汇报名单与组员退出两个场景中选择图片卡片,应答可保存为CSV。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#2a1f3d;--cream:#fff4ec;--acc:#ff9f7a;--bg:#1a1433}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;padding:16px 12px 40px;background:linear-gradient(180deg,#1a1433,#3a2a5f);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--cream)}
+.wrap{width:100%;max-width:560px}.hide{display:none!important}button{font:inherit;cursor:pointer}
+canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid var(--ink);background:#000;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.title{text-align:center;margin:18px 0 6px;font-size:34px;font-weight:900;letter-spacing:2px;text-shadow:3px 3px 0 #ff7f57}
+.sub{text-align:center;color:#d9ccea;font-size:14px;margin:4px 0 14px;line-height:1.6}
+.btn{display:block;width:100%;margin-top:14px;padding:15px;border:4px solid var(--ink);background:var(--acc);color:var(--ink);font-weight:900;font-size:18px;box-shadow:5px 5px 0 rgba(0,0,0,.35);letter-spacing:1px}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.35}}
+.stagebox{position:relative}
+.dlg{margin-top:12px;background:var(--cream);color:var(--ink);border:4px solid var(--ink);padding:16px 14px 14px;min-height:92px;position:relative;box-shadow:5px 5px 0 rgba(0,0,0,.35);cursor:pointer;font-size:18px;font-weight:800;line-height:1.5}
+.who{position:absolute;top:-17px;left:12px;background:var(--acc);border:3px solid var(--ink);padding:1px 10px;font-size:14px}
+.arrow{position:absolute;right:12px;bottom:6px;animation:bl .8s steps(2) infinite}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.card{background:var(--cream);color:var(--ink);border:4px solid var(--ink);padding:5px 5px 8px;font-weight:900;text-align:center;font-size:16px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.card canvas{border:2px solid var(--ink);box-shadow:none;margin-bottom:6px}
+.card:hover{background:#ffe0c4;transform:translateY(-3px)}
+.ask{text-align:center;font-weight:900;margin-top:14px;font-size:17px}
+.rs{border:2px dashed var(--acc);padding:10px;margin-top:16px}.note{font-size:12.5px;color:#d9ccea}
+textarea{width:100%;height:100px;font:12px ui-monospace,monospace;background:#120d26;color:var(--cream);border:2px solid #3d2f63;padding:8px}
+.row{display:flex;gap:8px;margin-top:8px}.row button{flex:1;padding:10px;background:#33285a;color:var(--cream);border:2px solid #3d2f63}
+.linkbtn{background:none;border:0;color:#d9ccea;text-decoration:underline;margin-top:12px}
+.center{text-align:center}
+.phone{position:absolute;right:3%;top:4%;width:50%;height:92%;background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;animation:ringin .5s steps(6) both;overflow:hidden}
+@keyframes ringin{0%{transform:translateX(0)}15%{transform:translateX(-4px)}30%{transform:translateX(4px)}45%{transform:translateX(-4px)}60%{transform:translateX(4px)}100%{transform:none}}
+.ph-h{background:#7a6bb0;color:#fff;font-weight:900;font-size:12.5px;padding:6px 8px;border-bottom:3px solid var(--ink)}
+.ph-b{padding:6px;display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;line-height:1.35;overflow:hidden}
+.bub{background:#e6e9f2;border:2px solid var(--ink);padding:5px 7px;display:flex;gap:6px;align-items:flex-start;animation:pin .35s steps(4) both}
+.bub img{width:26px;height:auto;image-rendering:pixelated;flex:none;border:2px solid var(--ink);background:#d9d3f0}
+.bub small{display:block;font-size:10.5px;opacity:.65}
+.list{background:#fff3b0;border:2px solid var(--ink);padding:5px 7px;animation:pin .35s steps(4) both}
+.list div{padding:1px 0}.list .me{background:#ffb3a1;font-weight:900;border:1px solid var(--ink);padding:1px 4px}
+.crow{display:flex;gap:6px;align-items:center;border:2px solid var(--ink);padding:3px 6px;animation:pin .35s steps(4) both}
+.crow b{flex:none;width:18px;text-align:center}.hot{background:#ffb3a1}
+@keyframes pin{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="intro">
+ <canvas id="c0" width="160" height="96"></canvas>
+ <div class="title">某一周</div>
+ <p class="sub">猫猫大学生的普通一周。<br>请在故事里,选你真正会做的事。<br>没有标准答案 · 约2分钟 · 试用版</p>
+ <button class="btn" id="startBtn"><span class="blink">▶</span> 开始</button>
+ <div class="rs hide" id="rsIntro"><p class="note">연구자 모드 · 응답 <b id="rsCount">0</b>건</p><div class="row"><button id="dlAll">전체 CSV 저장</button><button id="clearAll">비우기</button></div><p class="note" id="rsMsg"></p><details open style="margin-top:10px"><summary class="note">문항 대응표 (연구자용)</summary><table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px" class="note">
+<tr><th align="left">장면</th><th align="left">BRS 문항</th><th align="left">선택 → 점수</th></tr>
+<tr><td>1 월 · 명단·일정표</td><td>2 견디기 힘들다 (−)</td><td>정리=3 / 허둥=2 / 닫음=1</td></tr>
+<tr><td>2 수 · 조원 이탈</td><td>5 별 어려움 없이 헤쳐 나감 (+)</td><td>나눔=3 / 끙끙=2 / 멍=1</td></tr>
+<tr><td>3 목 · 발표 직후 (예정)</td><td>4 평소로 돌아오기 힘들다 (−)</td><td>미제작</td></tr>
+<tr><td>4 금 · 아침 (예정)</td><td>1 금세 털고 일어남 (+)</td><td>미제작</td></tr>
+<tr><td>5 시간 경과 (예정)</td><td>3 회복에 오래 안 걸림 (+)</td><td>미제작</td></tr>
+<tr><td>6 다음 월 · 길 (예정)</td><td>6 회복에 오래 걸림 (−)</td><td>미제작</td></tr></table>
+<p class="note">3점 = 가장 적응적 선택. 문항 방향(−)은 분석 때 이미 "3=회복탄력성 높음"으로 맞춰 둔 값이라 따로 뒤집지 않아요. 카드 순서는 사람마다 섞이고 s1_order·s2_order에 기록돼요.</p></details></div>
+</section>
+
+<section id="play" class="hide">
+ <div class="stagebox"><canvas id="cv" width="160" height="96"></canvas><div id="ph" class="phone hide"></div></div>
+ <div id="dlg" class="dlg"><span class="who" id="who"></span><span id="txt"></span><span class="arrow" id="arw">▼</span></div>
+ <div id="choiceBox" class="hide"><p class="ask">我会…</p><div class="cards" id="cards"></div></div>
+</section>
+
+<section id="end" class="hide">
+ <div class="center"><div class="title">THE END?</div><p class="sub">试用版到这里结束。<br>后续场景确认风格后继续制作。</p><button class="linkbtn" id="again">回到开头</button></div>
+ <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let ctx;
+const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+const spr=(g,pal,x,y,s)=>g.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'&&pal[ch])R(x+i*s,y+j*s,s,s,pal[ch])}));
+const O='#2a1f3d';
+/* ---- 고양이 ---- */
+const CAT=["..oo........oo..",".obbo......obbo.","..obpbooooobpbo..".slice(0,16),"obbbbbbbbbbbbbbo","obbbbbbbbbbbbbbo","obbeebbbbbbeebbo","obbeebbbbbbeebbo","obpbbbllllbbbpbo","obbbblllllllbbbo",".obbbbbbbbbbbbo.","..oooooooooooo..","..osssssssssso..",".osssssssssssso.",".osssssssssssso.",".osssssssssssso.","..obboo..oobbo..","..oooo....oooo.."].map(r=>r.padEnd(16,'.').slice(0,16));
+const CP={o:O,b:'#f2a65a',l:'#ffe0b5',p:'#ff8fa3',e:O,s:'#3fb8a8'};
+function cat(x,y,s,m){
+ spr(CAT,CP,x,y,s);const p=(i,j,c=O)=>R(x+i*s,y+j*s,s,s,c);
+ const brows=()=>{p(2,4);p(3,3);p(4,3);p(13,4);p(12,3);p(11,3)};
+ if(m==='worry'){brows();p(7,8);p(8,8)}
+ else if(m==='sad'){brows();p(3,7,'#6ec1ff');p(3,8,'#6ec1ff');p(6,9);p(7,8);p(8,8);p(9,9)}
+ else if(m==='calm'){p(6,8);p(7,9);p(8,9);p(9,8)}
+ else if(m==='shock'){for(let i=2;i<=5;i++)for(let j=4;j<=6;j++){p(i,j,'#fff');p(i+8,j,'#fff')}p(3,5);p(4,5);p(11,5);p(12,5);p(7,8);p(8,8);p(7,9);p(8,9)}
+ else if(m==='tired'){[3,4,11,12].forEach(i=>{p(i,5,'#f2a65a');p(i,6,'#f2a65a')});p(3,6);p(4,6);p(11,6);p(12,6);p(7,8);p(8,8);p(9,8)}
+ else{p(7,8);p(8,8)}
+}
+/* ---- 배경 ---- */
+function dorm(night,t){
+ R(0,0,160,96,night?'#2b2350':'#f6dcc8');R(0,66,160,30,night?'#3b2f68':'#c9966a');R(0,64,160,3,night?'#1f1840':'#a9774f');
+ for(let i=0;i<8;i++)R(i*22+((i%2)*6),70,1,26,night?'#2b2350':'#b07f56');
+ // 창문
+ R(10,10,36,34,'#fff');R(13,13,30,28,night?'#141032':'#9fd6ff');R(27,13,2,28,'#fff');R(13,26,30,2,'#fff');
+ if(night){[[18,18],[34,20],[20,33],[37,32]].forEach(([x,y],i)=>{if((Math.floor(t*2)+i)%3)R(x,y,2,2,'#fff')});R(34,16,5,5,'#ffe9b0');}
+ else{R(33,15,6,6,'#ffe9b0')}
+ // 책상
+ R(98,56,56,5,'#a56f45');R(102,61,4,22,'#85552f');R(146,61,4,22,'#85552f');
+ R(110,42,26,14,'#4a4560');R(113,45,20,9,night?'#7fbfff':'#cfeaff');
+ R(60,20,20,26,night?'#3b2f68':'#fff0e0');if(night){R(62,22,16,22,'#ffd166')}else{R(62,22,16,22,'#ffc9a8')}
+ if(night)for(let i=0;i<6;i++)R(70-i*6,40,12+i*10,1,'rgba(255,209,102,.05)');
+}
+function phoneBase(x,y,w,h){R(x-3,y-3,w+6,h+6,O);R(x,y,w,h,'#fff')}
+function phoneOv(t){
+ const sh=t<.8?(Math.floor(t*30)%2?1:-1):0,x=96+sh;phoneBase(x,5,52,78);R(x,5,52,9,'#ff9f7a');R(x+4,8,20,3,'#fff');
+ for(let i=0;i<5;i++){if(t<.4+i*.2)continue;const y=18+i*12,hot=i===2;R(x+3,y,46,9,hot?'#fff3b0':'#f1ecf7');R(x+6,y+3,6,3,'#8a8fa3');R(x+16,y+3,hot?10:26,3,hot?'#ef476f':'#cfc6e0');if(hot&&Math.floor(t*3)%2)R(x+42,y+2,4,5,'#ef476f')}
+}
+function calOv(t){
+ phoneBase(80,6,72,76);const D=['#ff7f57','#ffd166','#6ec1ff','#8be0a4','#b8a6f0'];
+ for(let c=0;c<5;c++)R(84+c*13,10,10,3,c===3?'#ef476f':'#cfc6e0');
+ for(let k=0;k<20;k++){if(t<.3+k*.1)continue;const c=k%5,r=(k/5)|0,hot=c===3&&r===0;R(84+c*13,17+r*15,10,12,hot?'#ef476f':['#ffd166','#6ec1ff','#8be0a4','#ff9aa2','#b8a6f0'][(c*3+r*2)%5])}
+}
+const BUN=["..oo..oo..","..ow..ow..","..ow..ow..",".owwwwwwo.","owwwwwwwwo","owewwwwewo","owwwppwwwo",".owwwwwwo.","..oooooo.."];
+function msgOv(t){
+ const sh=t<.8?(Math.floor(t*30)%2?1:-1):0,x=96+sh;phoneBase(x,5,52,78);R(x,5,52,9,'#7a6bb0');R(x+2,15,24,22,'#d9d3f0');spr(BUN,{o:O,w:'#fff',e:O,p:'#ff8fa3'},x+4,18,2);
+ if(t>.5){R(x+4,38,44,26,'#e6e9f2');R(x+8,44,36,3,'#8a8fa3');R(x+8,50,28,3,'#8a8fa3');R(x+8,56,20,3,'#8a8fa3')}
+}
+function scene(c,k,t,mood){
+ ctx=c;const night=k.startsWith('n');dorm(night,t);
+ cat(10,44,3,mood);
+}
+/* ---- 선택 카드 ---- */
+const PROP={
+ m1:c=>{R(30,26,16,4,'#6e6a80');R(30,24,16,2,'#8a86a0')},
+ m2:c=>{[[26,10,-1],[34,16,1],[28,22,0],[38,8,1]].forEach(([x,y],i)=>{R(x,y,10,8,'#fff');R(x+1,y+1,6,1,['#ef476f','#6ec1ff','#8be0a4','#ffd166'][i]);R(x+1,y+4,5,1,'#cfc6e0')});R(40,22,3,3,'#ef476f')},
+ m3:c=>{R(26,6,22,26,'#fff');R(26,6,22,3,O);[0,1,2].forEach(i=>{R(29,13+i*6,4,4,'#8be0a4');R(35,14+i*6,10,2,'#8a8fa3')})},
+ n1:c=>{R(30,12,10,18,'#2b2540');R(31,13,8,14,'#1a1530');R(42,8,2,2,'#8f86c0');R(46,4,3,3,'#8f86c0')},
+ n2:c=>{[[28,24],[36,28],[32,14],[40,20]].forEach(([x,y])=>{R(x,y,6,6,'#d9d3f0');R(x+1,y+1,2,2,'#fff')})},
+ n3:c=>{[['#ffd166',24,8],['#8be0a4',34,6],['#ff9aa2',44,8],['#ffd166',24,20],['#8be0a4',34,22]].forEach(([col,x,y])=>{R(x,y,8,8,col);R(x+1,y+3,6,1,'#fff')});R(44,22,6,3,'#8be0a4');R(46,24,2,3,'#8be0a4')}
+};
+function drawCard(cn,key,mood,night){
+ ctx=cn.getContext('2d');R(0,0,72,40,night?'#2b2350':'#f6dcc8');R(0,33,72,7,night?'#3b2f68':'#c9966a');cat(3,4,2,mood);ctx.save();ctx.translate(14,0);PROP[key]();ctx.restore();
+}
+/* ---- 진행 ---- */
+const BUNURL=(()=>{const c=document.createElement('canvas');c.width=30;c.height=27;const k=ctx;ctx=c.getContext('2d');spr(BUN,{o:O,w:'#fff',e:O,p:'#ff8fa3'},0,0,3);ctx=k;return c.toDataURL()})();
+const bub=(t,from,av)=>`<div class="bub">${av?`<img src="${BUNURL}">`:''}<div>${from?`<small>${from}</small>`:''}${t}</div></div>`;
+const hdr=t=>`<div class="ph-h">${t}</div>`;
+const P={
+ g1:hdr('课程群 (32)')+`<div class="ph-b">${bub('本周汇报名单已发布!请大家务必查看 📢','助教')}</div>`,
+ g2:hdr('课程群 (32)')+`<div class="ph-b">${bub('本周汇报名单已发布!请大家务必查看 📢','助教')}<div class="list"><div>📋 汇报名单</div><div>1. 王○○</div><div>2. 李○○</div><div class="me">3. 我 ◀</div><div>4. 张○○</div></div></div>`,
+ cal:hdr('日程 · 本周')+`<div class="ph-b">${[['一','3节课',0],['二','兼职',0],['三','学习小组',0],['四','汇报!',1],['五','小测·作业',0]].map(([d,t,h],i)=>`<div class="crow ${h?'hot':''}" style="animation-delay:${i*.35}s"><b>${d}</b>${t}</div>`).join('')}</div>`,
+ c1:hdr('组员 🐰')+`<div class="ph-b">${bub('那个…对不起 T_T','组员',1)}</div>`,
+ c2:hdr('组员 🐰')+`<div class="ph-b">${bub('那个…对不起 T_T','组员',1)}${bub('家里临时有事','组员',1)}${bub('这周我可能做不了了…','组员',1)}</div>`
+};
+function setPhone(h){const e=$('ph');if(h===null){e.classList.add('hide');return}e.innerHTML=h;e.classList.remove('hide');e.style.animation='none';void e.offsetWidth;e.style.animation=''}
+const STEPS=[
+ {k:'mphone',mood:'normal',lines:[
+  ['','周一早晨,宿舍。',null],
+  ['我','…还有点困。看看手机吧。'],
+  ['','叮!',P.g1],
+  ['我','汇报名单?是这周吗…',P.g2,'worry'],
+  ['我','咦?第3个… 有我的名字。']]},
+ {k:'mcal',mood:'worry',lines:[
+  ['我','那这周的日程是怎样的呢?',P.cal],
+  ['我','周一上课、周二兼职、周三小组学习、周四汇报、周五小测… 一点空都没有!']]},
+ {choice:0},
+ {k:'nmsg',mood:'normal',lines:[
+  ['','周三晚上。后天就要汇报了。',null],
+  ['我','只要拿到组员那部分,资料就齐了。'],
+  ['','叮!',P.c1],
+  ['组员','家里临时有事…这周我可能做不了了。',P.c2,'shock'],
+  ['我','…什么?!汇报只剩两天了?!']]},
+ {choice:1}
+];
+let S,si=0,mood='normal',skey='mphone',t0=0,raf,typing=null,cur=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),L:['',''],lv:['',''],ord:['',''],rt:['','']});
+function show(id){['intro','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function loop(){const t=(performance.now()-t0)/1000;scene($('cv').getContext('2d'),skey,t,mood);raf=requestAnimationFrame(loop)}
+function say(w,txt,after){
+ $('who').textContent=w;$('who').classList.toggle('hide',!w);$('arw').classList.add('hide');let i=0;clearInterval(typing);$('txt').textContent='';
+ typing=setInterval(()=>{i++;$('txt').textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(typing);typing=null;$('arw').classList.remove('hide')}},28);
+ cur={txt,after};
+}
+$('dlg').onclick=()=>{
+ if(typing){clearInterval(typing);typing=null;$('txt').textContent=cur.txt;$('arw').classList.remove('hide');return}
+ if(cur&&cur.after){const a=cur.after;cur=null;a()}
+};
+function seq(lines,done){let i=0;(function g(){if(i>=lines.length){done();return}const L=lines[i++];if(L[2]!==undefined)setPhone(L[2]);if(L[3])mood=L[3];say(L[0],L[1],g)})()}
+function next(){
+ const s=STEPS[si];
+ if(s.choice!==undefined)return choice(s.choice);
+ skey=s.k;mood=s.mood;t0=performance.now();$('choiceBox').classList.add('hide');$('dlg').classList.remove('hide');
+ seq(s.lines,()=>{si++;next()});
+}
+const SCN=[
+ {keys:['m1','m2','m3'],mood:{1:'sad',2:'worry',3:'calm'},lab:['关掉','乱忙','整理'],night:false,react:{1:[['我','…把日程关掉了。今天不想去想。']],2:[['我','先随便点开几样看看…到底从哪开始呢…']],3:[['我','唉…不过还是先把最急的写下来吧。']]},tail:[['','就这样,周一过去了,时间一天天流逝。',null]]},
+ {keys:['n1','n2','n3'],mood:{1:'sad',2:'tired',3:'calm'},lab:['发呆','纠结','分工'],night:true,react:{1:[['我','…全完了。什么都不想做。']],2:[['我','写了又删,删了又写……到底该怎么回复呢。']],3:[['我','虽然难过…但还是把我的部分和需要求助的部分分一下吧。']]},tail:[['','周三的夜越来越深…']]}
+];
+function choice(n){
+ const c=SCN[n];setPhone(null);$('dlg').classList.add('hide');const ord=shuffle([0,1,2]);S.ord[n]=ord.map(i=>i+1).join('');
+ $('cards').innerHTML=ord.map((o,i)=>`<button class="card" data-o="${o}" data-i="${i}"><canvas width="72" height="40"></canvas>${c.lab[o]}</button>`).join('');
+ const tc=performance.now();
+ [...$('cards').children].forEach(b=>{const o=+b.dataset.o;drawCard(b.querySelector('canvas'),c.keys[o],c.mood[o+1],c.night);b.onclick=()=>{
+  S.rt[n]=Math.round(performance.now()-tc);S.L[n]='ABC'[+b.dataset.i];S.lv[n]=o+1;
+  $('choiceBox').classList.add('hide');$('dlg').classList.remove('hide');mood=c.mood[o+1];
+  seq(c.react[o+1].concat(c.tail),()=>{si++;if(si>=STEPS.length)finish();else next()})}});
+ $('choiceBox').classList.remove('hide');
+}
+$('startBtn').onclick=()=>{S=fresh();si=0;show('play');cancelAnimationFrame(raf);t0=performance.now();loop();next()};
+/* 시작 화면 */
+(function(){const c=$('c0');let a=performance.now();(function f(){const t=(performance.now()-a)/1000;ctx=c.getContext('2d');dorm(true,t);cat(28,44,3,Math.floor(t/2)%2?'calm':'normal');requestAnimationFrame(f)})()})();
+/* ---- 저장 ---- */
+const HEAD=['pid','start_iso','s1_letter','s1_level','s1_order','s1_rt_ms','s2_letter','s2_level','s2_order','s2_rt_ms','total_sec'];
+const row=()=>[S.pid,new Date(S.t0).toISOString(),S.L[0],S.lv[0],S.ord[0],S.rt[0],S.L[1],S.lv[1],S.ord[1],S.rt[1],Math.round((Date.now()-S.t0)/1000)].join(',');
+const loadAll=()=>{try{return JSON.parse(localStorage.getItem('pix_rows')||'[]')}catch(e){return[]}};
+function finish(){cancelAnimationFrame(raf);const r=row();try{const a=loadAll();a.push(r);localStorage.setItem('pix_rows',JSON.stringify(a))}catch(e){}$('csv').value=HEAD.join(',')+'\n'+r;show('end')}
+const syncRs=()=>{const on=location.hash==='#researcher';$('rsIntro').classList.toggle('hide',!on);$('rsEnd').classList.toggle('hide',!on);$('rsCount').textContent=loadAll().length};
+addEventListener('hashchange',syncRs);syncRs();
+async function save(name,text){
+ const m=t=>{$('msg').textContent=t;$('rsMsg').textContent=t};m('');
+ try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:name,data:text});m('저장 요청을 보냈어요.');return}}catch(e){}
+ try{await navigator.clipboard.writeText(text);m('클립보드에 복사했어요. 메모장에 붙여넣어 .csv로 저장하세요.')}catch(e){m('복사에 실패했어요. 상자의 내용을 직접 복사해 주세요.')}
+}
+$('dl').onclick=()=>save('pix_'+S.pid+'.csv','﻿'+$('csv').value);
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('csv').value);$('msg').textContent='복사했어요.'}catch(e){$('csv').select()}};
+$('dlAll').onclick=()=>save('pix_all.csv','﻿'+HEAD.join(',')+'\n'+loadAll().join('\n'));
+$('clearAll').onclick=()=>{try{localStorage.removeItem('pix_rows')}catch(e){}syncRs()};
+$('again').onclick=()=>show('intro');
+</script>
+</body>
+</html>
