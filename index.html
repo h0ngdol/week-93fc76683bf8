@@ -30,6 +30,10 @@ textarea{width:100%;height:100px;font:12px ui-monospace,monospace;background:#12
 .row{display:flex;gap:8px;margin-top:8px}.row button{flex:1;padding:10px;background:#33285a;color:var(--cream);border:2px solid #3d2f63}
 .linkbtn{background:none;border:0;color:#d9ccea;text-decoration:underline;margin-top:12px}
 .center{text-align:center}
+.bq{background:var(--cream);color:var(--ink);border:4px solid var(--ink);padding:10px;margin-top:10px;font-weight:800;font-size:15px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.b5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.b5 button{padding:9px 0;border:3px solid var(--ink);background:#fff;font-weight:900}.b5 button.on{background:var(--acc)}
+.btn:disabled{opacity:.5}
 .phone{position:absolute;right:3%;top:4%;width:50%;height:92%;background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;animation:ringin .5s steps(6) both;overflow:hidden}
 @keyframes ringin{0%{transform:translateX(0)}15%{transform:translateX(-4px)}30%{transform:translateX(4px)}45%{transform:translateX(-4px)}60%{transform:translateX(4px)}100%{transform:none}}
 .ph-h{background:#7a6bb0;color:#fff;font-weight:900;font-size:12.5px;padding:6px 8px;border-bottom:3px solid var(--ink)}
@@ -50,27 +54,34 @@ textarea{width:100%;height:100px;font:12px ui-monospace,monospace;background:#12
 <section id="intro">
  <canvas id="c0" width="160" height="96"></canvas>
  <div class="title">某一周</div>
- <p class="sub">猫猫大学生的普通一周。<br>请在故事里,选你真正会做的事。<br>没有标准答案 · 约2分钟 · 试用版</p>
+ <p class="sub">猫猫大学生的普通一周。<br>请在故事里,选你真正会做的事。<br>没有标准答案 · 约4分钟 · 试用版</p>
  <button class="btn" id="startBtn"><span class="blink">▶</span> 开始</button>
  <div class="rs hide" id="rsIntro"><p class="note">연구자 모드 · 응답 <b id="rsCount">0</b>건</p><div class="row"><button id="dlAll">전체 CSV 저장</button><button id="clearAll">비우기</button></div><p class="note" id="rsMsg"></p><details open style="margin-top:10px"><summary class="note">문항 대응표 (연구자용)</summary><table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px" class="note">
-<tr><th align="left">장면</th><th align="left">BRS 문항</th><th align="left">선택 → 점수</th></tr>
-<tr><td>1 월 · 명단·일정표</td><td>2 견디기 힘들다 (−)</td><td>정리=3 / 허둥=2 / 닫음=1</td></tr>
-<tr><td>2 수 · 조원 이탈</td><td>5 별 어려움 없이 헤쳐 나감 (+)</td><td>나눔=3 / 끙끙=2 / 멍=1</td></tr>
-<tr><td>3 목 · 발표 직후 (예정)</td><td>4 평소로 돌아오기 힘들다 (−)</td><td>미제작</td></tr>
-<tr><td>4 금 · 아침 (예정)</td><td>1 금세 털고 일어남 (+)</td><td>미제작</td></tr>
-<tr><td>5 시간 경과 (예정)</td><td>3 회복에 오래 안 걸림 (+)</td><td>미제작</td></tr>
-<tr><td>6 다음 월 · 길 (예정)</td><td>6 회복에 오래 걸림 (−)</td><td>미제작</td></tr></table>
-<p class="note">3점 = 가장 적응적 선택. 문항 방향(−)은 분석 때 이미 "3=회복탄력성 높음"으로 맞춰 둔 값이라 따로 뒤집지 않아요. 카드 순서는 사람마다 섞이고 s1_order·s2_order에 기록돼요.</p></details></div>
+<tr><th align="left">장면</th><th align="left">BRS 문항</th><th align="left">선택 → 점수 (3=가장 적응적)</th></tr>
+<tr><td>1 월 · 명단·일정표</td><td>2 견디기 힘들다 (−)</td><td>整理=3 / 乱忙=2 / 关掉=1</td></tr>
+<tr><td>2 수 · 조원 이탈</td><td>5 별 어려움 없이 헤쳐 나감 (+)</td><td>分工=3 / 纠结=2 / 发呆=1</td></tr>
+<tr><td>3 목 · 발표 직후 복도</td><td>4 평소로 돌아오기 힘들다 (−)</td><td>继续走=3 / 愣住=2 / 回宿舍=1</td></tr>
+<tr><td>4 금 · 아침</td><td>1 금세 털고 일어남 (+)</td><td>拉窗帘=3 / 发呆=2 / 蒙被子=1</td></tr>
+<tr><td>5 시간 경과</td><td>3 회복에 오래 안 걸림 (+)</td><td>第二天=3 / 三天后=2 / 一周后=1</td></tr>
+<tr><td>6 다음 월 · 길</td><td>6 회복에 오래 걸림 (−)</td><td>一闪而过=3 / 时不时=2 / 挥之不去=1</td></tr></table>
+<p class="note">CSV: s1~s6의 letter(눌린 위치 A/B/C), level(1~3), order(카드 배치, 예: 312=왼쪽부터 3·1·2점 카드), rt_ms. 주소 끝에 <b>?brs=1</b>을 붙이면 마지막에 BRS 원문 6문항(1~5)이 나오고 brs1~6, brs_mean(2·4·6 역채점)이 기록돼요. 타당도 확인용이에요. 연구자 모드는 <b>#researcher</b>.</p></details></div>
 </section>
 
 <section id="play" class="hide">
  <div class="stagebox"><canvas id="cv" width="160" height="96"></canvas><div id="ph" class="phone hide"></div></div>
  <div id="dlg" class="dlg"><span class="who" id="who"></span><span id="txt"></span><span class="arrow" id="arw">▼</span></div>
- <div id="choiceBox" class="hide"><p class="ask">我会…</p><div class="cards" id="cards"></div></div>
+ <div id="choiceBox" class="hide"><p class="ask" id="ask">我会…</p><div class="cards" id="cards"></div></div>
+</section>
+
+<section id="brs" class="hide">
+ <div class="title" style="font-size:22px">最后,请再回答6个问题</div>
+ <p class="sub">请选择最符合你平时情况的数字<br>1 = 完全不符合 … 5 = 完全符合</p>
+ <div id="brsList"></div>
+ <button class="btn" id="brsGo" disabled>完成</button>
 </section>
 
 <section id="end" class="hide">
- <div class="center"><div class="title">THE END?</div><p class="sub">试用版到这里结束。<br>后续场景确认风格后继续制作。</p><button class="linkbtn" id="again">回到开头</button></div>
+ <div class="center"><div class="title">THE END</div><p class="sub">谢谢你陪这只猫度过这一周。<br>感谢参与!</p><button class="linkbtn" id="again">回到开头</button></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
 </section>
 </div>
@@ -123,23 +134,69 @@ function msgOv(t){
  const sh=t<.8?(Math.floor(t*30)%2?1:-1):0,x=96+sh;phoneBase(x,5,52,78);R(x,5,52,9,'#7a6bb0');R(x+2,15,24,22,'#d9d3f0');spr(BUN,{o:O,w:'#fff',e:O,p:'#ff8fa3'},x+4,18,2);
  if(t>.5){R(x+4,38,44,26,'#e6e9f2');R(x+8,44,36,3,'#8a8fa3');R(x+8,50,28,3,'#8a8fa3');R(x+8,56,20,3,'#8a8fa3')}
 }
+const BUNF=(c)=>({o:O,w:c,e:O,p:'#ff8fa3'});
+function classroom(t){
+ R(0,0,160,96,'#e8e2f0');R(0,66,160,30,'#b9a58c');R(0,64,160,3,'#8a7660');
+ R(14,8,132,44,'#8a6340');R(18,12,124,36,'#2f4f46');
+ R(24,16,70,28,'#fff');[[30,34,8,'#6ec1ff'],[42,28,8,'#ffd166'],[54,38,8,'#8be0a4'],[66,30,8,'#ff9aa2']].forEach(([x,y,w,c])=>R(x,y,w,44-y-1,c));
+ R(80,20,10,10,'#ef476f');R(83,22,4,4,'#fff');if(Math.floor(t*2)%2)R(84,27,2,2,'#fff');
+ [[100,62],[120,60],[140,62]].forEach(([x,y],i)=>{R(x,y,14,14,['#7a6bb0','#c9a27a','#5fb3c9'][i]);R(x-2,y-4,18,6,O);R(x-1,y+14,16,4,'#5a4a3a')});
+}
+function hall(t){
+ R(0,0,160,96,'#ddd3ec');R(0,66,160,30,'#b0a090');R(0,64,160,3,'#8d7e6e');
+ for(let i=0;i<4;i++){R(8+i*34,12,22,30,'#fff');R(10+i*34,14,18,26,'#cfeaff');R(18+i*34,14,2,26,'#fff')}
+ R(112,14,34,52,'#8a6340');R(114,16,30,48,'#a97c50');R(138,40,3,5,'#ffd166');R(118,6,22,6,'#fff');R(120,8,18,2,'#ef476f');
+ spr(BUN,BUNF('#c9a27a'),82,44,4);
+}
+function road(t){
+ R(0,0,160,96,'#bfe3ff');R(110,10,18,18,'#ffe9b0');R(0,62,160,34,'#9ad17a');R(0,74,160,12,'#d9c7a0');
+ [[14,30],[56,24],[130,34]].forEach(([x,y])=>{R(x+6,y+22,6,24,'#8a6340');R(x-4,y,26,26,'#4f9a5a');R(x,y-6,18,8,'#4f9a5a')});
+ R(70,56,34,6,'#cfc6e0');R(72,50,30,6,'#e0d9ef');
+}
+function epi(t){
+ R(0,0,160,96,'#ffe3cf');R(0,66,160,30,'#e8cdb4');R(0,64,160,3,'#c9a889');
+ R(14,10,36,34,'#fff');R(17,13,30,28,'#9fd6ff');R(31,13,2,28,'#fff');R(17,26,30,2,'#fff');
+ [[90,14,'#ff9aa2'],[104,10,'#ffd166'],[118,14,'#8be0a4'],[132,10,'#6ec1ff']].forEach(([x,y,c],i)=>{const f=(Math.floor(t*2)+i)%2;R(x,y+f,8,8,c)});
+ spr(BUN,BUNF('#fff'),100,40,4);
+}
 function scene(c,k,t,mood){
- ctx=c;const night=k.startsWith('n');dorm(night,t);
+ ctx=c;
+ if(k==='cpres')classroom(t);else if(k==='hall')hall(t);else if(k==='road')road(t);else if(k==='epi')epi(t);else dorm(k==='nmsg',t);
  cat(10,44,3,mood);
 }
 /* ---- 선택 카드 ---- */
+const cal=n=>c=>{R(26,4,24,28,'#fff');R(26,4,24,5,'#ef476f');for(let i=0;i<8;i++){const x=28+(i%4)*5,y=12+((i/4)|0)*8;R(x,y,4,6,i<n?'#8be0a4':'#e6e9f2')}};
+const bubs=a=>c=>a.forEach(([x,y,r],i)=>{R(x,y,r,r,'#d9d3f0');R(x+1,y+1,Math.max(1,r-4),1,'#fff')});
 const PROP={
- m1:c=>{R(30,26,16,4,'#6e6a80');R(30,24,16,2,'#8a86a0')},
- m2:c=>{[[26,10,-1],[34,16,1],[28,22,0],[38,8,1]].forEach(([x,y],i)=>{R(x,y,10,8,'#fff');R(x+1,y+1,6,1,['#ef476f','#6ec1ff','#8be0a4','#ffd166'][i]);R(x+1,y+4,5,1,'#cfc6e0')});R(40,22,3,3,'#ef476f')},
- m3:c=>{R(26,6,22,26,'#fff');R(26,6,22,3,O);[0,1,2].forEach(i=>{R(29,13+i*6,4,4,'#8be0a4');R(35,14+i*6,10,2,'#8a8fa3')})},
- n1:c=>{R(30,12,10,18,'#2b2540');R(31,13,8,14,'#1a1530');R(42,8,2,2,'#8f86c0');R(46,4,3,3,'#8f86c0')},
- n2:c=>{[[28,24],[36,28],[32,14],[40,20]].forEach(([x,y])=>{R(x,y,6,6,'#d9d3f0');R(x+1,y+1,2,2,'#fff')})},
- n3:c=>{[['#ffd166',24,8],['#8be0a4',34,6],['#ff9aa2',44,8],['#ffd166',24,20],['#8be0a4',34,22]].forEach(([col,x,y])=>{R(x,y,8,8,col);R(x+1,y+3,6,1,'#fff')});R(44,22,6,3,'#8be0a4');R(46,24,2,3,'#8be0a4')}
+ m1:()=>{R(30,26,16,4,'#6e6a80');R(30,24,16,2,'#8a86a0')},
+ m2:()=>{[[26,10],[34,16],[28,22],[38,8]].forEach(([x,y],i)=>{R(x,y,10,8,'#fff');R(x+1,y+1,6,1,['#ef476f','#6ec1ff','#8be0a4','#ffd166'][i]);R(x+1,y+4,5,1,'#cfc6e0')});R(40,22,3,3,'#ef476f')},
+ m3:()=>{R(26,6,22,26,'#fff');R(26,6,22,3,O);[0,1,2].forEach(i=>{R(29,13+i*6,4,4,'#8be0a4');R(35,14+i*6,10,2,'#8a8fa3')})},
+ n1:()=>{R(30,12,10,18,'#2b2540');R(31,13,8,14,'#1a1530');R(42,8,2,2,'#8f86c0');R(46,4,3,3,'#8f86c0')},
+ n2:()=>{[[28,24],[36,28],[32,14],[40,20]].forEach(([x,y])=>{R(x,y,6,6,'#d9d3f0');R(x+1,y+1,2,2,'#fff')})},
+ n3:()=>{[['#ffd166',24,8],['#8be0a4',34,6],['#ff9aa2',44,8],['#ffd166',24,20],['#8be0a4',34,22]].forEach(([col,x,y])=>{R(x,y,8,8,col);R(x+1,y+3,6,1,'#fff')});R(44,22,6,3,'#8be0a4');R(46,24,2,3,'#8be0a4')},
+ h1:()=>{R(24,12,26,4,'#ef476f');R(26,16,22,16,'#ffd2a0');R(34,22,6,10,'#6a4a3a');R(14,10,8,2,O);R(14,10,3,6,O)},
+ h2:()=>{[0,1,2].forEach(i=>R(28+i*7,12,4,4,'#555'));R(36,20,3,8,'#ef476f');R(36,30,3,3,'#ef476f')},
+ h3:()=>{R(32,6,20,26,'#a97c50');R(34,8,16,22,'#c8946a');R(47,18,2,4,'#ffd166');R(18,28,16,2,O);R(32,25,2,8,O);R(34,26,2,6,O);R(36,27,2,4,O)},
+ f1:()=>{R(24,16,28,16,'#8f86c0');R(24,14,28,2,'#b8a6f0');R(26,20,8,2,'#a89fd0')},
+ f2:()=>{R(24,26,30,6,'#8f86c0');R(28,10,3,3,'#8f86c0');R(33,6,4,4,'#8f86c0');R(39,2,5,5,'#8f86c0')},
+ f3:()=>{R(26,4,24,28,'#9fd6ff');R(24,4,6,28,'#ef9a9a');R(46,4,6,28,'#ef9a9a');R(36,10,8,8,'#ffe9b0')},
+ t1:cal(1),t2:cal(3),t3:cal(7),
+ r1:bubs([[26,6,8],[36,10,10],[28,18,8],[40,22,10],[30,28,6],[44,6,6]]),
+ r2:bubs([[28,8,10],[38,18,8],[30,26,6]]),
+ r3:bubs([[32,14,6]])
 };
-function drawCard(cn,key,mood,night){
- ctx=cn.getContext('2d');R(0,0,72,40,night?'#2b2350':'#f6dcc8');R(0,33,72,7,night?'#3b2f68':'#c9966a');cat(3,4,2,mood);ctx.save();ctx.translate(14,0);PROP[key]();ctx.restore();
+function drawCard(cn,key,mood,bg){
+ ctx=cn.getContext('2d');R(0,0,72,40,bg[0]);R(0,33,72,7,bg[1]);cat(3,4,2,mood);ctx.save();ctx.translate(14,0);PROP[key]();ctx.restore();
 }
-/* ---- 진행 ---- */
+const DAY=['#f6dcc8','#c9966a'],NIGHT=['#2b2350','#3b2f68'],CLS=['#e8e2f0','#b0a090'],OUT=['#bfe3ff','#9ad17a'];
+const SCN=[
+ {ask:'我会…',keys:['m1','m2','m3'],mood:{1:'sad',2:'worry',3:'calm'},lab:['关掉','乱忙','整理'],bg:DAY,react:{1:'…把日程关掉了。今天不想去想。',2:'先随便点开几样看看…到底从哪开始呢…',3:'唉…不过还是先把最急的写下来吧。'},tail:[['','就这样,周一过去了,时间一天天流逝。',null]]},
+ {ask:'我会…',keys:['n1','n2','n3'],mood:{1:'sad',2:'tired',3:'calm'},lab:['发呆','纠结','分工'],bg:NIGHT,react:{1:'…全完了。什么都不想做。',2:'写了又删,删了又写……到底该怎么回复呢。',3:'虽然难过…但还是把我的部分和需要求助的部分分一下吧。'},tail:[['','周三的夜越来越深……',null]]},
+ {ask:'我会…',keys:['h1','h2','h3'],mood:{1:'sad',2:'tired',3:'calm'},lab:['回宿舍','愣住','继续走'],bg:CLS,react:{1:'…我转身回宿舍了。今天什么也不想听。',2:'我愣在原地,脑子里还在回放刚才那一幕。',3:'深吸一口气。刚才的事先放一边,先去上课吧。'},tail:[['','就这样,周四结束了。',null]]},
+ {ask:'我会…',keys:['f1','f2','f3'],mood:{1:'sad',2:'tired',3:'calm'},lab:['蒙被子','发呆','拉窗帘'],bg:DAY,react:{1:'…再睡五分钟。不,再睡十分钟。',2:'坐在床边,发了好一会儿呆。',3:'哗——拉开窗帘,阳光照了进来。起来吧。'},tail:[['','周五悄悄地过去了。',null]]},
+ {ask:'我觉得自己是从什么时候开始缓过来的?',keys:['t3','t2','t1'],mood:{1:'tired',2:'normal',3:'calm'},lab:['一周后','三天后','第二天'],bg:DAY,react:{1:'花了一周多,才慢慢走出来。',2:'大概过了三天,才好些。',3:'睡了一觉,第二天就缓过来了。'},tail:[['','转眼,到了下周一。',null]]},
+ {ask:'这时候,脑子里会…',keys:['r1','r2','r3'],mood:{1:'sad',2:'worry',3:'calm'},lab:['挥之不去','时不时','一闪而过'],bg:OUT,react:{1:'怎么也甩不开…一直在想。',2:'时不时还会冒出来,不过还撑得住。',3:'嗯,想起来了一下,然后就过去了。'},tail:[]}
+];
 const BUNURL=(()=>{const c=document.createElement('canvas');c.width=30;c.height=27;const k=ctx;ctx=c.getContext('2d');spr(BUN,{o:O,w:'#fff',e:O,p:'#ff8fa3'},0,0,3);ctx=k;return c.toDataURL()})();
 const bub=(t,from,av)=>`<div class="bub">${av?`<img src="${BUNURL}">`:''}<div>${from?`<small>${from}</small>`:''}${t}</div></div>`;
 const hdr=t=>`<div class="ph-h">${t}</div>`;
@@ -168,12 +225,39 @@ const STEPS=[
   ['','叮!',P.c1],
   ['组员','家里临时有事…这周我可能做不了了。',P.c2,'shock'],
   ['我','…什么?!汇报只剩两天了?!']]},
- {choice:1}
+ {choice:1},
+ {k:'cpres',mood:'normal',lines:[
+  ['','周四,汇报日。教室里坐满了人。',null],
+  ['我','深呼吸……开始吧。'],
+  ['老师','这组数据的来源是什么?请解释一下。'],
+  ['我','……诶,那个……(脑子一片空白)',null,'shock'],
+  ['','汇报结束了。',null,'tired']]},
+ {k:'hall',mood:'tired',lines:[
+  ['','走廊里。朋友追了上来。',null],
+  ['朋友','刚才没事吧?马上还有下一节课,你还去吗?']]},
+ {choice:2},
+ {k:'fwake',mood:'tired',lines:[
+  ['','周五早晨。闹钟响了。',null],
+  ['我','……昨天的事,还在脑子里转。']]},
+ {choice:3},
+ {k:'rtime',mood:'normal',lines:[
+  ['','时间一天一天过去……',null]]},
+ {choice:4},
+ {k:'road',mood:'normal',lines:[
+  ['','下周一,去教室的路上。',null],
+  ['我','咦?怎么突然想起周四的事了……']]},
+ {choice:5},
+ {k:'epi',mood:'calm',lines:[
+  ['','后来才知道——',null],
+  ['老师','那天你们组的汇报,其实评价不错。'],
+  ['组员','对不起…我家人那天住院了。我把我的部分补上了!'],
+  ['我','原来是这样啊……']]}
 ];
+const NS=6;
 let S,si=0,mood='normal',skey='mphone',t0=0,raf,typing=null,cur=null;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),L:['',''],lv:['',''],ord:['',''],rt:['','']});
-function show(id){['intro','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),L:Array(NS).fill(''),lv:Array(NS).fill(''),ord:Array(NS).fill(''),rt:Array(NS).fill(''),brs:[]});
+function show(id){['intro','play','brs','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
 function loop(){const t=(performance.now()-t0)/1000;scene($('cv').getContext('2d'),skey,t,mood);raf=requestAnimationFrame(loop)}
 function say(w,txt,after){
  $('who').textContent=w;$('who').classList.toggle('hide',!w);$('arw').classList.add('hide');let i=0;clearInterval(typing);$('txt').textContent='';
@@ -185,34 +269,39 @@ $('dlg').onclick=()=>{
  if(cur&&cur.after){const a=cur.after;cur=null;a()}
 };
 function seq(lines,done){let i=0;(function g(){if(i>=lines.length){done();return}const L=lines[i++];if(L[2]!==undefined)setPhone(L[2]);if(L[3])mood=L[3];say(L[0],L[1],g)})()}
+function after(){if(new URLSearchParams(location.search).get('brs')==='1'){show('brs');buildBrs()}else finish()}
 function next(){
+ if(si>=STEPS.length){after();return}
  const s=STEPS[si];
  if(s.choice!==undefined)return choice(s.choice);
  skey=s.k;mood=s.mood;t0=performance.now();$('choiceBox').classList.add('hide');$('dlg').classList.remove('hide');
  seq(s.lines,()=>{si++;next()});
 }
-const SCN=[
- {keys:['m1','m2','m3'],mood:{1:'sad',2:'worry',3:'calm'},lab:['关掉','乱忙','整理'],night:false,react:{1:[['我','…把日程关掉了。今天不想去想。']],2:[['我','先随便点开几样看看…到底从哪开始呢…']],3:[['我','唉…不过还是先把最急的写下来吧。']]},tail:[['','就这样,周一过去了,时间一天天流逝。',null]]},
- {keys:['n1','n2','n3'],mood:{1:'sad',2:'tired',3:'calm'},lab:['发呆','纠结','分工'],night:true,react:{1:[['我','…全完了。什么都不想做。']],2:[['我','写了又删,删了又写……到底该怎么回复呢。']],3:[['我','虽然难过…但还是把我的部分和需要求助的部分分一下吧。']]},tail:[['','周三的夜越来越深…']]}
-];
 function choice(n){
  const c=SCN[n];setPhone(null);$('dlg').classList.add('hide');const ord=shuffle([0,1,2]);S.ord[n]=ord.map(i=>i+1).join('');
+ $('ask').textContent=c.ask;
  $('cards').innerHTML=ord.map((o,i)=>`<button class="card" data-o="${o}" data-i="${i}"><canvas width="72" height="40"></canvas>${c.lab[o]}</button>`).join('');
  const tc=performance.now();
- [...$('cards').children].forEach(b=>{const o=+b.dataset.o;drawCard(b.querySelector('canvas'),c.keys[o],c.mood[o+1],c.night);b.onclick=()=>{
+ [...$('cards').children].forEach(b=>{const o=+b.dataset.o;drawCard(b.querySelector('canvas'),c.keys[o],c.mood[o+1],c.bg);b.onclick=()=>{
   S.rt[n]=Math.round(performance.now()-tc);S.L[n]='ABC'[+b.dataset.i];S.lv[n]=o+1;
   $('choiceBox').classList.add('hide');$('dlg').classList.remove('hide');mood=c.mood[o+1];
-  seq(c.react[o+1].concat(c.tail),()=>{si++;if(si>=STEPS.length)finish();else next()})}});
+  seq([['我',c.react[o+1]]].concat(c.tail),()=>{si++;next()})}});
  $('choiceBox').classList.remove('hide');
 }
+/* ---- BRS 원문 (연구자용 ?brs=1) ---- */
+const BRSQ=['我在经历艰难时期后,往往能很快恢复过来。','我很难熬过有压力的事情。','有压力的事情发生后,我不需要很长时间就能恢复。','发生不好的事情时,我很难恢复到原来的状态。','我通常能比较顺利地度过困难时期。','我往往需要很长时间,才能从生活中的挫折里走出来。'];
+function buildBrs(){S.brs=Array(6).fill('');$('brsList').innerHTML=BRSQ.map((q,i)=>`<div class="bq"><p>${i+1}. ${q}</p><div class="b5">${[1,2,3,4,5].map(n=>`<button data-i="${i}" data-n="${n}">${n}</button>`).join('')}</div></div>`).join('');
+ $('brsList').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.brs[i]=+b.dataset.n;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('brsGo').disabled=S.brs.some(v=>v==='')})}
+$('brsGo').onclick=()=>{cancelAnimationFrame(raf);finish()};
 $('startBtn').onclick=()=>{S=fresh();si=0;show('play');cancelAnimationFrame(raf);t0=performance.now();loop();next()};
 /* 시작 화면 */
 (function(){const c=$('c0');let a=performance.now();(function f(){const t=(performance.now()-a)/1000;ctx=c.getContext('2d');dorm(true,t);cat(28,44,3,Math.floor(t/2)%2?'calm':'normal');requestAnimationFrame(f)})()})();
 /* ---- 저장 ---- */
-const HEAD=['pid','start_iso','s1_letter','s1_level','s1_order','s1_rt_ms','s2_letter','s2_level','s2_order','s2_rt_ms','total_sec'];
-const row=()=>[S.pid,new Date(S.t0).toISOString(),S.L[0],S.lv[0],S.ord[0],S.rt[0],S.L[1],S.lv[1],S.ord[1],S.rt[1],Math.round((Date.now()-S.t0)/1000)].join(',');
-const loadAll=()=>{try{return JSON.parse(localStorage.getItem('pix_rows')||'[]')}catch(e){return[]}};
-function finish(){cancelAnimationFrame(raf);const r=row();try{const a=loadAll();a.push(r);localStorage.setItem('pix_rows',JSON.stringify(a))}catch(e){}$('csv').value=HEAD.join(',')+'\n'+r;show('end')}
+const HEAD=['pid','start_iso',...[1,2,3,4,5,6].flatMap(n=>['s'+n+'_letter','s'+n+'_level','s'+n+'_order','s'+n+'_rt_ms']),'total_sec',...[1,2,3,4,5,6].map(n=>'brs'+n),'brs_mean'];
+function brsMean(){if(!S.brs.length||S.brs.some(v=>v===''))return '';const r=[1,3,5];return (S.brs.reduce((a,v,i)=>a+(r.includes(i)?6-v:v),0)/6).toFixed(2)}
+const row=()=>[S.pid,new Date(S.t0).toISOString(),...[0,1,2,3,4,5].flatMap(i=>[S.L[i],S.lv[i],S.ord[i],S.rt[i]]),Math.round((Date.now()-S.t0)/1000),...[0,1,2,3,4,5].map(i=>S.brs[i]===undefined?'':S.brs[i]),brsMean()].join(',');
+const loadAll=()=>{try{return JSON.parse(localStorage.getItem('pix6_rows')||'[]')}catch(e){return[]}};
+function finish(){cancelAnimationFrame(raf);const r=row();try{const a=loadAll();a.push(r);localStorage.setItem('pix6_rows',JSON.stringify(a))}catch(e){}$('csv').value=HEAD.join(',')+'\n'+r;show('end')}
 const syncRs=()=>{const on=location.hash==='#researcher';$('rsIntro').classList.toggle('hide',!on);$('rsEnd').classList.toggle('hide',!on);$('rsCount').textContent=loadAll().length};
 addEventListener('hashchange',syncRs);syncRs();
 async function save(name,text){
@@ -223,7 +312,7 @@ async function save(name,text){
 $('dl').onclick=()=>save('pix_'+S.pid+'.csv','﻿'+$('csv').value);
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('csv').value);$('msg').textContent='복사했어요.'}catch(e){$('csv').select()}};
 $('dlAll').onclick=()=>save('pix_all.csv','﻿'+HEAD.join(',')+'\n'+loadAll().join('\n'));
-$('clearAll').onclick=()=>{try{localStorage.removeItem('pix_rows')}catch(e){}syncRs()};
+$('clearAll').onclick=()=>{try{localStorage.removeItem('pix6_rows')}catch(e){}syncRs()};
 $('again').onclick=()=>show('intro');
 </script>
 </body>
