@@ -116,8 +116,9 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .todo.pc .clip{height:176px}
 #pre h2{font-size:18px;margin:0 0 6px}.qc{background:#fff;color:#1f1a3a;border-radius:16px;padding:13px;margin-bottom:10px;font-weight:800;font-size:15px;line-height:1.5}
 .qc input[type=text],.qc select{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #cfc9e8;font-size:16px;background:#fff;color:#1f1a3a}
-.opts{display:flex;gap:4px;margin-top:9px}.opts button{flex:1;min-width:0;min-height:46px;padding:4px 2px;border:0;border-radius:10px;background:#efecfb;color:#4a3f7a;font-size:11px;font-weight:800;line-height:1.25}
-.opts button.on{background:#ff8f6e;color:#fff}.intro-note{font-size:13px;line-height:1.7;color:#ddd8f5;margin:0 0 12px}
+.qc .q{white-space:nowrap;overflow:hidden}.qc{padding-left:11px;padding-right:11px}.opts{display:flex;gap:4px;margin-top:9px}.opts button{flex:1;min-width:0;min-height:46px;padding:4px 2px;border:0;border-radius:10px;background:#efecfb;color:#4a3f7a;font-size:12px;font-weight:800;line-height:1.25;white-space:nowrap}
+.opts button.on{background:#ff8f6e;color:#fff}@media(max-width:360px){.opts{gap:2px}.opts button{font-size:10px;padding:4px 0}}
+.intro-note{font-size:13px;line-height:1.7;color:#ddd8f5;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -161,7 +162,7 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
  <button class="btn" id="uGo" disabled>完成</button>
 </section>
 
-<section id="pre" class="hide"><h2>大学生学习投入量表</h2><p class="intro-note">您好!本问卷用于研究大学生学习投入情况。请根据<b>过去一个月</b>真实的学习状态作答,答案没有对错之分。先回答基本信息和 9 道题,然后和猫猫过两天。</p><div id="preList"></div><button class="btn" id="preBtn" disabled></button></section>
+<section id="pre" class="hide"><h2>大学生学习投入量表</h2><p class="intro-note">您好！本问卷用于研究大学生学习投入情况。<br>请根据<b>过去一个月</b>的真实学习状态作答，<br>答案没有对错之分。<br>先填基本信息和 9 道题，<br>然后和猫猫过两天。</p><div id="preList"></div><button class="btn" id="preBtn" disabled></button></section>
 <section id="end" class="hide"><p id="sendMsg" class="note hide"></p><button id="resend" class="btn hide">重新提交</button>
  <div class="center"><div class="title">THE END</div><p class="sub">谢谢你陪这只猫度过这两天。<br>感谢参与!</p><div id="codeBox"><p class="sub" style="margin-top:14px"><b>最后一步:请提交下面的代码</b></p><textarea id="code" readonly rows="4" style="width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:12px;font:700 14px/1.5 monospace;word-break:break-all;resize:none"></textarea><button class="btn" id="copyCode">复制提交码</button><p class="note" id="codeMsg"></p></div><button class="linkbtn" id="again">回到开头</button></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
@@ -612,21 +613,24 @@ function buildU(){
 }
 $('uGo').onclick=()=>{cancelAnimationFrame(raf);finish()};
 /* ---- 앞부분: 기본정보 + 리커트 9문항 (问卷星 tgEd66N 원문) ---- */
-const LQ=['在学习时,感到自己迸发出能量。','在学习或上课时,我感到精力充沛、很有能力。','我对学业富有热情。','学业给了我灵感。','早上一起床,我想要去上课。','专心学习时,我感到快乐。','我为我的学业感到自豪。','我沉浸在学习之中。','学习时,我会达到忘我的境界。'];
+const LQ=['在学习时，感到自己迸发出能量。','在学习或上课时，我感到精力充沛、很有能力。','我对学业富有热情。','学业给了我灵感。','早上一起床，我想要去上课。','专心学习时，我感到快乐。','我为我的学业感到自豪。','我沉浸在学习之中。','学习时，我会达到忘我的境界。'];
 const GRADE=['本科预科','本科一年级','本科二年级','本科三年级','本科四年级','本科五年级'];
 const DISC=['哲学','经济学','法学','教育学','文学','历史学','理学','工学','农学','医学','军事学','管理学','艺术学','交叉学科'];
 function buildPre(){
  S.u=Array(9).fill('');S.demo={g:'',school:'',grade:'',disc:''};const tp=Date.now();
  const sel=(k,t,a)=>`<div class="qc">${t}<select data-k="${k}"><option value="">请选择</option>${a.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('')}</select></div>`;
  $('preList').innerHTML=sel('g','您的性别',['男','女'])+'<div class="qc">学校名称<input type="text" data-k="school" maxlength="40"></div>'+sel('grade','当前年级',GRADE)+sel('disc','学科门类',DISC)+
-  LQ.map((q,i)=>`<div class="qc">${i+1}. ${q}<div class="opts">${W.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${w}</button>`).join('')}</div></div>`).join('');
+  LQ.map((q,i)=>`<div class="qc"><div class="q">${i+1}. ${q}</div><div class="opts">${W.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${["从来<br>没有","几乎<br>没有过","很少","有时","经常","十分<br>频繁","总是"][v]}</button>`).join('')}</div></div>`).join('');
  const check=()=>{const left=Object.values(S.demo).filter(v=>v==='').length+S.u.filter(v=>v==='').length;$('preBtn').disabled=left>0;$('preBtn').textContent=left?`还有 ${left} 项未填`:'进入猫猫故事 ▶'};
  $('preList').oninput=e=>{const k=e.target.dataset.k;if(k){S.demo[k]=e.target.value.trim();check()}};
  $('preList').onchange=$('preList').oninput;
  $('preList').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));S.u[+b.dataset.i]=+b.dataset.v;check()};
  $('preBtn').onclick=()=>{S.likertSec=Math.round((Date.now()-tp)/1000);S.t0=Date.now();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}show('play');cancelAnimationFrame(raf);t0=performance.now();loop();intro1(()=>{if(SC(0).custom==='alarm')nightBreak(1,()=>runScene(0));else runScene(0)})};
- check();
+ check();fitQ();
 }
+/* 문항은 항상 한 줄: 넘치면 글자를 조금씩 줄임 */
+function fitQ(){document.querySelectorAll('#preList .q').forEach(q=>{let f=16;q.style.fontSize=f+'px';while(q.scrollWidth>q.clientWidth&&f>11){f-=.5;q.style.fontSize=f+'px'}})}
+addEventListener('resize',fitQ);
 $('startBtn').onclick=()=>{S=fresh();FREQ=$('freqChk').checked;show('pre');buildPre()};
 /* 시작 화면 */
 (function(){const c=$('c0');let a=performance.now();(function f(){const t=(performance.now()-a)/1000;ctx=c.getContext('2d');dorm(true,t);cat(28,44,3,Math.floor(t/2)%2?'calm':'normal');requestAnimationFrame(f)})()})();
