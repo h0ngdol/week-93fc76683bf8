@@ -621,7 +621,7 @@ function row(){
 }
 const loadAll=()=>{try{return JSON.parse(localStorage.getItem('uwes9_rows_v4')||'[]')}catch(e){return[]}};
 /* ---- 데이터 전송: 배포한 웹 앱 주소를 아래 따옴표 안에 넣으세요 ---- */
-const ENDPOINT='https://script.google.com/macros/s/AKfycbx-f-xDDro57_I9MJICuyyTsPPgIvRqCOpz3B8yBhUfxOklRIoWLXSfMKsAuVC3Sj8j/exec';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzJCh68mz_Iw-1dRG6S82F-vmP_bfs89lL_s_dhPSmPCyQR0lwBcjmxSpjatk15NLj5/exec';
 async function send(row){
  if(!ENDPOINT)return;
  const m=$('sendMsg'),b=$('resend');b.classList.add('hide');m.textContent='正在提交…';
