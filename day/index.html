@@ -164,7 +164,7 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 
 <section id="pre" class="hide"><h2>大学生学习投入量表</h2><p class="intro-note">您好！本问卷用于研究大学生学习投入情况。<br>请根据<b>过去一个月</b>的真实学习状态作答，<br>答案没有对错之分。<br>先填基本信息和 9 道题，<br>然后和猫猫过两天。</p><div id="preList"></div><button class="btn" id="preBtn" disabled></button></section>
 <section id="end" class="hide"><p id="sendMsg" class="note hide"></p><button id="resend" class="btn hide">重新提交</button>
- <div class="center"><div class="title">THE END</div><p class="sub">谢谢你陪这只猫度过这两天。<br>感谢参与!</p><div id="codeBox"><p class="sub" style="margin-top:14px"><b>最后一步:请提交下面的代码</b></p><textarea id="code" readonly rows="4" style="width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:12px;font:700 14px/1.5 monospace;word-break:break-all;resize:none"></textarea><button class="btn" id="copyCode">复制提交码</button><p class="note" id="codeMsg"></p></div><button class="linkbtn" id="again">回到开头</button></div>
+ <div class="center"><div class="title">THE END</div><p class="sub">谢谢你陪这只猫度过这两天。<br>感谢参与!</p><div id="codeBox"><p class="sub" style="margin-top:14px"><b>最后一步:点下面的按钮<br>再点“提交”</b></p><button class="btn" id="copyCode">去提交 ▶</button></div><button class="linkbtn" id="again">回到开头</button></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
 </section>
 </div>
@@ -656,7 +656,7 @@ async function send(row){
  }catch(e){m.textContent='提交失败,请检查网络后重试。';b.classList.remove('hide');b.onclick=()=>send(row)}
 }
 /* ---- 제출 코드: SUBMIT_URL 에 问卷星/飞书 주소를 넣으면 복사 후 바로 이동. 飞书는 ...?prefill_提交码={code} 형태 ---- */
-const SUBMIT_URL='https://acn55zrwv5zr.feishu.cn/share/base/form/shrcn1qOn80rSVdQ8hgT1OBtrIe?prefill_%E6%8F%90%E4%BA%A4%E7%A0%81={code}';
+const SUBMIT_URL='https://acn55zrwv5zr.feishu.cn/share/base/form/shrcn1qOn80rSVdQ8hgT1OBtrIe?prefill_%E6%8F%90%E4%BA%A4%E7%A0%81={code}&hide_%E6%8F%90%E4%BA%A4%E7%A0%81=1';
 function makeCode(){
  const j=a=>a.map(v=>v===''||v===undefined?'x':v).join('');
  const d=S.demo||{g:'0',grade:'0',disc:'0',school:''};
@@ -665,14 +665,8 @@ function makeCode(){
  return c+'-'+String([...c].reduce((a,ch)=>a+ch.charCodeAt(0),0)%97).padStart(2,'0');
 }
 function showCode(){
- const code=makeCode(),b=$('copyCode'),m=$('codeMsg');$('code').value=code;m.textContent='';
- b.textContent=SUBMIT_URL?'复制并去提交 ▶':'复制提交码';
- b.onclick=()=>{
-  let ok=false;const t=$('code');t.focus();t.select();try{ok=document.execCommand('copy')}catch(e){}
-  try{navigator.clipboard&&navigator.clipboard.writeText(code).catch(()=>{})}catch(e){}
-  m.textContent=ok?'已复制 ✓ 请粘贴到问卷里提交。':'请长按上面的代码,手动复制。';
-  if(SUBMIT_URL){const u=SUBMIT_URL.replace('{code}',encodeURIComponent(code));if(!window.open(u,'_blank'))location.href=u}
- };
+ const u=SUBMIT_URL.replace('{code}',encodeURIComponent(makeCode()));
+ $('copyCode').onclick=()=>{if(!window.open(u,'_blank'))location.href=u};
 }
 function finish(){cancelAnimationFrame(raf);const r=row();try{const a=loadAll();a.push(r);localStorage.setItem('uwes9_rows_v4',JSON.stringify(a))}catch(e){}$('csv').value=HEAD.join(',')+'\n'+r;show('end');showCode()}
 let rsOn=false,taps=0;
