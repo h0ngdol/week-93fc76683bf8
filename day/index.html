@@ -114,6 +114,10 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .todo.pc:after{content:"";position:absolute;inset:0;background:#0d0a1f;animation:boot .9s ease-in forwards;pointer-events:none}
 @keyframes boot{0%,35%{opacity:1}100%{opacity:0}}
 .todo.pc .clip{height:176px}
+#pre h2{font-size:18px;margin:0 0 6px}.qc{background:#fff;color:#1f1a3a;border-radius:16px;padding:13px;margin-bottom:10px;font-weight:800;font-size:15px;line-height:1.5}
+.qc input[type=text],.qc select{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #cfc9e8;font-size:16px;background:#fff;color:#1f1a3a}
+.opts{display:flex;gap:4px;margin-top:9px}.opts button{flex:1;min-width:0;min-height:46px;padding:4px 2px;border:0;border-radius:10px;background:#efecfb;color:#4a3f7a;font-size:11px;font-weight:800;line-height:1.25}
+.opts button.on{background:#ff8f6e;color:#fff}.intro-note{font-size:13px;line-height:1.7;color:#ddd8f5;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -122,7 +126,7 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 <section id="intro">
  <canvas id="c0" width="160" height="96"></canvas>
  <div class="title" id="ttl">某一天</div>
- <p class="sub">和猫猫过几天<br>滑动能量条回答 · 约3分钟</p>
+ <p class="sub">和猫猫过几天<br>约5分钟</p>
  <button class="btn" id="startBtn"><span class="blink">▶</span> 开始</button>
  <div class="rs hide" id="rsIntro"><p class="note">연구자 모드 · 응답 <b id="rsCount">0</b>건</p><div class="row"><button id="dlAll">전체 CSV 저장</button><button id="clearAll">비우기</button></div><p class="note" id="rsMsg"></p><details open style="margin-top:10px"><summary class="note">장면 ↔ 문항 대응표 (연구자용)</summary>
 <table class="map note">
@@ -157,6 +161,7 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
  <button class="btn" id="uGo" disabled>完成</button>
 </section>
 
+<section id="pre" class="hide"><h2>大学生学习投入量表</h2><p class="intro-note">您好!本问卷用于研究大学生学习投入情况。请根据<b>过去一个月</b>真实的学习状态作答,答案没有对错之分。先回答基本信息和 9 道题,然后和猫猫过两天。</p><div id="preList"></div><button class="btn" id="preBtn" disabled></button></section>
 <section id="end" class="hide"><p id="sendMsg" class="note hide"></p><button id="resend" class="btn hide">重新提交</button>
  <div class="center"><div class="title">THE END</div><p class="sub">谢谢你陪这只猫度过这两天。<br>感谢参与!</p><div id="codeBox"><p class="sub" style="margin-top:14px"><b>最后一步:请提交下面的代码</b></p><textarea id="code" readonly rows="4" style="width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:12px;font:700 14px/1.5 monospace;word-break:break-all;resize:none"></textarea><button class="btn" id="copyCode">复制提交码</button><p class="note" id="codeMsg"></p></div><button class="linkbtn" id="again">回到开头</button></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
@@ -462,15 +467,15 @@ const POV={lib:pLib,road:pRoad,hall:pHall,cls:pClass,night:pNight,bed:pBed,focus
 /* ---- 9장면: 원척도 번호 순서 그대로 (2019 영어) ---- */
 const W=['从来没有','几乎没有过','很少','有时','经常','十分频繁','总是'];
 const SCN=[
- {item:1,day:1,pre:'晚上,在图书馆坐下啦',post:'打开今天的清单…',bg:'lib',act:'💻 开机',state:'现在的能量状态?',freq:'看到功课清单,浑身是劲——有多经常?'},
- {item:2,day:2,pre:'第二天,走在去上课的路上',post:'到教学楼啦',bg:'road',act:'👣 走吧',state:'现在的精神状态?',freq:'上课学习时,有精神也应付得来——有多经常?'},
- {item:3,day:2,pre:'走廊里,同学问起你的学习',post:'聊了聊自己的学习',bg:'hall',act:'💬 回答',state:'现在对学习的热情?',freq:'对自己的学习充满热情——有多经常?'},
- {item:4,day:2,pre:'上课了,翻开笔记本',post:'边听边记',bg:'cls',act:'📖 翻开',state:'现在的灵感值?',freq:'学习带给我灵感——有多经常?'},
- {item:5,day:3,pre:'第三天早上,闹钟响了',post:'今天第一节课 08:00',bg:'bed',custom:'alarm',state:'现在想去上课吗?',freq:'早上一起床,想去上课——有多经常?'},
- {item:6,day:3,pre:'开始专心做功课',post:'埋头学着…',bg:'focus',act:'⏱ 开始',state:'现在用功的快乐值?',freq:'用功学习时,很快乐——有多经常?'},
- {item:7,day:3,pre:'翻一翻自己记的笔记',post:'一页一页,都是自己写的',bg:'notes',act:'📒 翻翻',state:'现在的学习自豪感?',freq:'为自己的学习自豪——有多经常?'},
- {item:8,day:3,pre:'接着看书',post:'翻到下一页',bg:'deep',act:'📖 继续',state:'现在的沉浸度?',freq:'沉浸在学习里——有多经常?'},
- {item:9,day:3,pre:'抬头看一眼时钟',post:'看看现在几点了',bg:'clk',act:'👀 看钟',state:'现在有多入迷?',freq:'学着学着就入了迷——有多经常?'}
+ {item:1,day:1,pre:'晚上,在图书馆坐下啦',post:'打开今天的清单…',bg:'lib',act:'💻 开机',state:'现在的能量状态?',freq:'在学习时,感到自己迸发出能量——有多经常?'},
+ {item:2,day:2,pre:'第二天,走在去上课的路上',post:'到教学楼啦',bg:'road',act:'👣 走吧',state:'现在的精神状态?',freq:'在学习或上课时,我感到精力充沛、很有能力——有多经常?'},
+ {item:3,day:2,pre:'走廊里,同学问起你的学习',post:'聊了聊自己的学习',bg:'hall',act:'💬 回答',state:'现在对学习的热情?',freq:'我对学业富有热情——有多经常?'},
+ {item:4,day:2,pre:'上课了,翻开笔记本',post:'边听边记',bg:'cls',act:'📖 翻开',state:'现在的灵感值?',freq:'学业给了我灵感——有多经常?'},
+ {item:5,day:3,pre:'第三天早上,闹钟响了',post:'今天第一节课 08:00',bg:'bed',custom:'alarm',state:'现在想去上课吗?',freq:'早上一起床,我想要去上课——有多经常?'},
+ {item:6,day:3,pre:'开始专心做功课',post:'埋头学着…',bg:'focus',act:'⏱ 开始',state:'现在用功的快乐值?',freq:'专心学习时,我感到快乐——有多经常?'},
+ {item:7,day:3,pre:'翻一翻自己记的笔记',post:'一页一页,都是自己写的',bg:'notes',act:'📒 翻翻',state:'现在的学习自豪感?',freq:'我为我的学业感到自豪——有多经常?'},
+ {item:8,day:3,pre:'接着看书',post:'翻到下一页',bg:'deep',act:'📖 继续',state:'现在的沉浸度?',freq:'我沉浸在学习之中——有多经常?'},
+ {item:9,day:3,pre:'抬头看一眼时钟',post:'看看现在几点了',bg:'clk',act:'👀 看钟',state:'现在有多入迷?',freq:'学习时,我会达到忘我的境界——有多经常?'}
 ];
 const SW=['完全没有','几乎没有','有一点','一般','比较强','很强','满格'];
 let FREQ=false;
@@ -506,7 +511,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 /* n = 화면에 나오는 순번, SC(n) = 그 순번의 문항 장면. 알람(5번 문항)부터 둘째 날 */
 const SC=n=>SCN[S.ord[n]],dayOf=n=>n>=S.ord.indexOf(4)?2:1;
 const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),val:Array(9).fill(''),rt:Array(9).fill(''),mv:Array(9).fill(''),u:[],first:Array(9).fill(''),back:0,ord:shuffle([0,1,2,3,4,5,6,7,8])});
-function show(id){['intro','play','uwes','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function show(id){['intro','play','pre','uwes','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
 function loop(){const n=performance.now();ctx=$('cv').getContext('2d');const tt=(n-t0)/1000;$('gate').classList.toggle('hide',!(bgk==='cut'&&tt>=3.5&&tt<6.5));if(bgk==='cut')cutscene(tt);else if(POV[bgk]){POV[bgk](tt,actAt===null?-1:(n-actAt)/1000);if(['road','hall','cls','lib'].includes(bgk)){ctx.fillStyle='rgba(30,18,80,.28)';ctx.fillRect(0,0,160,96)}}raf=requestAnimationFrame(loop)}
 function say(w,txt,after){
  $('who').textContent=w;$('who').classList.toggle('hide',!w);$('arw').classList.add('hide');let i=0;clearInterval(typing);$('txt').textContent='';
@@ -597,7 +602,7 @@ function gaugePhase(n){
   else goTo(n+1);
  };
 }
-function after(){if(new URLSearchParams(location.search).get('uwes')==='1'||$('parChk').checked){show('uwes');buildU()}else finish()}
+function after(){finish()}
 /* ---- 원척도 병행 (연구자용 ?uwes=1) : 2010 중국어 임시 문구 ---- */
 const UQ=['学习时,我精力充沛。','学习或上课时,我充满活力。','我对学习感兴趣。','学习能够激发我的求知欲。','早晨一起床,我就充满学习的力量。','专心学习时,我体验到了快乐。','我对自己的学习感到满意。','学习时,我专心致志。','学习时,我达到了忘我的境界。'];
 function buildU(){
@@ -606,18 +611,34 @@ function buildU(){
  $('uList').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.u[i]=+b.dataset.n;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('uGo').disabled=S.u.some(v=>v==='')});
 }
 $('uGo').onclick=()=>{cancelAnimationFrame(raf);finish()};
-$('startBtn').onclick=()=>{S=fresh();FREQ=$('freqChk').checked;show('play');cancelAnimationFrame(raf);t0=performance.now();loop();intro1(()=>{if(SC(0).custom==='alarm')nightBreak(1,()=>runScene(0));else runScene(0)})};
+/* ---- 앞부분: 기본정보 + 리커트 9문항 (问卷星 tgEd66N 원문) ---- */
+const LQ=['在学习时,感到自己迸发出能量。','在学习或上课时,我感到精力充沛、很有能力。','我对学业富有热情。','学业给了我灵感。','早上一起床,我想要去上课。','专心学习时,我感到快乐。','我为我的学业感到自豪。','我沉浸在学习之中。','学习时,我会达到忘我的境界。'];
+const GRADE=['本科预科','本科一年级','本科二年级','本科三年级','本科四年级','本科五年级'];
+const DISC=['哲学','经济学','法学','教育学','文学','历史学','理学','工学','农学','医学','军事学','管理学','艺术学','交叉学科'];
+function buildPre(){
+ S.u=Array(9).fill('');S.demo={g:'',school:'',grade:'',disc:''};const tp=Date.now();
+ const sel=(k,t,a)=>`<div class="qc">${t}<select data-k="${k}"><option value="">请选择</option>${a.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('')}</select></div>`;
+ $('preList').innerHTML=sel('g','您的性别',['男','女'])+'<div class="qc">学校名称<input type="text" data-k="school" maxlength="40"></div>'+sel('grade','当前年级',GRADE)+sel('disc','学科门类',DISC)+
+  LQ.map((q,i)=>`<div class="qc">${i+1}. ${q}<div class="opts">${W.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${w}</button>`).join('')}</div></div>`).join('');
+ const check=()=>{const left=Object.values(S.demo).filter(v=>v==='').length+S.u.filter(v=>v==='').length;$('preBtn').disabled=left>0;$('preBtn').textContent=left?`还有 ${left} 项未填`:'进入猫猫故事 ▶'};
+ $('preList').oninput=e=>{const k=e.target.dataset.k;if(k){S.demo[k]=e.target.value.trim();check()}};
+ $('preList').onchange=$('preList').oninput;
+ $('preList').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));S.u[+b.dataset.i]=+b.dataset.v;check()};
+ $('preBtn').onclick=()=>{S.likertSec=Math.round((Date.now()-tp)/1000);S.t0=Date.now();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}show('play');cancelAnimationFrame(raf);t0=performance.now();loop();intro1(()=>{if(SC(0).custom==='alarm')nightBreak(1,()=>runScene(0));else runScene(0)})};
+ check();
+}
+$('startBtn').onclick=()=>{S=fresh();FREQ=$('freqChk').checked;show('pre');buildPre()};
 /* 시작 화면 */
 (function(){const c=$('c0');let a=performance.now();(function f(){const t=(performance.now()-a)/1000;ctx=c.getContext('2d');dorm(true,t);cat(28,44,3,Math.floor(t/2)%2?'calm':'normal');requestAnimationFrame(f)})()})();
 /* ---- 저장 ---- */
 const HEAD=['pid','start_iso',...[1,2,3,4,5,6,7,8,9].flatMap(n=>['i'+n+'_val','i'+n+'_rt_ms','i'+n+'_moves']),'sum_0_54','mean_0_6','total_sec',...[1,2,3,4,5,6,7,8,9].map(n=>'u'+n),'u_mean','u_wording','version'];
 HEAD.push('back_n',...[1,2,3,4,5,6,7,8,9].map(i=>'i'+i+'_first'));
-HEAD.push('order');
+HEAD.push('order','gender','grade','discipline','school','likert_sec');
 const num=a=>a.every(v=>v!==''&&v!==undefined);
 function row(){
  const sum=num(S.val)?S.val.reduce((a,b)=>a+b,0):'';
  const um=S.u.length===9&&num(S.u)?(S.u.reduce((a,b)=>a+b,0)/9).toFixed(2):'';
- return [S.pid,new Date(S.t0).toISOString(),...[0,1,2,3,4,5,6,7,8].flatMap(i=>[S.val[i],S.rt[i],S.mv[i]]),sum,sum===''?'':(sum/9).toFixed(2),Math.round((Date.now()-S.t0)/1000),...[0,1,2,3,4,5,6,7,8].map(i=>S.u[i]===undefined?'':S.u[i]),um,S.u.length?'2010_provisional':'',FREQ?'v8_freq':'v8_state',S.back,...S.first,S.ord.map(i=>i+1).join('-')].join(',');
+ return [S.pid,new Date(S.t0).toISOString(),...[0,1,2,3,4,5,6,7,8].flatMap(i=>[S.val[i],S.rt[i],S.mv[i]]),sum,sum===''?'':(sum/9).toFixed(2),Math.round((Date.now()-S.t0)/1000),...[0,1,2,3,4,5,6,7,8].map(i=>S.u[i]===undefined?'':S.u[i]),um,S.u.length?'wjx_tgEd66N':'',FREQ?'v8_freq':'v8_state',S.back,...S.first,S.ord.map(i=>i+1).join('-'),...(d=>[d.g,d.grade,d.disc,String(d.school||'').replace(/[,\r\n]/g,' '),S.likertSec])(S.demo||{})].join(',');
 }
 const loadAll=()=>{try{return JSON.parse(localStorage.getItem('uwes9_rows_v4')||'[]')}catch(e){return[]}};
 /* ---- 데이터 전송: 배포한 웹 앱 주소를 아래 따옴표 안에 넣으세요 ---- */
@@ -634,8 +655,9 @@ async function send(row){
 const SUBMIT_URL='https://acn55zrwv5zr.feishu.cn/share/base/form/shrcn1qOn80rSVdQ8hgT1OBtrIe?prefill_%E6%8F%90%E4%BA%A4%E7%A0%81={code}';
 function makeCode(){
  const j=a=>a.map(v=>v===''||v===undefined?'x':v).join('');
- let c=['S8',('P'+S.pid.slice(1)).padEnd(7,'0'),j(S.val),S.ord.map(i=>i+1).join(''),j(S.first),(FREQ?'f':'s')+String(Math.min(S.back,99)).padStart(2,'0'),
-  String(Math.min(9999,Math.round((Date.now()-S.t0)/1000))).padStart(4,'0'),S.rt.map(v=>v===''?'':Math.round(v/100)).join('.'),S.u.length?j(S.u):''].join('-');
+ const d=S.demo||{g:'0',grade:'0',disc:'0',school:''};
+ let c=['S9',('P'+S.pid.slice(1)).padEnd(7,'0'),j(S.val),S.ord.map(i=>i+1).join(''),j(S.first),(FREQ?'f':'s')+String(Math.min(S.back,99)).padStart(2,'0'),
+  String(Math.min(9999,Math.round((Date.now()-S.t0)/1000))).padStart(4,'0'),S.rt.map(v=>v===''?'':Math.round(v/100)).join('.'),j(S.u),''+(d.g||0)+(d.grade||0)+String(d.disc||0).padStart(2,'0'),String(S.likertSec||0),String(d.school||'').replace(/[-\r\n\t]/g,' ')].join('-');
  return c+'-'+String([...c].reduce((a,ch)=>a+ch.charCodeAt(0),0)%97).padStart(2,'0');
 }
 function showCode(){
