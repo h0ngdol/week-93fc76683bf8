@@ -656,7 +656,7 @@ async function send(row){
  }catch(e){m.textContent='提交失败,请检查网络后重试。';b.classList.remove('hide');b.onclick=()=>send(row)}
 }
 /* ---- 제출 코드: SUBMIT_URL 에 问卷星/飞书 주소를 넣으면 복사 후 바로 이동. 飞书는 ...?prefill_提交码={code} 형태 ---- */
-const SUBMIT_URL='https://acn55zrwv5zr.feishu.cn/share/base/form/shrcn1qOn80rSVdQ8hgT1OBtrIe?prefill_%E6%8F%90%E4%BA%A4%E7%A0%81={code}&hide_%E6%8F%90%E4%BA%A4%E7%A0%81=1';
+const SUBMIT_URL='https://acn55zrwv5zr.feishu.cn/share/base/form/shrcnhkXgjxnKlFUPbNJPOAXxgf';
 function makeCode(){
  const j=a=>a.map(v=>v===''||v===undefined?'x':v).join('');
  const d=S.demo||{g:'0',grade:'0',disc:'0',school:''};
@@ -664,8 +664,18 @@ function makeCode(){
   String(Math.min(9999,Math.round((Date.now()-S.t0)/1000))).padStart(4,'0'),S.rt.map(v=>v===''?'':Math.round(v/100)).join('.'),j(S.u),''+(d.g||0)+(d.grade||0)+String(d.disc||0).padStart(2,'0'),String(S.likertSec||0),String(d.school||'').replace(/[\u2000-\u200b]/g,'').replace(/[-\r\n\t]/g,' ').trim()].join('-');
  return c+'-'+String([...c].reduce((a,ch)=>a+ch.charCodeAt(0),0)%97).padStart(2,'0');
 }
+/* 飞书 표의 열 이름과 똑같아야 해요. 모든 칸은 자동 입력 + 숨김. 값은 제출코드에서 꺼내서 서로 어긋나지 않아요. */
+function formUrl(){
+ const code=makeCode(),x=code.split('-'),d=S.demo||{};
+ const f=[['提交码',code],['编号',x[1]],['性别',['男','女'][d.g-1]||''],['年级',GRADE[d.grade-1]||''],['学科',DISC[d.disc-1]||''],['学校',x[11]]];
+ for(let i=0;i<9;i++)f.push(['量表'+(i+1),x[8][i]]);
+ for(let i=0;i<9;i++)f.push(['动画'+(i+1),x[2][i]]);
+ f.push(['场景顺序',x[3]],['返回次数',String(+x[5].slice(1))],['动画用时秒',String(+x[6])]);
+ const e=encodeURIComponent;
+ return SUBMIT_URL+'?'+f.map(([k,v])=>'prefill_'+e(k)+'='+e(v)+'&hide_'+e(k)+'=1').join('&');
+}
 function showCode(){
- const u=SUBMIT_URL.replace('{code}',encodeURIComponent(makeCode()));
+ const u=formUrl();
  $('copyCode').onclick=()=>{if(!window.open(u,'_blank'))location.href=u};
 }
 function finish(){cancelAnimationFrame(raf);const r=row();try{const a=loadAll();a.push(r);localStorage.setItem('uwes9_rows_v4',JSON.stringify(a))}catch(e){}$('csv').value=HEAD.join(',')+'\n'+r;show('end');showCode()}
