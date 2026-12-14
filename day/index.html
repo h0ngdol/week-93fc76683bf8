@@ -661,7 +661,7 @@ function makeCode(){
  const j=a=>a.map(v=>v===''||v===undefined?'x':v).join('');
  const d=S.demo||{g:'0',grade:'0',disc:'0',school:''};
  let c=['S9',('P'+S.pid.slice(1)).padEnd(7,'0'),j(S.val),S.ord.map(i=>i+1).join(''),j(S.first),(FREQ?'f':'s')+String(Math.min(S.back,99)).padStart(2,'0'),
-  String(Math.min(9999,Math.round((Date.now()-S.t0)/1000))).padStart(4,'0'),S.rt.map(v=>v===''?'':Math.round(v/100)).join('.'),j(S.u),''+(d.g||0)+(d.grade||0)+String(d.disc||0).padStart(2,'0'),String(S.likertSec||0),String(d.school||'').replace(/[-\r\n\t]/g,' ')].join('-');
+  String(Math.min(9999,Math.round((Date.now()-S.t0)/1000))).padStart(4,'0'),S.rt.map(v=>v===''?'':Math.round(v/100)).join('.'),j(S.u),''+(d.g||0)+(d.grade||0)+String(d.disc||0).padStart(2,'0'),String(S.likertSec||0),String(d.school||'').replace(/[\u2000-\u200b]/g,'').replace(/[-\r\n\t]/g,' ').trim()].join('-');
  return c+'-'+String([...c].reduce((a,ch)=>a+ch.charCodeAt(0),0)%97).padStart(2,'0');
 }
 function showCode(){
