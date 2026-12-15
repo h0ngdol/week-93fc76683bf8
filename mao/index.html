@@ -183,7 +183,7 @@ body{padding-left:16px;padding-right:16px}
 #consent .greet{line-height:1.75}
 #consent .card2,#consent .card2 p,#consent .card2 .ln,#consent .agree{line-height:1.35}
 /* 문제가 스르륵 올라와요 */
-.qbox,#gbox{animation:sr .9s ease-out both}@keyframes sr{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.qbox,#gbox{animation:sr .9s ease-out both}#gbox{animation-delay:.5s}@keyframes sr{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -645,7 +645,7 @@ function s9(t,a){
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 속마음이 뜨는 시점(초) */
-const MT=[8.4,3.2,5.9,2.8,1,2.8,3.1,4.6,5.0];
+const MT=[8.4,3.2,5.9,2.8,1,2.8,6.6,4.6,5.0];
 let mindT=null;
 function mindLater(k,delay){clearTimeout(mindT);mindT=setTimeout(()=>{mindTx=SC9[k][3];mindAt=performance.now()},delay*1000)}
 /* 마음의 소리: 그림 안 말풍선. [가운데 x, 위 y] */
