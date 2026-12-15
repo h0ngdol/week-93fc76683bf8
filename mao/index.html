@@ -245,25 +245,26 @@ const disk=(cx,cy,r,c)=>{for(let d=-r;d<=r;d++){const w=Math.round(Math.sqrt(r*r
 /* 앞발: 매끈한 타원 손 + 가는 소매 */
 function qdisk(cx,cy,r,c){for(let d=-r;d<r;d+=2){const w=2*Math.round(Math.sqrt(r*r-(d+1)*(d+1))/2);R(cx-w,cy+d,w*2,2,c)}}
 function oval(cx,cy,rx,ry,c){for(let d=-ry;d<=ry;d++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-d*d/(ry*ry+ry*.6))));R(cx-w,cy+d,w*2+1,1,c)}}
-function mitt(hx,hy){
- hx=Math.round(hx);hy=Math.round(hy);
- oval(hx,hy,8,9,O);oval(hx,hy,7,8,'#f2a65a');oval(hx,hy-3,5,4,'#ffe0b5');
+const TOES=["...oo.oo.oo...","..obbobbobbo..",".obbbobbobbbo.",".obbbbbbbbbbo.","obbbbbbbbbbbbo","obbbbbbbbbbbbo","obbbbbbbbbbbbo",".obbbbbbbbbbo.","..obbbbbbbbo..","..obbbbbbbbo.."];
+function mitt(hx,hy,u=1.5,col='#f2a65a'){
+ const x0=Math.round(hx)-7*u,y0=Math.round(hy)-5*u;
+ TOES.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){ctx.fillStyle=ch==='o'?O:col;ctx.fillRect(x0+i*u,y0+j*u,u,u)}}));
 }
 const PALM=[".oooooo.","oblblblo","obbbbbbo","obbllbbo","obllllbo",".obbbbo.","..oooo.."];
 const HP={o:O,b:'#f2a65a',l:'#ffe0b5',p:'#ff8fa3'};
-function sleeve(ax,ay,hx,hy,w=8){
- const n=Math.max(1,Math.ceil(Math.hypot(hx-ax,hy-ay))),r=w/2;
- const pass=(grow,col)=>{for(let i=0;i<=n;i++){const k=i/n,x=ax+(hx-ax)*k,y=ay+(hy-ay)*k,d=Math.hypot(hx-x,hy-y);
-  oval(Math.round(x),Math.round(y),r+grow,r+grow,typeof col==='function'?col(d):col)}};
- pass(1,O);pass(0,d=>d<13&&d>8?'#fff3d6':d<=8?'#f2a65a':'#3fb8a8');
+function sleeve(ax,ay,hx,hy,w=12){
+ const cx=hx,cy=hy+26,N=70,pts=[];
+ for(let i=0;i<=N;i++){const k=i/N,m=1-k;pts.push([m*m*ax+2*m*k*cx+k*k*hx,m*m*ay+2*m*k*cy+k*k*hy])}
+ const pass=(g,col)=>pts.forEach(([x,y])=>{const d=Math.hypot(hx-x,hy-y);ctx.fillStyle=typeof col==='function'?col(d):col;ctx.fillRect(Math.round(x-w/2)-g,Math.round(y-w/2)-g,w+g*2,w+g*2)});
+ pass(1.5,O);pass(0,d=>d<9?'#f2a65a':d<12.5?'#fff3d6':'#3fb8a8');
 }
 function paw(x,y,ax,ay){
  const hx=x+8,hy=y+9;if(ax===undefined){ax=hx+(hx<80?-10:10);ay=Math.max(164,hy+44)}
- sleeve(ax,ay,hx,hy+2);mitt(hx,hy);
+ sleeve(ax,ay,hx,hy+6);mitt(hx,hy);
 }
 /* 폰·책 옆을 감싼 앞발: 손바닥 + 둥근 발가락 세 개 */
 function grip(x,y,side){
- const cx=x+(side<0?10:16),cy=y+14;sleeve(cx+side*16,170,cx,cy+2);mitt(cx,cy);
+ const cx=x+(side<0?10:16),cy=y+14;sleeve(cx+side*16,170,cx,cy+6);mitt(cx,cy);
 }
 const DIG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
 function digits(str,x,y,s,c){[...str].forEach((ch,k)=>[...DIG[ch]].forEach((b,i)=>{if(b==='1')R(x+k*4*s+(i%3)*s,y+((i/3)|0)*s,s,s,c)}))}
@@ -346,22 +347,22 @@ function s1(t,a){
  const tap=b>.4&&b<4&&Math.floor(t*5)%2?2:0;if(tap){R(98,108,8,3,'#ffe0b5')}
  if(mood===2)[[14,40],[100,56]].forEach(([px,py],i)=>{if((Math.floor(t*3)+i)%2)spark(px,py,'#ffd166')});
 }
-/* 02 연습 문제: 1·2단계를 풀고, 다음 단계로 */
+/* 02 연습 문제: 상관관계와 인과관계 */
 function s2(t,a){
- R(0,0,160,144,'#eee7f5');box(10,8,112,46,'#2f4f46','#8a6340');
- T('课堂练习',66,19,9,'#fff3b0');T('①  →  ②  →  ③',66,39,9,'#eef7f2');
- friend(130,24,2,'bear');R(128,42,24,18,'#7a6bb0');R(122,40,10,2,'#8a6340');
+ R(0,0,160,144,'#eee7f5');box(8,6,118,48,'#2f4f46','#8a6340');
+ T('课堂练习',67,15,7,'#fff3b0');T('相关关系 = 因果关系？',67,30,8.5,'#fff');T('请举例说明',67,44,7,'#cfe3da');
+ friend(132,24,2,'bear');R(130,42,24,18,'#7a6bb0');R(124,40,10,2,'#8a6340');
  R(0,62,160,82,'#c9a27a');R(0,62,160,3,'#8a6340');
- box(30,68,100,72,'#fffdf6');
+ box(26,68,108,74,'#fffdf6');
  const n=a<0?0:a;
  const line=(x,y,w,s,e)=>{const k=seg(n,s,e);if(k>0)for(let i=0;i<w*k;i+=4)R(x+i,y+((i/4)%2),3,2,'#4a4560')};
- const num=(c,y,on)=>T(c,40,y,10,on?'#2a1f3d':'#b9b3cc','center',900);
- num('①',80,true);num('②',100,n>=1.5);num('③',120,n>=3);
- line(50,78,52,.2,1.2);line(50,100,44,1.6,2.6);line(50,120,22,3.2,4);
- [[118,80,1.3],[118,101,2.7]].forEach(([x,y,at])=>{if(n>=at)T('✓',x,y,13,'#2e9e62','center',900)});
- let px,py;if(a<0){px=136;py=108}else if(n<1.5){px=50+52*seg(n,.2,1.2);py=78}else if(n<3){px=50+44*seg(n,1.6,2.6);py=100}else{px=50+22*seg(n,3.2,4);py=120}
- for(let i=0;i<13;i++)R(px+i,py-3-i*1.6,4,3,i<2?O:i>10?'#ef476f':'#ffd166');
- paw(px+6,py-6,px+36,168);paw(14,114,6,168);
+ const step=(s,y,on)=>T(s,31,y,8,on?'#2a1f3d':'#b9b3cc','left',900);
+ step('① 例子',80,true);step('② 分析',95,n>=1.5);step('③ 结论',110,n>=3);
+ line(62,80,52,.2,1.2);line(62,95,44,1.6,2.6);line(62,110,20,3.2,4);
+ [[124,80,1.3],[124,95,2.7]].forEach(([x,y,at])=>{if(n>=at)T('✓',x,y,12,'#2e9e62','center',900)});
+ let px,py;if(a<0){px=128;py=112}else if(n<1.5){px=62+52*seg(n,.2,1.2);py=80}else if(n<3){px=62+44*seg(n,1.6,2.6);py=95}else{px=62+20*seg(n,3.2,4);py=110}
+ for(let i=0;i<17;i++)R(px+i*.9,py-2-i*1.5,3,3,i<2?O:i>14?'#ef476f':'#ffd166');
+ paw(px,py-18,px+34,172);paw(8,116,2,172);
 }
 /* 03 복도의 친구 */
 function s3(t,a){
@@ -371,7 +372,7 @@ function s3(t,a){
  R(112,108,30,22,'#ff9f7a');friend(102,62,5,'bunny');
  R(116,130,8,8,O);R(130,130,8,8,O);
  /* 가는 팔: 토끼와 고양이 */
- const arm=(x1,y1,x2,y2,c,hc)=>{for(const [g,col] of [[1,O],[0,c]])for(let i=0;i<=16;i++)oval(Math.round(x1+(x2-x1)*i/16),Math.round(y1+(y2-y1)*i/16),2+g,2+g,col);oval(x2,y2,5,5,O);oval(x2,y2,4,4,hc)};
+ const arm=(x1,y1,x2,y2,c,hc)=>{for(const [g,col] of [[1,O],[0,c]])for(let i=0;i<=16;i++)oval(Math.round(x1+(x2-x1)*i/16),Math.round(y1+(y2-y1)*i/16),2+g,2+g,col);if(hc==='#fff'){oval(x2,y2,5,5,O);oval(x2,y2,4,4,hc)}else mitt(x2,y2,1,hc)};
  const ask=!answer;
  arm(114,113,ask?100:104,ask?108:122,'#ff9f7a','#fff');arm(141,113,149,124,'#ff9f7a','#fff');
  arm(24,113,answer?11:17,answer?112-b:126,'#3fb8a8','#f2a65a');arm(68,113,answer?81:75,answer?112+b:126,'#3fb8a8','#f2a65a');
@@ -481,7 +482,6 @@ function s6(t,a){
  /* 앞발에 쥔 펜 */
  const wob=writing&&k<1?Math.round(Math.sin(t*9)):0,qx=88+wob,qy=102;
  for(let i=0;i<=14;i++){const f=i/14;R(Math.round(px+(qx-px)*f)-1,Math.round(py+(qy-py)*f)-1,3,3,i<2?O:i>11?'#ef476f':'#ffd166')}
- qdisk(90,108,6,O);qdisk(90,108,4,'#ffe0b5');
 }
 /* 07 노트 넘겨 보기: 9월~12월, 스르르 넘어가요 */
 const NB=[['课堂笔记','#cfe6ff','9月8日'],['错题记录','#ffd0d8','10月13日'],['知识亮点','#fff0a8','11月10日'],['思维导图','#c9f0d4','12月1日'],['复习总结','#e6dcff','12月14日']];
@@ -558,8 +558,8 @@ function s9(t,a){
  const n=Math.floor(2+k*30);let px=44,py=76;
  for(let i=0;i<10;i++){const q=cl(n/3-i,0,1),w=(72-(i*13)%24)*q;if(q>0){R(44,76+i*6,w,2,'#4a4560');px=44+w;py=76+i*6}}
  if(writing)px=44+((t*22)%56);
- for(let i=0;i<12;i++)R(px+i*1.2,py-2-i*1.5,3,3,i<2?O:i>9?'#ef476f':'#ffd166');
- paw(px+6,py-8,170,156);paw(10,110,-10,166);
+ for(let i=0;i<16;i++)R(px+i*1.1,py-2-i*1.5,3,3,i<2?O:i>13?'#ef476f':'#ffd166');
+ paw(px+1,py-19,px+48,172);paw(10,112,0,172);
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 속마음이 뜨는 시점(초) */
@@ -567,7 +567,7 @@ const MT=[5.7,3.9,5.9,5.6,4.4,5.8,8.8,3,5.3];
 let mindT=null;
 function mindLater(k,delay){clearTimeout(mindT);mindT=setTimeout(()=>{mindTx=SC9[k][3];mindAt=performance.now()},delay*1000)}
 /* 마음의 소리: 그림 안 말풍선. [가운데 x, 위 y] */
-const MPOS=[[80,6],[80,14],[80,16],[80,2],[80,84],[46,8],[80,92],[80,6],[80,62]];
+const MPOS=[[80,6],[80,111],[80,16],[80,2],[80,84],[46,8],[80,92],[80,6],[80,62]];
 let mindAt=null,mindTx='';
 function mind(k){
  if(mindAt===null)return;
