@@ -513,9 +513,9 @@ function s5phone(t,b){
  /* 폰을 아주 가까이: 솜뭉치만 양옆으로 삐져나와요 */
  /* 큰 솜뭉치 하나가 폰 뒤에서 양옆으로 삐져나와요 */
  /* 오른쪽: 솜뭉치가 살짝 곡선으로, 왼쪽: 팔만 보여요 */
- const pad={};for(let j=24;j<=60;j++)for(let i=40;i<=80;i++)if(((i-40)/37)**2+((j-42)/18)**2<=1)pad[i+','+j]='#f2a65a';
- for(let j=44;j<=72;j++)for(let i=1;i<=9;i++)pad[i+','+j]=j<47?'#fff0d6':'#3fb8a8';
- [[74,38],[74,46]].forEach(([i,j])=>{pad[i+','+j]='#c9773a';pad[(i+1)+','+j]='#c9773a'});
+ const pad={};for(let j=22;j<=62;j++)for(let i=40;i<=80;i++){const d=Math.pow(Math.abs((i-40)/37),2.3)+Math.pow(Math.abs((j-42)/19),2.3);if(d<=1)pad[i+','+j]='#f2a65a'}
+ for(let j=44;j<=72;j++)for(let i=1;i<=9;i++)pad[i+','+j]=j<47?'#fff0d6':i>=8?'#2a7f74':'#3fb8a8';
+ [[73,36],[73,43],[73,50]].forEach(([i,j])=>{pad[i+','+j]='#c9773a';pad[(i+1)+','+j]='#c9773a'});
  blocks(0,0,2,pad);
  box(16,4,128,136,'#2a2547');R(20,8,120,128,'#4a4280');R(64,8,32,4,'#2a2547');
  digits('07:31',44,24,4.5,'#fff');T('周二',80,56,9,'#d9d3f5');
@@ -846,15 +846,15 @@ $('startBtn').onclick=()=>{if(showIfDone())return;S=fresh();buildPre();$('agree'
 /* 시작 화면 */
 /* 첫 화면 인사: 두 손 흔들고, 배 앞에 손 모아 꾸벅 */
 function hello(x,y,s,t){
- const u=t%5.2,O1='#f2a65a',TOE='#c9773a',G='#3fb8a8';
+ const u=t%3.4,O1='#f2a65a',TOE='#c9773a',G='#3fb8a8';
  const put=c=>blocks(x,y,s,c);
- if(u<2.4){
+ if(u<1.4){
   /* 두 손 살짝 들고 흔들흔들 */
   cat(x,y,s,'calm');const w=Math.floor(u*4)%2;
   [-1,1].forEach(d=>{const X=i=>d>0?i:15-i,m=(c,a)=>[c,a.map(([i,j])=>[X(i),j])];
    put(cells(m(G,[[14,11],[15,11],[15,10]]),m(O1,[[15+w,8],[16+w,8],[15+w,9],[16+w,9]]),m(TOE,[[16+w,8]])))});
   return}
- const bow=u>=2.9&&u<4.5,dy=bow?(u<3.05||u>=4.35?s:2*s):0;
+ const bow=u>=1.7&&u<3.1,dy=bow?(u<1.85||u>=2.95?s:2*s):0;
  if(!bow)cat(x,y,s,'calm');
  else{spr(CAT.slice(10),CP,x,y+10*s,s);
   ctx.save();ctx.beginPath();ctx.rect(x-s,y-s+dy,18*s,11.9*s);ctx.clip();cat(x,y+dy,s,'calm');lids(x,y+dy,s,'happy');ctx.restore()}
