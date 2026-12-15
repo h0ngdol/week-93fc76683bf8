@@ -166,7 +166,7 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
 .greet{font-size:min(16px,calc((100vw - 30px)/19));margin:14px 0 20px;line-height:2.05}#consent .chips{margin-bottom:16px}
 .endp{text-align:center;margin:12px 0;color:#ece8ff;font-weight:700;font-size:16px;line-height:1.9}
 .fin{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
-.fin .title{font-size:30px;margin-bottom:8px}.fin .title.thx{font-size:21px;margin:0 0 24px}
+.fin .title{font-size:30px;margin-bottom:8px}.fin .title.thx{margin:0 0 24px}
 .fin #codeBox .btn{margin:0}
 .tip{margin-top:16px;font-size:19px;font-weight:900;color:#fff}
 .tip b{display:inline-block;margin-left:6px;padding:2px 14px;border-radius:10px;background:#7b5cff;color:#fff}
@@ -334,7 +334,7 @@ function blocks(x,y,s,c){const K=Object.keys(c).map(k=>[...k.split(',').map(Numb
 const cells=(...ls)=>{const c={};ls.forEach(([col,list])=>list.forEach(([i,j])=>c[i+','+j]=col));return c};
 const span=(j,a,b)=>Array.from({length:b-a+1},(_,i)=>[a+i,j]);
 /* 팔 자세: 0 자판, 1 살짝 들기, 2 뚜껑 올리기. 길이는 늘 같아요 */
-const ARM=[{arm:[[10,14],[11,14],[12,15],[13,15]],y:15},{arm:[[10,14],[11,14],[12,14],[13,15]],y:14},{arm:[[10,14],[11,14],[12,13],[13,13]],y:12}];
+const ARM=[{arm:[[9,14],[10,14],[11,14],[12,14],[13,14]],y:14},{arm:[[9,14],[10,14],[11,14],[12,13],[13,13]],y:13},{arm:[[9,14],[10,14],[11,13],[12,13],[13,12]],y:12}];
 function sideCat(x,y,t,mood,eyeDown,pose){
  const s=4,B='#f2a65a',S='#3fb8a8',C='#ffe0b5',sw=Math.sin(t*1.4)>.3?-1:0;
  const P2={o:O,b:B,l:C,p:'#ff8fa3',e:O};
@@ -348,7 +348,7 @@ function sideCat(x,y,t,mood,eyeDown,pose){
  if(mood===2){[[8,8],[9,9],[10,9],[11,8]].forEach(([i,j])=>p(i,j))}else{p(9,8);p(10,8)}
  /* 짧은 팔과 발가락 콕콕 앞발 */
  const a=ARM[pose|0],j=a.y;
- blocks(x,y,s,cells([S,a.arm],[B,[[14,j],[15,j],[14,j+1],[15,j+1]]],['#c9773a',[[15,j+1]]]));
+ blocks(x,y,s,cells(['#2a7f74',a.arm],[B,[[14,j],[15,j],[14,j+1],[15,j+1]]],['#c9773a',[[15,j+1]]]));
 }
 /* 옆에서 본 노트북: open 0 닫힘 ~ 1 열림 */
 function laptopSide(open){
@@ -413,8 +413,8 @@ function s2(t,a){
 function armAt(x,y,d,sleeve,fur,toe,up){const s=4,k=up?-1:1,paw=[[d,2*k],[2*d,2*k],[d,3*k],[2*d,3*k]];
  blocks(x,y,s,cells([sleeve,[[0,0],[d,0],[d,k]]],[fur,paw],[toe,[up?paw[2]:paw[3]]]))}
 function s3arms(ask,t){
- armAt(18,112,-1,'#3fb8a8','#f2a65a','#c9773a');armAt(70,112,1,'#3fb8a8','#f2a65a','#c9773a');
- armAt(108,112,-1,'#ff9f7a','#fff','#e4dcf1');armAt(142,112,1,'#ff9f7a','#fff','#e4dcf1');
+ armAt(18,112,-1,'#3fb8a8','#f2a65a','#c9773a');armAt(70,ask?112:116,1,'#3fb8a8','#f2a65a','#c9773a',!ask);
+ armAt(108,ask?116:112,-1,'#ff9f7a','#fff','#e4dcf1',ask);armAt(142,112,1,'#ff9f7a','#fff','#e4dcf1');
 }
 function s3(t,a){
  R(0,0,160,144,'#e4dcf1');for(let i=0;i<3;i++)skyWin(12+i*52,12,32,40,'#cfeaff');R(0,112,160,32,'#b9a58c');R(0,110,160,3,'#8a7660');
