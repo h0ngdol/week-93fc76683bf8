@@ -428,6 +428,10 @@ function s9(t,a){
  if(zoom<.3){const wx=a<0||look?0:Math.sin(t*9)*4;paw(x+w-8+wx,y+h-24,108,152);paw(x-12,y+h-22,52,152)}
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
+/* 감탄 말풍선: [글자, 버튼 누른 뒤 몇 초, x, y] */
+const EMO=[['哇！',2.5,22,70],['嗯！',3.4,140,72],['哇～',2,62,74],['啊！',3.3,22,104],['呼啊…',1.5,88,46],['呼～',3.9,130,104],['哇…',4.6,128,18],['唔…',3,80,40],['咦？！',3.5,28,70]];
+function emo(k,a){const [w,at,x,y]=EMO[k];if(a<at)return;const up=Math.round(Math.max(0,1-(a-at)/.25)*4),bw=w.length*10+8;
+ box(x-bw/2,y-9+up,bw,18,'#fff');R(x-3,y+10+up,7,2,O);R(x-2,y+9+up,5,2,'#fff');R(x-1,y+12+up,3,2,O);T(w,x,y+1+up,10,'#e0455f','center',900)}
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
 const SC9=[
  ['电脑亮起来了','晚上七点，/你在图书馆找了个空位，/面前的电脑还没开。','开机','「好像有股劲儿冒出来了。」','学着学着，/你会感觉浑身都来了劲儿吗？',4],
@@ -451,7 +455,7 @@ let S,sceneI=0,actAt=null,timer=null,t0=0,raf,gv=0,gTouched=false,gMoves=0,gT=0,
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),val:Array(9).fill(''),rt:Array(9).fill(''),mv:Array(9).fill(''),u:[],first:Array(9).fill(''),back:0,ord:shuffle([0,1,2,3,4,5,6,7,8])});
 function show(id){['intro','consent','info','pre','guide','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
-function loop(){const n=performance.now();const c=$('cv');ctx=c.getContext('2d');ctx.setTransform(4,0,0,4,0,0);DRAW[sceneI]((n-t0)/1000,actAt===null?-1:(n-actAt)/1000);raf=requestAnimationFrame(loop)}
+function loop(){const n=performance.now();const c=$('cv');ctx=c.getContext('2d');ctx.setTransform(4,0,0,4,0,0);const a=actAt===null?-1:(n-actAt)/1000;DRAW[sceneI]((n-t0)/1000,a);emo(sceneI,a);raf=requestAnimationFrame(loop)}
 let AC=null,alIv=null,purr=null;
 function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
 function beep(){const c=audio();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=988;g.gain.value=.03;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.11)}catch(e){}}
