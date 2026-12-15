@@ -124,10 +124,10 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #play .stagebox{grid-template-columns:minmax(0,1fr) 62px;align-items:stretch}#cv{image-rendering:auto;height:auto}
 #play .gauge{width:62px;min-height:0;padding:34px 0;align-self:stretch}.gauge em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:800;color:#e9e4ff}.gauge em.t{top:10px}.gauge em.b{bottom:10px}
 .ln{display:block;white-space:nowrap;overflow:hidden}
-#play .dlg{margin-top:20px;border:0;border-radius:18px;background:#fff;font-size:17px;line-height:1.75;min-height:0;padding:18px 16px 14px;cursor:default}
+#play .dlg{margin-top:20px;border:0;border-radius:18px;background:#fff;font-size:16.5px;line-height:1.75;min-height:0;padding:18px 16px 14px;cursor:default}
 #play .who{border:0;border-radius:99px;top:-11px;background:#7a6bb0;color:#fff;font-size:12px;padding:2px 11px}
 #play .dlg.mind{background:#fff3d9;cursor:pointer}#play .dlg.mind .who{background:#ff8f6e}#play .dlg.nar .arrow{display:none}
-.qbox{margin-top:12px;background:#fff;color:#1f1a3a;border-radius:18px;padding:15px 12px 12px;text-align:center;font-weight:900;font-size:18px;line-height:1.65;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.qbox{margin-top:12px;background:#fff;color:#1f1a3a;border-radius:18px;padding:15px 12px 12px;text-align:center;font-weight:900;font-size:17.5px;line-height:1.65;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .qbox .lv{margin-top:8px;display:inline-block;padding:4px 16px;border-radius:999px;background:#efecfb;font-size:14px;color:#6a5aa8}.qbox .lv.on{background:#ff8f6e;color:#fff;font-size:17px}
 .guidebox{background:#fff;color:#1f1a3a;border-radius:20px;padding:20px 14px;text-align:center;font-weight:800;font-size:17px;line-height:1.9;margin-top:40px}
 .scale{display:flex;flex-direction:column-reverse;gap:6px;margin:16px auto 0;width:170px}.scale b{border-radius:99px;padding:3px;font-size:14px}
@@ -170,7 +170,7 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
 .fin #codeBox .btn{margin:0}
 .tip{margin-top:16px;font-size:19px;font-weight:900;color:#fff}
 .tip b{display:inline-block;margin-left:6px;padding:2px 14px;border-radius:10px;background:#7b5cff;color:#fff}
-#qtext{font-size:19px;line-height:1.7}
+#qtext{font-size:18.5px;line-height:1.7}
 #end .note:empty{display:none}
 /* 가운데 정렬과 상하좌우 여백 */
 body{padding-left:16px;padding-right:16px}
@@ -211,7 +211,7 @@ body{padding-left:16px;padding-right:16px}
  <div id="gbox" class="hide nav"><button class="btn back" id="backBtn">◀ 上一步</button><button class="btn" id="nextBtn" disabled>下一步 ▶</button></div>
  </section>
 <section id="end" class="hide"><p id="sendMsg" class="note hide"></p><button id="resend" class="btn hide">重新提交</button>
- <div class="center fin"><div class="title">作答完成</div><div class="title thx">感谢您的参与！</div><div id="codeBox"><button class="btn" id="copyCode">去提交 ▶</button><p class="tip">点下页的<b>提交</b></p></div></div>
+ <div class="center fin"><div class="title">作答完成</div><div class="title thx">感谢您的参与！</div><div id="codeBox"><button class="btn" id="copyCode">去提交 ▶</button></div></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
 </section>
 </div>
@@ -672,7 +672,7 @@ const SC9=[
  ['电脑亮起来了','晚上七点，/你在图书馆找了个空位，/面前的电脑还没开。','开机','好像有股劲儿/冒出来了。','学着学着，/你会感觉浑身都来了劲儿吗？',12.8],
  ['今天的课','上午，/你坐在教室里，/老师正在讲授新的内容。','拿起笔','好像还能学进去/不少东西呢……','学习或上课时，/你会觉得自己精力充沛，/学起东西也得心应手吗？',7.4],
  ['最近都在学什么呀？','课间，你在走廊遇到了朋友。/对方问你：/“最近都在学什么呀？”','','说到这门课，/还有件挺有意思的事……','你会对自己正在学的东西/充满热情吗？',6.6],
- ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','','如果让大家/直接选一张表情呢？','学到的东西/会让你冒出新的想法吗？',9],
+ ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','','如果让大家/直接选一张表情呢？','学习时，/你会冒出新的想法吗？',9],
  ['再躺一会儿','早上七点半，闹钟响了。/你还裹在被子里，/只露出半张脸。','关闭闹钟','还有点困……/今天第一节是什么课来着？','早上刚醒来，/你会有想去上课的念头吗？',8],
  ['安安静静地学一会儿','午后的自习室里，/窗外的树影落在书页上。/你翻到上次放书签的地方。','','这样静静地学一会儿，/感觉挺好。','专心学习的时候，/你会感到开心吗？',6.5],
  ['原来已经学了这么多','整理书包时，/你翻出开学时用的笔记本。/封面上还留着一个小爪印。','翻一翻','这些都是我/学会的呀。','回头看看自己一路学过的东西，/你会为此感到自豪吗？',9.4],
@@ -684,6 +684,7 @@ const lines=s=>s.split('/').map(x=>`<span class="ln">${x}</span>`).join('');
 function qFit(q){
  const el=$('qtext'),p=q.split('/');$('qbox').classList.remove('hide');el.style.fontSize='';
  const over=()=>[...el.querySelectorAll('.ln')].some(l=>l.scrollWidth>l.clientWidth);
+ el.innerHTML=lines(p.join(''));for(let f=parseFloat(getComputedStyle(el).fontSize);f>=16;f-=.5){el.style.fontSize=f+'px';if(!over())return}el.style.fontSize='';
  if(p.length>2){el.innerHTML=lines(p[0]+p[1]+'/'+p.slice(2).join(''));if(!over())return}
  el.innerHTML=lines(q);if(over())fitLn(el);
 }
