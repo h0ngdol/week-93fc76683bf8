@@ -370,26 +370,29 @@ function s5phone(t,b){
 }
 /* 06 조용히 읽기 */
 function s6(t,a){
- const down=a<0?0:seg(a,2.2,3.4),dy=Math.round(down*-96);
- ctx.save();ctx.translate(0,dy);
- R(0,0,160,144,'#f6e6d2');skyWin(30,8,100,46,'#bfe6ff');
- const sw=Math.sin(t*1.1)*3;[[38,10,30],[96,6,28],[74,4,20]].forEach(([x,y,w],i)=>{R(x+sw*(i%2?1:-1),y,w,14,'#62ad6a');R(x+6+sw,y+10,w-10,9,'#4f9a5a')});
- R(0,66,160,54,'#c9a27a');R(0,66,160,3,'#e0b98a');
- box(22,72,116,44,'#fffdf6');R(79,72,2,44,'#cfc6e0');
- for(let i=0;i<5;i++){R(30,80+i*7,42,2,'#8a8fa3');R(88,80+i*7,42-(i%2)*10,2,'#8a8fa3')}
- R(122,70,5,20,'#ef476f');
- A(.18,()=>[[34,70],[88,88],[112,74],[60,96]].forEach(([x,y],i)=>{R(x+sw*2,y+(i%2),16,9,'#3d6b45');R(x+5+sw*2,y-3,8,15,'#3d6b45')}));
- const k=a<0?0:seg(a,.4,1.8);if(k>0){R(30,97,42*k,3,'#ff9f6e')}
- paw(a<0?22:26+42*k-6,a<0?104:100,48,132);paw(124,104,112,132);
- /* 책상 아래 */
- R(0,120,160,10,'#8a6340');R(0,130,160,110,'#6b5478');R(0,214,160,30,'#8a7660');
- R(10,130,8,86,'#5e4028');R(142,130,8,86,'#5e4028');
- box(50,130,60,34,'#3fb8a8');box(44,160,72,12,'#a56f45');R(50,173,5,41,'#5e4028');R(105,173,5,41,'#5e4028');
- box(58,172,13,38,'#f2a65a');box(89,172,13,38,'#f2a65a');R(55,208,19,7,'#ffe0b5');R(86,208,19,7,'#ffe0b5');
- for(let i=0;i<22;i++){const x=108+i*1.9,y=162-Math.pow(i/21,2)*30+Math.sin(t*2-i*.18)*(i/21)*7;R(x,y-1,6,9,O)}
- for(let i=0;i<22;i++){const x=108+i*1.9,y=162-Math.pow(i/21,2)*30+Math.sin(t*2-i*.18)*(i/21)*7;R(x,y,4,7,i>18?'#ffe0b5':i%6<2?'#d9874a':'#f2a65a')}
- A(seg(a,3.4,4),()=>{const f=Math.sin(t*3)*2;T('呼噜…',30,150+f,10,'#fff3d6');T('呼噜…',42,190-f,8,'#e9dcf5')});
- ctx.restore();
+ const k=a<0?0:seg(a,.3,2.6),happy=a>=2;
+ R(0,0,160,144,'#fbdcae');for(let x=6;x<160;x+=18)R(x,0,7,100,'#fde4bd');
+ /* 노을빛 창문과 나뭇잎, 커튼 */
+ box(34,8,92,66,'#ffd38a','#fff6e6');R(34,52,92,22,'#ffbe7a');disk(108,26,8,'#fff1c2');
+ const sw=Math.round(Math.sin(t*1.2)*2);[[46,14,11],[58,10,9],[38,28,8]].forEach(([x,y,r],i)=>disk(x+sw*(i%2?1:-1),y,r,i%2?'#8fbf6a':'#79ad5c'));
+ R(79,8,2,66,'#fff6e6');R(34,40,92,2,'#fff6e6');R(30,75,100,4,'#c98d5a');
+ [[14,1],[126,-1]].forEach(([x])=>{box(x,4,19,74,'#e98e73','#b86450');R(x+5,4,3,74,'#f4a78d');R(x+12,4,2,74,'#f4a78d')});
+ /* 살랑이는 꼬리 */
+ for(const [g,c] of [[1,O],[0,'#f2a65a']])for(let i=0;i<=20;i++){const q=i/20,x=108+q*34,y=98-q*q*34+Math.sin(t*2.2-q*3)*q*6;disk(Math.round(x),Math.round(y),Math.round(6-2*q)+g,g?c:i>17?'#ffe0b5':c)}
+ cat(40,26,5,'calm');if(happy)lids(40,26,5,'happy');else eyes(40,26,5,1);
+ if(happy){disk(52,64,4,'#ff9fa8');disk(108,64,4,'#ff9fa8')}
+ /* 책상 */
+ R(0,98,160,46,'#b77a4b');R(0,98,160,3,'#d99c66');
+ box(36,106,88,32,'#fffaf0');R(79,106,2,32,'#e3d6c0');for(let i=0;i<4;i++){R(42,112+i*6,32,2,'#b9a993');R(86,112+i*6,32-(i%2)*9,2,'#b9a993')}
+ R(42,124,32*k,3,'#ff9f6e');
+ /* 김 나는 머그, 화분 */
+ box(137,104,15,17,'#ff8f7e');R(153,108,4,9,O);R(153,111,2,3,'#b77a4b');R(139,107,11,3,'#8a5a40');
+ for(let i=0;i<3;i++){const q=(t*.5+i/3)%1;A(.8*(1-q),()=>R(141+i*3+Math.round(Math.sin(q*6+i)*2),102-q*20,2,4,'#fff'))}
+ box(7,106,17,14,'#c9785a');disk(10,100,5,'#79ad5c');disk(17,96,6,'#8fbf6a');disk(23,102,4,'#79ad5c');
+ paw(30,110,48,90);paw(114,110,112,90);
+ /* 햇살과 음표 */
+ A(.13,()=>{for(let y=8;y<144;y+=2)R(96-y*.6,y,34,2,'#fff6c9')});
+ A(seg(a,2.4,3),()=>{const f=Math.sin(t*3)*2;T('♪',24,62+f,13,'#e0785a');T('♪',140,48-f,10,'#e0785a');T('呼噜…',26,90-f,8,'#a05a3c')});
 }
 /* 07 노트 넘겨 보기 */
 function s7(t,a){
@@ -445,7 +448,7 @@ function s9(t,a){
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 감탄 말풍선: [글자, 버튼 누른 뒤 몇 초, x, y] */
-const EMO=[['哇！',2.5,22,70],['嗯！',3.4,140,72],['哇～',2,62,74],['啊！',1.4,120,102],['嗯…？',3.2,139,78],['呼～♪',3.9,128,104],['哇…',4.6,128,18],['唔…',3,80,40],['咦？！',3.5,28,70]];
+const EMO=[['哇！',2.5,22,70],['嗯！',3.4,140,72],['哇～',2,62,74],['啊！',1.4,120,102],['嗯…？',3.2,139,78],['呼～♪',3.4,134,18],['哇…',4.6,128,18],['唔…',3,80,40],['咦？！',3.5,28,70]];
 function emo(k,a){const [w,at,x,y]=EMO[k];if(a<at)return;const up=Math.round(Math.max(0,1-(a-at)/.25)*4),bw=w.length*10+8;
  box(x-bw/2,y-9+up,bw,18,'#fff');R(x-3,y+10+up,7,2,O);R(x-2,y+9+up,5,2,'#fff');R(x-1,y+12+up,3,2,O);T(w,x,y+1+up,10,'#e0455f','center',900)}
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
@@ -495,7 +498,7 @@ function runScene(n){
  b.onclick=()=>{
   b.classList.add('hide');sk.classList.remove('hide');hint('点击“跳过”可快进');stopSound();audio();actAt=performance.now();
   if(k===4)dingT=setTimeout(ding,1800);
-  if(k===5)timer=setTimeout(()=>{startPurr();timer=setTimeout(think,(s[5]-3)*1000+400)},3000);
+  if(k===5)timer=setTimeout(()=>{startPurr();timer=setTimeout(think,(s[5]-2)*1000+400)},2000);
   else timer=setTimeout(think,s[5]*1000);
  };
  sk.onclick=()=>{clearTimeout(timer);stopSound();actAt=performance.now()-12000;think()};
