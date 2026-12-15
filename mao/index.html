@@ -366,16 +366,13 @@ function sideCat(x,y,t,mood,eyeDown,pose){
 }
 /* 옆에서 본 노트북: open 0 닫힘 ~ 1 열림 */
 function laptopSide(open){
- const hx=124,hy=111,L=46,th=(178-110*open)*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th);
- /* 화면 빛: 계단 모양 */
- if(open>.6)A(.16*(open-.6)/.4,()=>{for(let y=68;y<108;y+=4){const k=(y-68)/40;R(92+Math.round(k*2)*2,y,Math.round((52-44*k)/2)*2,4,'#cfe8ff')}});
- const lid={},glow={};
- for(let d=0;d<=L;d+=.5)for(let w=-1.5;w<=1.5;w+=.5){
-  const i=Math.floor(hx+cs*d+sn*w),j=Math.floor(hy-sn*d+cs*w);lid[i+','+j]='#cfcbe4';if(open>.4&&w<=-1&&d>4&&d<L-3)glow[i+','+j]='#bfe6ff'}
- blocks(0,0,1,Object.assign(lid,glow));
- box(82,107,48,9,'#cfcbe4');R(84,108,44,1,'#e8e5f6');for(let i=0;i<9;i++){R(86+i*4.6,110,3,2,'#8f89b0');R(88+i*4.6,113,3,2,'#8f89b0')}
- if(open>.4){const lx=hx+cs*L*.5,ly=hy-sn*L*.5;R(Math.round(lx)+2,Math.round(ly)-1,2,2,'#8f89b0')}
-
+ const hx=124,hy=111,L=46,th=(178-110*open)*Math.PI/180;
+ const seg_=(w,c,off)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(hx+off,hy-off);ctx.lineTo(hx+Math.cos(th)*L+off,hy-Math.sin(th)*L-off);ctx.stroke()};
+ if(open>.6)A(.14*(open-.6)/.4,()=>{ctx.fillStyle='#cfe8ff';ctx.beginPath();ctx.moveTo(124,108);ctx.lineTo(142,68);ctx.lineTo(92,66);ctx.lineTo(96,108);ctx.fill()});
+ /* 위판도 아래판처럼 또렷한 네모 도트로 */
+ const brush=(w,c,off)=>{for(let d=0;d<=L;d+=.5){const x=Math.round(hx+Math.cos(th)*d+off),y=Math.round(hy-Math.sin(th)*d-off);R(x-(w>>1),y-(w>>1),w,w,c)}};
+ brush(6,O,0);brush(4,'#cfcbe4',0);if(open>.4)brush(1,'#bfe6ff',-1);
+ box(84,111,44,5,'#cfcbe4');R(88,112,34,1,'#8f89b0');
 }
 /* 01 컴퓨터 켜기 */
 function s1(t,a){
@@ -481,7 +478,7 @@ function s4(t,a){
   if(k>0)A(k*1.5,()=>{ctx.save();ctx.translate(x,50);const z=.4+.6*k+Math.sin(Math.PI*k)*.12;ctx.scale(z,z);bigFace(0,0,i);ctx.restore()})});
  /* 선생님: 리커트를 가리키며 질문 */
  teacher(6,74,3,1);for(let n=0;n<10;n++)R(39+n,101-n*2.6,2,3,'#8a6340');
- A(a<0?seg(t,.3,.6):1-seg(a,2.8,3.2),()=>{box(46,76,108,15,'#fff');R(42,85,4,4,O);R(43,86,3,2,'#fff');R(38,89,3,3,O);T('要怎么知道大家今天的心情呢？',100,84,7,'#2a1f3d')});
+ A(a<0?1:1-seg(a,7.6,8.2),()=>{box(46,72,108,14,'#fff');R(42,80,4,4,O);R(43,81,3,2,'#fff');R(38,84,3,3,O);T('要怎么知道大家今天的心情呢？',100,79.5,7,'#2a1f3d');});
  friend(128,118,3,'bunny');
  R(0,132,160,12,'#c9a27a');backCat(48,111,4);
  /* 머리 위: 엉킨 실타래 → 전구 */
@@ -645,7 +642,7 @@ const MT=[8.4,4.8,5.9,5.4,1,2.8,3.1,4.8,5.3];
 let mindT=null;
 function mindLater(k,delay){clearTimeout(mindT);mindT=setTimeout(()=>{mindTx=SC9[k][3];mindAt=performance.now()},delay*1000)}
 /* 마음의 소리: 그림 안 말풍선. [가운데 x, 위 y] */
-const MPOS=[[80,100,80,143],[80,112,80,143],[44,18,44,60],[80,65,80,110],[100,22,66,55],[120,6,86,52],[80,103,80,142],[80,96,80,142],[80,106,80,142]];
+const MPOS=[[80,100,80,143],[80,112,80,143],[44,18,44,60],[100,89,86,111],[100,22,66,55],[120,6,86,52],[80,103,80,142],[80,96,80,142],[80,106,80,142]];
 /* 말풍선 꼬리: 말하는 쪽을 가리켜요 */
 function tail(x,y,w,h,tx,ty){const bx=cl(tx,x+9,x+w-9),down=ty>y,by=down?y+h:y;
  ctx.beginPath();ctx.moveTo(bx-5,by);ctx.lineTo(tx,ty);ctx.lineTo(bx+5,by);ctx.fillStyle='#fff8e7';ctx.fill();ctx.strokeStyle=O;ctx.lineWidth=1;ctx.lineJoin='round';ctx.stroke();
@@ -672,7 +669,7 @@ const SC9=[
  ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','','如果让大家/直接选一张表情呢？','学到的东西/会让你冒出新的想法吗？',10.2],
  ['再躺一会儿','早上七点半，闹钟响了。/你还裹在被子里，/只露出半张脸。','关闭闹钟','还有点困……/今天第一节是什么课来着？','早上刚醒来，/你会有想去上课的念头吗？',8],
  ['安安静静地学一会儿','午后的自习室里，/窗外的树影落在书页上。/你翻到上次放书签的地方。','','这样静静地学一会儿，/感觉挺好。','专心学习的时候，/你会感到开心吗？',6.5],
- ['原来已经学了这么多','整理书包时，/你翻出开学时用的笔记本。/封面上还留着一个小爪印。','翻一翻','这些都是我/一点点学会的呀。','回头看看自己一路学过的东西，/你会为此感到自豪吗？',9.4],
+ ['原来已经学了这么多','整理书包时，/你翻出开学时用的笔记本。/封面上还留着一个小爪印。','翻一翻','这些都是我/学会的呀。','回头看看自己一路学过的东西，/你会为此感到自豪吗？',9.4],
  ['周围慢慢安静了','傍晚，图书馆里的人渐渐多了。/你接着读刚才没看完的那一页。','','这会儿，/心思全在书里了。','学习时，/你会渐渐沉浸在所学的内容里吗？',7.6],
  ['已经这个点了？','晚上七点，/你坐在窗边用电脑整理笔记。/窗外还有一丝天光。','看看时间','咦，刚才不还是七点吗？','你会学得特别入迷，/连时间和周围的一切都忘了吗？',6.6]
 ];
