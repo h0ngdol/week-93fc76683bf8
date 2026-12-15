@@ -373,7 +373,8 @@ function laptopSide(open){
  for(let d=0;d<=L;d+=.5)for(let w=-1.5;w<=1.5;w+=.5){
   const i=Math.floor(hx+cs*d+sn*w),j=Math.floor(hy-sn*d+cs*w);lid[i+','+j]='#cfcbe4';if(open>.4&&w<=-1&&d>4&&d<L-3)glow[i+','+j]='#bfe6ff'}
  blocks(0,0,1,Object.assign(lid,glow));
- box(84,111,44,5,'#cfcbe4');R(88,112,34,2,'#8f89b0');
+ box(82,107,48,9,'#cfcbe4');R(84,108,44,1,'#e8e5f6');for(let i=0;i<9;i++){R(86+i*4.6,110,3,2,'#8f89b0');R(88+i*4.6,113,3,2,'#8f89b0')}
+ if(open>.4){const lx=hx+cs*L*.5,ly=hy-sn*L*.5;R(Math.round(lx)+2,Math.round(ly)-1,2,2,'#8f89b0')}
 
 }
 /* 01 컴퓨터 켜기 */
