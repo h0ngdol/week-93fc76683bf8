@@ -400,7 +400,7 @@ function s1(t,a){
  R(0,0,160,144,'#4a3b6b');box(8,8,144,108,'#2a2547');R(14,14,132,96,'#fffdf6');R(14,14,132,8,'#cfcbe4');[19,25,31].forEach((x,i)=>R(x,17,3,3,['#ef476f','#ffd166','#8be0a4'][i]));
  T('在线学习的现状研究',80,31,8.5,'#2a1f3d');T('摘要',26,43,7,'#6a5aa8','left',900);
  const W=[108,112,100,110,96,104];
- W.forEach((w,i)=>{const y=52+i*9.5,k=seg(b,.9+i*1.05,1.95+i*1.05);
+ W.forEach((w,i)=>{const y=52+i*9.5,k=seg(b,.9+i*1.3,2.1+i*1.3);
   if(k>0&&(i===1||i===3||i===4))R(25,y-3,Math.round((w+2)*k),7,'#ffe27a');
   for(let x=26;x<26+w;x+=9)R(x,y,((x/9+i)%3<1)?5:7,2,'#6d6785');
   if(k>0&&k<1){const cx=26+w*k;R(cx,y-4,1,9,O)}});
@@ -433,8 +433,8 @@ function s2(t,a){
 }
 /* 03 복도의 친구 */
 /* 팔 하나: (x,y)는 어깨, d 는 바깥 방향 */
-function armAt(x,y,d,sleeve,fur,toe,up){const s=3,k=up?-1:1,paw=[[d,2*k],[2*d,2*k],[d,3*k],[2*d,3*k]];
- blocks(x,y,s,cells([sleeve,[[0,0],[d,0],[d,k]]],[fur,paw],[toe,[up?paw[2]:paw[3]]]))}
+function armAt(x,y,d,sleeve,fur,toe,up){const s=3,k=up?-1:1,paw=[[d,k],[2*d,k],[d,2*k],[2*d,2*k]];
+ blocks(x,y,s,cells([sleeve,[[0,0],[d,0]]],[fur,paw],[toe,[up?paw[2]:paw[3]]]))}
 function s3arms(ask,t){
  armAt(27,109,-1,'#3fb8a8','#f2a65a','#c9773a');armAt(66,ask?109:112,1,'#3fb8a8','#f2a65a','#c9773a',!ask);
  armAt(101,ask?113:110,-1,'#ff9f7a','#fff','#e4dcf1',ask);armAt(128,110,1,'#ff9f7a','#fff','#e4dcf1');
@@ -607,7 +607,7 @@ function s7(t,a){
 function s8(t,a){
  R(0,0,160,144,'#efe6f6');shelves();skyWin(100,14,46,34,'#ffb37a');
  const w=(x,k,c)=>{friend(x,50,3,k);R(x+4,75,22,13,c)},n=Math.max(0,a);
- A(1-.72*seg(n,3.6,6.4),()=>{w(14,'bunny','#ff9f7a');w(116,'bear','#6ec1ff')});
+ A(1-.72*seg(n,3.2,6.4),()=>{w(Math.round(4+n*6.5),'bunny','#ff9f7a');w(Math.round(126-n*6.5),'bear','#6ec1ff')});
  A(a<0?0:seg(a,3,6)*.4,()=>R(0,0,160,88,'#fff'));
  R(0,86,160,58,'#a56f45');R(0,86,160,3,'#c48a5c');
  const up=a<0?0:seg(a,.2,1.6)*14;
@@ -641,7 +641,7 @@ function s9(t,a){
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 속마음이 뜨는 시점(초) */
-const MT=[9.6,4.8,5.9,3,1,2.8,3.1,4.8,5.3];
+const MT=[8.4,4.8,5.9,3,1,2.8,3.1,4.8,5.3];
 let mindT=null;
 function mindLater(k,delay){clearTimeout(mindT);mindT=setTimeout(()=>{mindTx=SC9[k][3];mindAt=performance.now()},delay*1000)}
 /* 마음의 소리: 그림 안 말풍선. [가운데 x, 위 y] */
@@ -656,15 +656,15 @@ function mind(k){
  const lin=cl((performance.now()-mindAt)/(k===1?650:1300),0,1),ls=mindTx.split('/'),[cx,y0,tx,ty]=MPOS[k];
  const e=v=>1-Math.pow(1-cl(v,0,1),3),q=e(lin);
  let x,y,w,h;
- {ctx.font=(k===2?'800 6.5px':'800 8px')+' system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
-  w=Math.round(Math.max(...ls.map(s=>ctx.measureText(s).width)))+12;h=ls.length*(k===2?9:11)+(k===2?5:6);x=Math.round(cl(cx-w/2,3,157-w));y=y0}
+ {ctx.font='800 7px system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
+  w=Math.round(Math.max(...ls.map(s=>ctx.measureText(s).width)))+12;h=ls.length*9+5;x=Math.round(cl(cx-w/2,3,157-w));y=y0}
  const down=ty>y;
  A(q,()=>{const yy=y+(1-q)*(down?5:-5);box(x+2,yy,w-4,h,'#fff8e7');box(x,yy+2,w,h-4,'#fff8e7');R(x+2,yy+2,w-4,h-4,'#fff8e7');
-  ls.forEach((s,i)=>T(s,x+w/2,yy+(k===2?7.2+i*9:8.8+i*11),k===2?6.5:8,'#2a1f3d'))});
+  ls.forEach((s,i)=>T(s,x+w/2,yy+7.2+i*9,7,'#2a1f3d'))});
 }
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
 const SC9=[
- ['电脑亮起来了','晚上七点，/你在图书馆找了个空位，/面前的电脑还没开。','开机','好像有股劲儿/冒出来了。','学着学着，/你会感觉浑身都来了劲儿吗？',11.8],
+ ['电脑亮起来了','晚上七点，/你在图书馆找了个空位，/面前的电脑还没开。','开机','好像有股劲儿/冒出来了。','学着学着，/你会感觉浑身都来了劲儿吗？',12.8],
  ['今天的课堂练习','第二天上午，/老师出了一道课堂练习。/你就在座位上做起来。','开始做题','有劲儿，接着做吧。','学习或上课时，/你会觉得自己既有精神，/也有能力完成眼前的任务吗？',6.6],
  ['最近都在学什么呀？','课间，你在走廊遇到了朋友。/对方问你：/“最近都在学什么呀？”','','说到这门课，/还有件挺有意思的事……','你会对自己正在学的东西/充满热情吗？',6.6],
  ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','','如果让大家/直接选一张表情呢？','学到的东西/会让你冒出新的想法吗？',8.4],
@@ -717,7 +717,7 @@ const chime=(fs,gap=.09,vol=.09)=>fs.forEach((f,i)=>tone(f,.4,vol,'sine',0,i*gap
 const pop=(f=600)=>tone(f,.09,.12,'triangle',f*1.7),scratch=()=>{noise(.09,.07,4200,1.3);setTimeout(()=>noise(.11,.06,3600,1.3),120)},flip=()=>noise(.3,.3,1500,.6),step=v=>noise(.07,v,350,1.2),tick=()=>tone(1900,.03,.07,'square');
 /* 버튼을 누른 뒤 [초, 소리] — 순서는 문항 01~09 */
 const SFX=[
- [[.5,()=>page(.07)],[1.4,keytap],[2.9,keytap],[3.0,()=>pop(520)],[4.2,()=>room(7.4,.06)]],
+ [[.5,()=>page(.07)],[1.4,keytap],[2.9,keytap],[3.0,()=>pop(520)],[4.2,()=>room(8.6,.06)]],
  [.8,1,1.35,1.6,1.8,2.15,2.35,2.6,2.95,3.15,3.5,3.7,3.95,4.35,4.5].map(t=>[t,keytap]).concat([[4.8,()=>pop(620)]]),
  [[.3,()=>pop(660)],...[3.2,3.5,3.8,4.1,4.4,4.7,5].map((t,i)=>[t,()=>pop(420+i*60)])],
  [[.1,()=>tone(330,.3,.06,'triangle',440)],[7,()=>chime([1568,2093],.05,.09)],...[0,1,2,3,4].map(i=>[4.8+i*.35,()=>pop(500+i*90)])],
