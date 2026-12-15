@@ -183,8 +183,7 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
  <button class="btn back hide" id="skip">跳过动画 ⏩</button>
  <div id="qbox" class="qbox hide"><p class="frame">过去一个月里，遇到类似的时刻</p><div id="qtext"></div><span class="lv" id="chip"></span></div>
  <div id="gbox" class="hide nav"><button class="btn back" id="backBtn">◀ 上一步</button><button class="btn" id="nextBtn" disabled>下一步 ▶</button></div>
- <p id="hint" class="hint"></p>
-</section>
+ </section>
 <section id="end" class="hide"><p id="sendMsg" class="note hide"></p><button id="resend" class="btn hide">重新提交</button>
  <div class="center"><div class="title">作答完成</div><p class="sub">感谢您的参与！</p><div id="codeBox"><p class="sub" style="margin-top:14px"><b>最后一步:点下面的按钮<br>再点“提交”</b></p><button class="btn" id="copyCode">去提交 ▶</button><p class="sub" id="onceNote" style="margin-top:10px"></p></div><button class="linkbtn" id="again">回到开头</button></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
@@ -369,7 +368,6 @@ function s5(t,a){
  const sh=off?0:(Math.floor(t*14)%2?1:-1);
  box(112+sh,56,40,24,'#ff7f8e');R(116+sh,60,32,16,'#1d1a2e');digits(off?'07:31':'07:30',119+sh,64,1.5,'#8be0a4');
  if(!off){R(112+sh,50,9,5,O);R(143+sh,50,9,5,O);T('铃铃铃',132,42,9,'#e0455f')}
- else{const k=seg(a,0,.45);paw(44+k*74,104-k*60,60,112)}
 }
 /* 내 눈에 보이는 폰 화면 */
 function s5phone(t,b){
@@ -466,8 +464,8 @@ function s9(t,a){
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 감탄 말풍선: [글자, 버튼 누른 뒤 몇 초, x, y] */
-const EMO=[['哇！',4.4,24,50],['嗯！',3.4,140,72],['还有还有！',2.2,80,78],['啊！',1.4,120,102],['嗯…？',3.2,139,78],['呼～♪',3.4,134,18],['哇…',4.6,128,18],['唔…',3,80,40],['咦？！',3.5,28,70]];
-function emo(k,a){const [w,at,x,y]=EMO[k];if(a<at)return;const up=Math.round(Math.max(0,1-(a-at)/.25)*4),bw=w.length*10+8;
+const EMO=[['哇！',4.4,24,50],['嗯！',3.4,140,72],['还有还有！',2.2,80,78],['啊！',1.4,120,102],null,['呼～♪',3.4,134,18],['哇…',4.6,128,18],['唔…',3,80,40],['咦？！',3.5,28,70]];
+function emo(k,a){if(!EMO[k])return;const [w,at,x,y]=EMO[k];if(a<at)return;const up=Math.round(Math.max(0,1-(a-at)/.25)*4),bw=w.length*10+8;
  box(x-bw/2,y-9+up,bw,18,'#fff');R(x-3,y+10+up,7,2,O);R(x-2,y+9+up,5,2,'#fff');R(x-1,y+12+up,3,2,O);T(w,x,y+1+up,10,'#e0455f','center',900)}
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
 const SC9=[
@@ -533,13 +531,12 @@ function setScene(n){
  ['dlg','act','skip','qbox','gbox'].forEach(i=>$(i).classList.add('hide'));$('gauge').classList.add('off');$('dlg').onclick=null;$('cv').onclick=null;
  $('gfill').style.height='0%';$('ghandle').style.bottom='0%';window.scrollTo(0,0);
 }
-const hint=t=>{$('hint').textContent=t};
 function runScene(n){
  setScene(n);const k=sceneI,s=SC9[k],b=$('act'),sk=$('skip');
- b.textContent=s[2];b.classList.remove('hide');hint('点击按钮');
+ b.textContent=s[2];b.classList.remove('hide');
  if(k===4)startAlarm();if(k===7)startAmb();
  b.onclick=()=>{
-  b.classList.add('hide');sk.classList.remove('hide');hint('点击“跳过”可快进');stopSound();audio();actAt=performance.now();
+  b.classList.add('hide');sk.classList.remove('hide');stopSound();audio();actAt=performance.now();
   playSfx(k);if(k===7)startAmb(4.3);
   if(k===5)timer=setTimeout(()=>{startPurr();timer=setTimeout(think,(s[5]-2)*1000+400)},2000);
   else timer=setTimeout(think,s[5]*1000);
@@ -547,7 +544,7 @@ function runScene(n){
  sk.onclick=()=>{clearTimeout(timer);stopSound();actAt=performance.now()-12000;think()};
  function think(){
   sk.classList.add('hide');say('心声',s[3].replace(/\//g,''),'mind');
-  b.textContent='下一步 ▶';b.classList.remove('hide');hint('点击“下一步”');
+  b.textContent='下一步 ▶';b.classList.remove('hide');
   b.onclick=()=>gaugePhase(n);
  }
 }
@@ -570,7 +567,7 @@ $('gauge').addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowUp'||k==='A
 (function(){const tk=$('gtrack');for(let i=0;i<7;i++){const d=document.createElement('i');d.className='tick';d.style.bottom=(i/6*100)+'%';tk.appendChild(d)}})();
 function gaugePhase(n){
  const k=S.ord[n],s=SC9[k];
- $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');hint('滑动能量条，点击“下一步”');$('qbox').classList.remove('hide');$('qtext').innerHTML=lines(s[4]);fitLn($('qtext'));
+ $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');$('qbox').classList.remove('hide');$('qtext').innerHTML=lines(s[4]);fitLn($('qtext'));
  gv=0;gTouched=false;gMoves=0;drag=false;if(S.val[k]!==''){gv=S.val[k];gTouched=true}upd();gT=performance.now();
  $('gauge').classList.remove('off');$('gbox').classList.remove('hide');$('backBtn').style.visibility='visible';
  const keep=()=>{S.rt[k]=(S.rt[k]||0)+Math.round(performance.now()-gT);S.mv[k]=(S.mv[k]||0)+gMoves;if(gTouched){S.val[k]=gv;if(S.first[k]==='')S.first[k]=gv}$('gauge').classList.add('off')};
