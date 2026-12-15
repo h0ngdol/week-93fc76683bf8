@@ -426,14 +426,14 @@ function armAt(x,y,d,sleeve,fur,toe,up){const s=3,k=up?-1:1,paw=[[d,2*k],[2*d,2*
  blocks(x,y,s,cells([sleeve,[[0,0],[d,0],[d,k]]],[fur,paw],[toe,[up?paw[2]:paw[3]]]))}
 function s3arms(ask,t){
  armAt(27,109,-1,'#3fb8a8','#f2a65a','#c9773a');armAt(66,ask?109:112,1,'#3fb8a8','#f2a65a','#c9773a',!ask);
- armAt(105,ask?113:110,-1,'#ff9f7a','#fff','#e4dcf1',ask);armAt(128,110,1,'#ff9f7a','#fff','#e4dcf1');
+ armAt(101,ask?113:110,-1,'#ff9f7a','#fff','#e4dcf1',ask);armAt(128,110,1,'#ff9f7a','#fff','#e4dcf1');
 }
 function s3(t,a){
  R(0,0,160,144,'#e4dcf1');for(let i=0;i<3;i++)skyWin(12+i*52,12,32,40,'#cfeaff');R(0,112,160,32,'#b9a58c');R(0,110,160,3,'#8a7660');
  const n=a<0?0:a,answer=n>=2.9,b=answer&&Math.floor(t*2)%2?1:0;
  cat(24,76,3,answer?'calm':'normal');
- R(107,105,21,17,'#ff9f7a');friend(100,76,3.5,'bunny');
- R(109,122,6,5,O);R(120,122,6,5,O);
+ R(104,105,24,17,'#ff9f7a');friend(96,70,4,'bunny');
+ R(106,122,7,5,O);R(119,122,7,5,O);
  /* 가는 팔: 토끼와 고양이 */
  s3arms(!answer,t);
  /* 토끼의 질문 */
