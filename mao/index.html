@@ -543,9 +543,9 @@ function s6(t,a){
  spr(BIRD,{o:O,b:'#ffd23f',y:'#fff3d6',w:'#ffd23f',e:O,k:'#ff9f43'},105,52,2);
  spr(BIRD,{o:O,b:'#7cc4ff',y:'#fff3d6',w:'#7cc4ff',e:O,k:'#ff9f43'},122,52,2);
  const typing=a>=.3&&a<6.2,tap=typing&&Math.floor(t*5)%2;
- sideCat(26,44,t*.6,a>=2.8?2:0,true,tap?1:0);
+ sideCat(26,44,t*.6,a>=1.8?2:0,true,tap?1:0);
  R(0,116,160,28,'#a56f45');R(0,116,160,3,'#c48a5c');
- laptopSide(1);ctx.save();ctx.beginPath();ctx.rect(80,96,18,20);ctx.clip();sideCat(26,44,t*.6,a>=2.8?2:0,true,tap?1:0);ctx.restore();
+ laptopSide(1);ctx.save();ctx.beginPath();ctx.rect(80,96,18,20);ctx.clip();sideCat(26,44,t*.6,a>=1.8?2:0,true,tap?1:0);ctx.restore();
  /* 고양이 바로 앞의 커피 */
  box(52,104,14,16,'#ff9f7a');R(54,105,10,3,'#7a4a34');box(67,108,3,7,'#ff9f7a');
  const st=Math.floor(t*1.5)%2;R(55+st*2,95,2,5,'#fff');R(61-st*2,93,2,5,'#fff');
