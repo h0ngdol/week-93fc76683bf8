@@ -342,10 +342,11 @@ function s4(t,a){
 }
 /* 05 알람 */
 function s5(t,a){
+ if(a>=1.1)return s5phone(t,a-1.1);
  const off=a>=0;
  R(0,0,160,144,'#f8dfc9');skyWin(14,12,42,36,'#aee0ff');R(40,18,7,7,'#ffe27a');
  box(2,54,100,40,'#8a6340');box(10,60,78,26,'#fff');
- cat(22,58,4,'normal');if(off)lids(22,58,4,'half');else lids(22,58,4,'half');
+ cat(22,58,4,'normal');lids(22,58,4,'half');
  /* 이불: 얼굴 절반만 */
  R(0,86,160,58,'#2e978a');R(0,86,108,4,O);R(0,90,108,6,'#fff3d6');R(0,96,160,48,'#3fb8a8');for(let i=0;i<6;i++)R(8+i*28,104+(i%2)*14,10,6,'#62cbbd');
  /* 협탁과 시계 */
@@ -353,8 +354,19 @@ function s5(t,a){
  const sh=off?0:(Math.floor(t*14)%2?1:-1);
  box(112+sh,56,40,24,'#ff7f8e');R(116+sh,60,32,16,'#1d1a2e');digits(off?'07:31':'07:30',119+sh,64,1.5,'#8be0a4');
  if(!off){R(112+sh,50,9,5,O);R(143+sh,50,9,5,O);T('铃铃铃',132,42,9,'#e0455f')}
- if(off){const k=seg(a,0,.5),b=seg(a,.6,1);const px=44+k*74-b*84,py=104-k*60+b*46;paw(px,py,60,112);
-  A(seg(a,1.3,1.7),()=>{box(56,100,62,40,'#2a2547');R(59,103,56,34,'#f7f5ff');T('课程提醒',87,111,7,'#8a84a8');T('八点上课',87,125,11)})}
+ else{const k=seg(a,0,.45);paw(44+k*74,104-k*60,60,112)}
+}
+/* 내 눈에 보이는 폰 화면 */
+function s5phone(t,b){
+ R(0,0,160,144,'#3fb8a8');for(let i=0;i<8;i++)R((i*47)%150,(i*31)%136,16,9,'#62cbbd');
+ box(36,6,88,134,'#2a2547');R(40,10,80,126,'#4a4280');R(68,10,24,4,'#2a2547');
+ digits('07:31',51,26,3,'#fff');T('周二',80,49,7,'#d9d3f5');
+ const k=seg(b,.7,1.05);
+ if(k>0){const y=Math.round(34+k*26);A(k,()=>{box(44,y,72,34,'#fff');box(48,y+5,10,10,'#ff9f6e','#ff9f6e');T('课程提醒',62,y+10,6.5,'#8a84a8','left');T('专业课 八点上课',80,y+24,8.2)})}
+ if(b>.7&&b<2.4)T('叮咚～',142,30+Math.floor(t*6)%2,9,'#fff','center',900);
+ paw(24,104,4,170);paw(120,104,156,170);
+ const open=seg(b,0,.8),h=Math.round(40*(1-open)+9);
+ R(0,0,160,h,'rgba(20,14,40,.55)');R(0,144-h,160,h,'rgba(20,14,40,.55)');
 }
 /* 06 조용히 읽기 */
 function s6(t,a){
@@ -433,7 +445,7 @@ function s9(t,a){
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 감탄 말풍선: [글자, 버튼 누른 뒤 몇 초, x, y] */
-const EMO=[['哇！',2.5,22,70],['嗯！',3.4,140,72],['哇～',2,62,74],['啊！',1.4,120,102],['嗯…？',2,88,46],['呼～♪',3.9,128,104],['哇…',4.6,128,18],['唔…',3,80,40],['咦？！',3.5,28,70]];
+const EMO=[['哇！',2.5,22,70],['嗯！',3.4,140,72],['哇～',2,62,74],['啊！',1.4,120,102],['嗯…？',3.2,139,78],['呼～♪',3.9,128,104],['哇…',4.6,128,18],['唔…',3,80,40],['咦？！',3.5,28,70]];
 function emo(k,a){const [w,at,x,y]=EMO[k];if(a<at)return;const up=Math.round(Math.max(0,1-(a-at)/.25)*4),bw=w.length*10+8;
  box(x-bw/2,y-9+up,bw,18,'#fff');R(x-3,y+10+up,7,2,O);R(x-2,y+9+up,5,2,'#fff');R(x-1,y+12+up,3,2,O);T(w,x,y+1+up,10,'#e0455f','center',900)}
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
@@ -442,7 +454,7 @@ const SC9=[
  ['今天的课堂练习','第二天上午，/老师在黑板上留了一道练习题。/你面前摊着一张草稿纸。','拿起笔','「嗯，接下来这几步/也能试试。」','学习或上课时，/你会觉得自己既有精神，/也有能力完成眼前的任务吗？',4.6],
  ['最近都在学什么呀？','课间，你在走廊遇到了朋友。/对方问你：/“最近都在学什么呀？”','聊一聊','「说到这门课，/还有件挺有意思的事……」','你会对自己正在学的东西/充满热情吗？',3.8],
  ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','想一想','「如果让大家直接选/一张表情呢？」','学到的东西/会让你冒出新的想法吗？',4.2],
- ['再躺一会儿','早上七点半，闹钟响了。/你还裹在被子里，/只露出半张脸。','关闭闹钟','「还有点困……/今天第一节是什么课来着？」','早上刚醒来，/你会有想去上课的念头吗？',3],
+ ['再躺一会儿','早上七点半，闹钟响了。/你还裹在被子里，/只露出半张脸。','关闭闹钟','「还有点困……/今天第一节是什么课来着？」','早上刚醒来，/你会有想去上课的念头吗？',4.8],
  ['安安静静地学一会儿','午后的自习室里，/窗外的树影落在书页上。/你翻到上次放书签的地方。','开始阅读','「这样静静地读一会儿，/感觉挺好。」','专心学习的时候，/你会感到开心吗？',5],
  ['原来已经学了这么多','整理书包时，/你翻出开学时用的笔记本。/封面上还留着一个小爪印。','翻一翻','「这些，/都是一点点学会的呀。」','回头看看自己一路学过的东西，/你会为此感到自豪吗？',6.6],
  ['周围慢慢安静了','傍晚，图书馆里的人渐渐多了。/你接着读刚才没看完的那一页。','继续阅读','「这会儿，/心思全在书里了。」','学习时，/你会渐渐沉浸在所学的内容里吗？',4.6],
@@ -465,7 +477,9 @@ function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)
 function beep(){const c=audio();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=988;g.gain.value=.03;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.11)}catch(e){}}
 function startAlarm(){stopSound();let k=0;alIv=setInterval(()=>{k++;if(k%4!==0){beep();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}},180)}
 function startPurr(){const c=audio();if(!c)return;try{const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.type='triangle';o.frequency.value=55;l.frequency.value=24;lg.gain.value=.05;g.gain.value=.05;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(c.destination);o.start();l.start();purr=[o,l];o.stop(c.currentTime+3);l.stop(c.currentTime+3)}catch(e){}}
-function stopSound(){if(alIv){clearInterval(alIv);alIv=null}if(purr){purr.forEach(o=>{try{o.stop()}catch(e){}});purr=null}}
+let dingT=null;
+function ding(){const c=audio();if(!c)return;try{[[1318,0],[1760,.14]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.5);o.connect(g);g.connect(c.destination);o.start(c.currentTime+d);o.stop(c.currentTime+d+.55)})}catch(e){}}
+function stopSound(){clearTimeout(dingT);if(alIv){clearInterval(alIv);alIv=null}if(purr){purr.forEach(o=>{try{o.stop()}catch(e){}});purr=null}}
 function say(who,txt,cls){const d=$('dlg');d.className='dlg '+cls;$('who').textContent=who;$('txt').innerHTML=lines(txt);fitLn($('txt'))}
 function setScene(n){
  clearTimeout(timer);stopSound();sceneI=S.ord[n];actAt=null;t0=performance.now();
@@ -480,6 +494,7 @@ function runScene(n){
  if(k===4)startAlarm();
  b.onclick=()=>{
   b.classList.add('hide');sk.classList.remove('hide');hint('点击“跳过”可快进');stopSound();audio();actAt=performance.now();
+  if(k===4)dingT=setTimeout(ding,1800);
   if(k===5)timer=setTimeout(()=>{startPurr();timer=setTimeout(think,(s[5]-3)*1000+400)},3000);
   else timer=setTimeout(think,s[5]*1000);
  };
