@@ -829,15 +829,15 @@ function fitQ(){document.querySelectorAll('#preList .q').forEach(q=>{let f=16;q.
 addEventListener('resize',fitQ);
 $('startBtn').onclick=()=>{if(showIfDone())return;S=fresh();buildPre();$('agree').checked=false;$('agreeGo').disabled=true;show('consent')};
 /* 시작 화면 */
-/* 첫 화면 인사: 한 손 흔들고, 배 앞에 손 모아 꾸벅 */
+/* 첫 화면 인사: 두 손 흔들고, 배 앞에 손 모아 꾸벅 */
 function hello(x,y,s,t){
  const u=t%5.2,O1='#f2a65a',TOE='#c9773a',G='#3fb8a8';
  const put=c=>blocks(x,y,s,c);
  if(u<2.4){
-  cat(x,y,s,'calm');
-  put(cells([G,[[1,11],[0,11],[0,12]]],[O1,[[0,13],[-1,13],[0,14],[-1,14]]],[TOE,[[-1,14]]]));
-  const w=Math.floor(u*4)%2;
-  put(cells([G,[[14,11],[15,11],[16,10],[16,9]]],[O1,[[16+w,7],[17+w,7],[16+w,8],[17+w,8]]],[TOE,[[17+w,7]]]));
+  /* 두 손 살짝 들고 흔들흔들 */
+  cat(x,y,s,'calm');const w=Math.floor(u*4)%2;
+  [-1,1].forEach(d=>{const X=i=>d>0?i:15-i,m=(c,a)=>[c,a.map(([i,j])=>[X(i),j])];
+   put(cells(m(G,[[14,11],[15,11],[15,10]]),m(O1,[[15+w,8],[16+w,8],[15+w,9],[16+w,9]]),m(TOE,[[16+w,8]])))});
   return}
  const bow=u>=2.9&&u<4.5,dy=bow?(u<3.05||u>=4.35?s:2*s):0;
  if(!bow)cat(x,y,s,'calm');
