@@ -165,10 +165,11 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
 .title{text-shadow:1px 1px 0 #ff7f57}
 .greet{font-size:min(16px,calc((100vw - 30px)/19));margin:14px 0 20px;line-height:2.05}#consent .chips{margin-bottom:16px}
 .endp{text-align:center;margin:12px 0;color:#ece8ff;font-weight:700;font-size:16px;line-height:1.9}
-.must{background:#fff6e0;color:#1f1a3a;border:3px solid #ffb055;border-radius:18px;padding:14px 8px;text-align:center;font-weight:800;font-size:16px;line-height:1.9;margin:14px 0 2px}
-.must .mh{font-weight:900;font-size:19px;color:#d4461f;margin-bottom:4px}
-.must b{color:#d4461f;background:linear-gradient(transparent 55%,#ffe27a 55%);font-size:19px}
-.must .red{color:#d4461f;font-weight:900}
+.fin{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+.fin .title{font-size:30px;margin-bottom:22px}
+.fin #codeBox .btn{margin:0}
+.tip{margin-top:16px;font-size:19px;font-weight:900;color:#fff}
+.tip b{display:inline-block;margin-left:6px;padding:2px 14px;border-radius:10px;background:#7b5cff;color:#fff}
 #qtext{font-size:19px;line-height:1.7}
 #end .note:empty{display:none}
 </style>
@@ -186,7 +187,7 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
 --><div class="greet"><p><span class="ln">亲爱的同学，您好！👋</span><span class="ln">本次调查旨在了解大学生</span><span class="ln">在日常学习中的投入情况，</span><span class="ln">感谢您的参与！</span></p></div><div class="chips"><div><i>⏱</i>5～8分钟</div><div><i>🙈</i>不记姓名</div><div><i>✋</i>自愿参加</div></div><div class="card2 warn"><h3><i>📝</i>作答说明</h3><div class="row2"><i>📅</i><div><span class="ln">按<mark>过去一个月</mark>的实际经历作答</span></div></div><div class="row2"><i>🎚️</i><div><span class="ln">按感受出现的<mark>频率</mark>进行选择</span></div></div><div class="row2"><i>⭕</i><div><span class="ln">答案<mark>没有对错</mark>之分</span></div></div><div class="row2"><i>1️⃣</i><div><span class="ln">每台设备<mark>限作答一次</mark></span></div></div><div class="row2"><i>🔊</i><div><span class="ln">有<mark>声音效果</mark>，建议打开声音</span></div></div></div><div class="card2"><h3><i>🔒</i>隐私与同意</h3><div class="row2"><i>✔️</i><div><span class="ln">自愿参与，可随时退出</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">不收集姓名和学号</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">信息仅用于学术研究，并予以保密</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">点“提交”后研究者才会收到</span></div></div></div><p class="intro-note hide" id="contact"></p><label class="agree"><input type="checkbox" id="agree"><span><span class="ln">我已阅读并理解以上说明，自愿参与本次调查</span></span></label><button class="btn" id="agreeGo" disabled>下一步 ▶</button></section>
 <section id="info" class="hide"><h2>基本信息</h2><p class="intro-note"><span class="ln">请如实填写，仅用于统计分析。</span></p><div id="infoList"></div><div class="nav"><button class="btn back" id="infoBack">◀ 上一步</button><button class="btn" id="infoBtn" disabled></button></div></section>
 <section id="pre" class="hide"><h2>第一部分　学习投入量表</h2><p class="intro-note"><span class="ln">请根据<b>过去一个月</b>的学习情况，选出每种感受出现的频率。</span></p><div id="preList"></div><div class="nav"><button class="btn back" id="preBack">◀ 上一步</button><button class="btn" id="preBtn" disabled></button></div></section>
-<section id="guide" class="hide"><div class="game"><div class="gtag">第二部分 · 情境题</div><h2>规则</h2><p class="mission"><span class="ln">你就是这只猫猫！</span><span class="ln">请代入自己，经历 9 个场景。</span></p><div class="rule"><i>1</i><div><b>行动</b><span class="ln">点击按钮</span><span class="ln">点击“跳过”可快进</span><span class="ln">点击“重播”可再看一次</span></div></div><div class="rule"><i>2</i><div><b>能量条</b><span class="ln">回想过去一个月的类似时刻</span><span class="ln">滑动能量条选择频率</span></div></div><div class="demo"><div class="dbar"><u></u></div><div class="dlab"><b style="background:#ff8534">总是</b><b style="background:#ff9a45">十分频繁</b><b style="background:#ffb055">经常</b><b style="background:#ffc766">有时</b><b style="background:#ffdc7a">很少</b><b style="background:#ffeaa3">几乎没有过</b><b style="background:#fff6d1">从来没有</b></div></div><div class="goal"><span class="ln">🏁 最后一步</span><span class="ln">完成全部场景后点“提交”</span></div></div><div class="nav"><button class="btn back" id="guideBack">◀ 上一步</button><button class="btn" id="guideGo">开始 ▶</button></div></section>
+<section id="guide" class="hide"><div class="game"><div class="gtag">第二部分 · 情境题</div><h2>规则</h2><p class="mission"><span class="ln">请代入自己，经历 9 个场景。</span></p><div class="rule"><i>1</i><div><b>行动</b><span class="ln">点击按钮</span><span class="ln">点击“跳过”可快进</span><span class="ln">点击“重播”可再看一次</span></div></div><div class="rule"><i>2</i><div><b>能量条</b><span class="ln">回想过去一个月的类似时刻</span><span class="ln">滑动能量条选择频率</span></div></div><div class="demo"><div class="dbar"><u></u></div><div class="dlab"><b style="background:#ff8534">总是</b><b style="background:#ff9a45">十分频繁</b><b style="background:#ffb055">经常</b><b style="background:#ffc766">有时</b><b style="background:#ffdc7a">很少</b><b style="background:#ffeaa3">几乎没有过</b><b style="background:#fff6d1">从来没有</b></div></div><div class="goal"><span class="ln">🏁 最后一步</span><span class="ln">完成全部场景后点“提交”</span></div></div><div class="nav"><button class="btn back" id="guideBack">◀ 上一步</button><button class="btn" id="guideGo">开始 ▶</button></div></section>
 <section id="play" class="hide">
  <div class="top"><b id="sceneTitle"></b></div>
  <div class="stagebox" id="stage"><div class="col"><div class="view"><canvas id="cv" width="640" height="576"></canvas><button type="button" id="replay" class="replay hide">↻ 重播</button></div></div>
@@ -198,7 +199,7 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
  <div id="gbox" class="hide nav"><button class="btn back" id="backBtn">◀ 上一步</button><button class="btn" id="nextBtn" disabled>下一步 ▶</button></div>
  </section>
 <section id="end" class="hide"><p id="sendMsg" class="note hide"></p><button id="resend" class="btn hide">重新提交</button>
- <div class="center"><div class="title">作答完成</div><p class="endp"><span class="ln">感谢您的参与！</span></p><div id="codeBox"><div class="must"><div class="mh">⚠️ 还差最后一步</div><span class="ln">点下面的按钮打开飞书页面，</span><span class="ln">在飞书页面再点<b>“提交”</b></span><span class="ln red">不点“提交”，回答不会保存</span></div><button class="btn" id="copyCode">去提交 ▶</button><p class="endp" id="onceNote"></p></div></div>
+ <div class="center fin"><div class="title">作答完成</div><div id="codeBox"><button class="btn" id="copyCode">去提交 ▶</button><p class="tip">点下页的<b>提交</b></p></div></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
 </section>
 </div>
@@ -823,9 +824,8 @@ const loadDone=()=>{if(TEST)return null;try{return JSON.parse(localStorage.getIt
 const saveDone=d=>{if(TEST)return;try{localStorage.setItem(DONE_KEY,JSON.stringify(d))}catch(e){}};
 function endScreen(u,sent){stopSound();
  const b=$('copyCode');
- const label=()=>{b.textContent=sent?'没提交成功？再打开一次':'去提交 ▶';$('onceNote').innerHTML=sent?lines('已在飞书页面点过“提交”的话，/请直接关闭本页。'):''};
- label();
- b.onclick=()=>{sent=true;saveDone({u,sent});label();if(!window.open(u,'_blank'))location.href=u};
+ b.textContent='去提交 ▶';
+ b.onclick=()=>{saveDone({u,sent:true});if(!window.open(u,'_blank'))location.href=u};
 }
 function showCode(){const u=formUrl();saveDone({u,sent:false});endScreen(u,false)}
 function showIfDone(){const d=loadDone();if(!d)return false;show('end');endScreen(d.u,d.sent);return true}
