@@ -658,7 +658,9 @@ function mind(k){
  let x,y,w,h;
  {ctx.font='800 7px system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
   w=Math.round(Math.max(...ls.map(s=>ctx.measureText(s).width)))+12;h=ls.length*9+5;x=Math.round(cl(cx-w/2,3,157-w));y=y0}
- const down=ty>y;
+ const down=ty>y,ex=cl(tx+Math.sign(cx-tx)*16,x+12,x+w-12),ey=down?y+h:y;
+ /* 점 세 개와 말풍선이 한꺼번에 스르륵 */
+ if(!(k===3&&actAt!==null&&performance.now()-actAt>6900))A(q,()=>{[[.05,1],[.4,1.7],[.78,2.6]].forEach(([f,r])=>{const dx=Math.round(tx+(ex-tx)*f),dy=Math.round(ty+(ey-ty)*f);disk(dx,dy,Math.round(r)+1,O);disk(dx,dy,Math.round(r),'#fff8e7')})});
  A(q,()=>{const yy=y+(1-q)*(down?5:-5);box(x+2,yy,w-4,h,'#fff8e7');box(x,yy+2,w,h-4,'#fff8e7');R(x+2,yy+2,w-4,h-4,'#fff8e7');
   ls.forEach((s,i)=>T(s,x+w/2,yy+7.2+i*9,7,'#2a1f3d'))});
 }
