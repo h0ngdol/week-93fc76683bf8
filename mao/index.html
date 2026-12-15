@@ -212,16 +212,45 @@ const O='#2a1f3d';
 /* ---- 고양이 ---- */
 const CAT=["..oo........oo..",".obbo......obbo.","..obpbooooobpbo..".slice(0,16),"obbbbbbbbbbbbbbo","obbbbbbbbbbbbbbo","obbeebbbbbbeebbo","obbeebbbbbbeebbo","obpbbbllllbbbpbo","obbbblllllllbbbo",".obbbbbbbbbbbbo.","..oooooooooooo..","..osssssssssso..",".osssssssssssso.",".osssssssssssso.",".osssssssssssso.","..obboo..oobbo..","..oooo....oooo.."].map(r=>r.padEnd(16,'.').slice(0,16));
 const CP={o:O,b:'#f2a65a',l:'#ffe0b5',p:'#ff8fa3',e:O,s:'#3fb8a8'};
-function cat(x,y,s,m){
- spr(CAT,CP,x,y,s);const p=(i,j,c=O)=>R(x+i*s,y+j*s,s,s,c);
- const brows=()=>{p(2,4);p(3,3);p(4,3);p(13,4);p(12,3);p(11,3)};
- if(m==='worry'){brows();p(7,8);p(8,8)}
- else if(m==='sad'){brows();p(3,7,'#6ec1ff');p(3,8,'#6ec1ff');p(6,9);p(7,8);p(8,8);p(9,9)}
- else if(m==='calm'){p(6,8);p(7,9);p(8,9);p(9,8)}
- else if(m==='shock'){for(let i=2;i<=5;i++)for(let j=4;j<=6;j++){p(i,j,'#fff');p(i+8,j,'#fff')}p(3,5);p(4,5);p(11,5);p(12,5);p(7,8);p(8,8);p(7,9);p(8,9)}
- else if(m==='tired'){[3,4,11,12].forEach(i=>{p(i,5,'#f2a65a');p(i,6,'#f2a65a')});p(3,6);p(4,6);p(11,6);p(12,6);p(7,8);p(8,8);p(9,8)}
- else{p(7,8);p(8,8)}
+/* 촘촘한 도트 고양이: 도형을 작은 칸에 찍고 테두리를 자동으로 둘러요 */
+const PIX={};
+function pix(key,W,H,layers){
+ if(PIX[key])return PIX[key];
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ layers.forEach(([fn,line])=>{const m=[];for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++)m[y][x]=fn(x+.5,y+.5)||null}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(m[y][x]){g.fillStyle=m[y][x];g.fillRect(x,y,1,1)}
+   else if(line!==false&&(m[y][x-1]||m[y][x+1]||(m[y-1]&&m[y-1][x])||(m[y+1]&&m[y+1][x]))){g.fillStyle=O;g.fillRect(x,y,1,1)}}});
+ return PIX[key]=cv;
 }
+const blit=(cv,x,y,u)=>{ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(cv,Math.round(x),Math.round(y),cv.width*u,cv.height*u);ctx.restore()};
+const EL=(cx,cy,rx,ry)=>(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
+const TRI=(a,b,c)=>(x,y)=>{const s=(p,q)=>(q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0]),d=s(a,b),e=s(b,c),f=s(c,a);return (d>=0&&e>=0&&f>=0)||(d<=0&&e<=0&&f<=0)};
+const PATH=(pts,r)=>(x,y)=>pts.some(([px,py])=>(x-px)**2+(y-py)**2<=r*r);
+const bez=(p0,p1,p2,n=40)=>Array.from({length:n+1},(_,i)=>{const k=i/n,m=1-k;return [m*m*p0[0]+2*m*k*p1[0]+k*k*p2[0],m*m*p0[1]+2*m*k*p1[1]+k*k*p2[1]]});
+const FUR='#f4a95c',FUR2='#e08a45',CRM='#fff0d6',PNK='#ff94a6',SWT='#3fb8a8',SWT2='#2f9d8f';
+const paint=(...ps)=>(x,y)=>{let c=null;for(const [f,col] of ps)if(f(x,y))c=col;return c};
+/* 눈: open 초롱, big 반짝, half 졸림, happy 웃음 */
+function eyePix(g,cx,cy,e){const p=(x,y,w,hh,c=O)=>{g.fillStyle=c;g.fillRect(x,y,w,hh)};
+ if(e==='half'){p(cx-2,cy+1,5,1);p(cx-1,cy+2,3,1);return}
+ if(e==='happy'){p(cx-2,cy+1,1,1);p(cx-1,cy,3,1);p(cx+2,cy+1,1,1);return}
+ p(cx-1,cy-2,3,1);p(cx-2,cy-1,5,4);p(cx-1,cy+3,3,1);
+ p(cx-1,cy-1,2,2,'#fff');p(cx+1,cy+2,1,1,'#fff');if(e==='big'){p(cx+1,cy-1,1,1,'#fff');p(cx-1,cy+2,1,1,'#fff')}}
+function catArt(e,smile){
+ const key='f'+e+smile;if(PIX[key])return PIX[key];
+ const head=EL(16,16.5,14.4,10),ears=(x,y)=>TRI([2,15],[4,0],[15,8])(x,y)||TRI([30,15],[28,0],[17,8])(x,y);
+ const cv=pix(key,34,36,[
+  [paint([EL(11,32.5,3.6,2.8),CRM],[EL(21,32.5,3.6,2.8),CRM])],
+  [paint([(x,y)=>y>=23&&y<=32&&Math.abs(x-16)<=6+(y-23)*.35,SWT],[(x,y)=>y>=30&&y<=32&&Math.abs(x-16)<=8.6,SWT2],[(x,y)=>y>=24&&y<=26.4&&Math.abs(x-16)<=6.6,CRM])],
+  [paint([ears,FUR],[TRI([4.4,10],[5.2,3],[11,8]),PNK],[TRI([27.6,10],[26.8,3],[21,8]),PNK],[head,FUR],
+    [(x,y)=>head(x,y)&&y<11&&(Math.abs(x-16)<1||(Math.abs(Math.abs(x-16)-3.5)<1&&y<9.5)),FUR2],
+    [EL(16,21.6,7.4,4.2),CRM],[EL(5.6,21,2.4,1.3),PNK],[EL(26.4,21,2.4,1.3),PNK])]]);
+ const g=cv.getContext('2d'),p=(x,y,w=1,hh=1,c=O)=>{g.fillStyle=c;g.fillRect(x,y,w,hh)};
+ eyePix(g,9,16,e);eyePix(g,23,16,e);
+ p(15,19,2,1,'#e8607a');p(15,20,2,1);p(13,21,2,1);p(17,21,2,1);p(12,20);p(19,20);
+ if(smile){p(14,22,4,1,'#c4455a')}
+ return cv;
+}
+function cat(x,y,s,m,e){blit(catArt(e||'open',m==='calm'),x-s/2*0,y-s/4,s/2)}
 /* ---- 배경 ---- */
 function dorm(night,t){
  R(0,0,160,96,night?'#2b2350':'#f6dcc8');R(0,66,160,30,night?'#3b2f68':'#c9966a');R(0,64,160,3,night?'#1f1840':'#a9774f');
@@ -268,15 +297,7 @@ function grip(x,y,side){
 }
 const DIG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
 function digits(str,x,y,s,c){[...str].forEach((ch,k)=>[...DIG[ch]].forEach((b,i)=>{if(b==='1')R(x+k*4*s+(i%3)*s,y+((i/3)|0)*s,s,s,c)}))}
-/* 눈빛: 0 초롱초롱, 1 보통, 2 안광 없음 */
-function eyes(x,y,s,lv){
- const p=(i,j,c=O)=>R(x+i*s,y+j*s,s,s,c),B='#f2a65a';
- [2,3,4,5,10,11,12,13].forEach(i=>[4,5,6].forEach(j=>p(i,j,B)));
- if(lv===0){[2,3,4,11,12,13].forEach(i=>[4,5,6].forEach(j=>p(i,j)));[2,11].forEach(i=>{R(x+i*s,y+4*s,s*1.6,s*1.6,'#fff');R(x+(i+2)*s,y+6*s,s*.8,s*.8,'#fff')})}
- else if(lv===1){[3,4,11,12].forEach(i=>{p(i,5);p(i,6)});R(x+3*s,y+5*s,s/2,s/2,'#fff');R(x+11*s,y+5*s,s/2,s/2,'#fff')}
- else{[2,3,4,11,12,13].forEach(i=>p(i,5));[3,4,11,12].forEach(i=>p(i,6,'#6d6480'));
-  [6,7,8,9].forEach(i=>[8,9].forEach(j=>p(i,j,'#ffe0b5')));p(7,8);p(8,8)}
-}
+function eyes(x,y,s,lv){if(lv===0)cat(x,y,s,'calm','big')}
 /* ---- 그리기 도구: 논리 크기 160×144, 4배 캔버스라 글씨도 또렷해요 ---- */
 const T=(s,x,y,sz,c=O,al='center',w=800)=>{ctx.font=`${w} ${sz}px system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif`;ctx.textAlign=al;ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(s,x,y)};
 const box=(x,y,w,h,c,line=O)=>{R(x-1,y,w+2,h,line);R(x,y-1,w,h+2,line);R(x,y,w,h,c)};
@@ -286,15 +307,12 @@ const BEAR=[".oo....oo.","obbo..obbo","obboooobbo","obbbbbbbbo","obebbbbebo","ob
 const friend=(x,y,s,kind)=>kind==='bear'?spr(BEAR,{o:O,b:'#a9785a',e:O,w:'#f3dcc3'},x,y,s):spr(BUN,BUNF('#fff'),x,y,s);
 const spark=(x,y,c='#ffe27a')=>{R(x-3,y,7,1,c);R(x,y-3,1,7,c);R(x-1,y-1,3,3,'#fff')};
 /* 뒷모습 고양이 */
-const BACK=["..oo........oo..",".obbo......obbo.",".obbboooooobbbo.","obbbbbdbbdbbbbbo","obbbbbdbbdbbbbbo","obbbbbbbbbbbbbbo","obbbbbbbbbbbbbbo","obbbbbbbbbbbbbbo",".obbbbbbbbbbbbo.","..oooooooooooo..",".osssssssssssso.","osssssssssssssso","osssssssssssssso","osssssssssssssso"];
-const backCat=(x,y,s)=>spr(BACK,{o:O,b:'#f2a65a',d:'#d9874a',s:'#3fb8a8'},x,y,s);
-/* 귀 쫑긋 */
-function perk(x,y,s){[[1,1],[12,1]].forEach(([i])=>{R(x+i*s,y-s,s*3,s*2,O);R(x+(i+1)*s,y,s,s*2,'#f2a65a')})}
-/* 눈 덮어 그리기 */
-function lids(x,y,s,kind){const p=(i,j,c=O)=>R(x+i*s,y+j*s,s,s,c),B='#f2a65a';
- [2,3,4,5,10,11,12,13].forEach(i=>[4,5,6].forEach(j=>p(i,j,B)));
- if(kind==='happy'){[[3,5],[2,6],[4,6],[12,5],[11,6],[13,6]].forEach(([i,j])=>p(i,j))}
- else{[2,3,4,11,12,13].forEach(i=>p(i,5));[3,4,11,12].forEach(i=>p(i,6))}}
+const backCat=(x,y,s)=>{const head=EL(16,13,14.6,11.2),ears=(a,b)=>TRI([2,11],[5,0],[14,4])(a,b)||TRI([30,11],[27,0],[18,4])(a,b);
+ blit(pix('back',34,36,[
+  [paint([(a,b)=>b>=22&&b<=35&&Math.abs(a-16)<=7+(b-22)*.5,SWT],[(a,b)=>b>=22&&b<=24.4&&Math.abs(a-16)<=7.6,CRM])],
+  [paint([ears,FUR],[head,FUR],[(a,b)=>head(a,b)&&b<10&&(Math.abs(a-16)<1.2||(Math.abs(Math.abs(a-16)-4)<1.2&&b<8)),FUR2])]]),x,y,s/2)};
+function perk(){}
+function lids(x,y,s,kind){cat(x,y,s,'normal',kind==='happy'?'happy':'half')}
 function miniCat(cx,cy,k){ /* 표정 다섯 가지: 0 아주 안 좋음 ~ 4 아주 좋음 */
  const c=['#9db8e8','#b9c9e6','#f6d9a0','#f7bd72','#ff9f6e'][k];
  R(cx-9,cy-10,5,4,O);R(cx+4,cy-10,5,4,O);R(cx-8,cy-9,3,4,c);R(cx+5,cy-9,3,4,c);box(cx-8,cy-6,16,13,c);
@@ -307,45 +325,57 @@ function skyWin(x,y,w,h,c){box(x,y,w,h,c,'#fff');R(x+w/2-1,y,2,h,'#fff');R(x,y+h
 function shelves(){const C=['#ef476f','#6ec1ff','#ffd166','#8be0a4','#b8a6f0','#ff9aa2'];
  for(let k=0;k<2;k++){const x=6+k*38;box(x,10,32,70,'#6b4a31');for(let r=0;r<4;r++){const y=13+r*17;R(x,y+14,32,2,'#8a6340');let bx=x+2;for(let i=0;i<6&&bx<x+28;i++){const w=3+((i+r+k)%3);R(bx,y+2+(i%2),w,12-(i%2),C[(i+r*2+k)%6]);bx+=w+1}}}}
 
-/* 옆모습 고양이의 표정: mood 0 읽는 중, 1 또렷, 2 미소 */
-function sideCat(x,y,t,mood,eyeDown){
- const s=4,sw=Math.round(Math.sin(t*1.4))*4,tail=[[14,66],[9,67],[4,66],[-1,63],[-5,59],[-7,54],[-7,49],[-6+sw/3,44],[-4+sw/2,40],[-1+sw,37]];
- tail.forEach(([i,j])=>qdisk(x+i+4,y+j+4,8,O));tail.forEach(([i,j])=>qdisk(x+i+4,y+j+4,6,'#f2a65a'));
- spr(SIDE,{o:O,b:'#f2a65a',d:'#d9874a',l:'#ffe0b5',p:'#ff8fa3',s:'#3fb8a8'},x,y,s);
- const ey=eyeDown?5:4,blink=Math.floor(t*10)%38===0;
- if(blink)R(x+11*s,y+(ey+1)*s,2*s,2,O);
- else if(mood===0){R(x+11*s,y+ey*s,2*s,2*s,O);R(x+11*s,y+ey*s,3,3,'#fff')}
- else{R(x+11*s-1,y+4*s-1,2*s+2,2*s+2,O);R(x+11*s,y+4*s,4,4,'#fff');R(x+11*s+5,y+4*s+5,2,2,'#fff')}
- if(mood===2){R(x+13*s,y+9*s,3,3,O);R(x+13*s+3,y+9*s+3,7,3,O);R(x+13*s+10,y+9*s,3,3,O)}
- R(x+17*s,y+9*s,6,1,'#c98d5a');R(x+17*s,y+10*s,6,1,'#c98d5a');
+/* 옆모습 고양이: mood 0 집중, 1 또렷, 2 미소. tap 은 타자 치는 앞발 */
+function sideArt(mood,blink,sw,tap){
+ const key='s'+mood+blink+sw+tap;if(PIX[key])return PIX[key];
+ const O8=8,sh=f=>(x,y)=>f(x-O8,y);
+ const head=EL(18,17,13.4,10.2),muz=EL(28,20.6,6,4.4),ears=(x,y)=>TRI([5,15],[6,0],[17,8])(x,y)||TRI([19,8],[28,0],[31,15])(x,y);
+ const tail=PATH(bez([9,37],[-7,36],[-3+sw,19]),2.7),arm=PATH(bez([17,27],[22,34],[31,32-tap]),3);
+ const cv=pix(key,50,42,[
+  [sh(paint([tail,FUR],[(x,y)=>tail(x,y)&&y<23,CRM]))],
+  [sh(paint([(x,y)=>y>=22&&y<=42&&x>=9-(y-22)*.2&&x<=23+(y-22)*.3,SWT],[(x,y)=>y>=37&&y<=42&&x>=6&&x<=28,SWT2],[(x,y)=>y>=23&&y<=26&&x>=10&&x<=24,CRM]))],
+  [sh(paint([ears,FUR],[TRI([7,11],[7.6,3],[13.5,8]),PNK],[TRI([22.5,8],[27,3],[28.6,11]),PNK],[head,FUR],[muz,CRM],
+    [(x,y)=>head(x,y)&&x<10&&(Math.abs(y-15)<1||Math.abs(y-20)<1),FUR2],
+    [(x,y)=>head(x,y)&&y<11&&Math.abs(x-18)<1.2,FUR2],[EL(20,23,2.6,1.3),PNK]))],
+  [sh(arm),false]]);
+ const g=cv.getContext('2d');
+ /* 팔과 발 */
+ pix(key+'a',50,42,[[sh(paint([arm,SWT],[(x,y)=>arm(x,y)&&x>27,CRM],[EL(33,32-tap,4.4,3.3),FUR],[EL(35,32-tap,2.4,2.4),CRM]))]]);
+ g.drawImage(PIX[key+'a'],0,0);
+ const p=(x,y,w=1,hh=1,c=O)=>{g.fillStyle=c;g.fillRect(x+O8,y,w,hh)};
+ if(blink)p(23,17,5,1);else{g.save();g.translate(O8,0);eyePix(g,25,16,mood>0?'big':'open');g.restore()}
+ p(32,18,2,2,'#e8607a');p(31,22,1,1);p(29,23,2,1);p(28,22,1,1);if(mood===2){p(29,24,3,1,'#c4455a')}
+ p(30,21,4,1,'#d8a878');p(30,23,4,1,'#d8a878');
+ return cv;
+}
+function sideCat(x,y,t,mood,down,tap){blit(sideArt(mood,Math.floor(t*10)%38===0?1:0,Math.sin(t*1.6)>0?2:0,tap?2:0),x-16,y,2)}
+/* 옆에서 본 노트북: open 0 닫힘 ~ 1 열림 */
+function laptopSide(open){
+ const hx=132,hy=111,L=46,th=(178-110*open)*Math.PI/180;
+ const seg_=(w,c,off)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(hx+off,hy-off);ctx.lineTo(hx+Math.cos(th)*L+off,hy-Math.sin(th)*L-off);ctx.stroke()};
+ if(open>.6)A(.14*(open-.6)/.4,()=>{ctx.fillStyle='#cfe8ff';ctx.beginPath();ctx.moveTo(132,108);ctx.lineTo(150,68);ctx.lineTo(100,66);ctx.lineTo(104,108);ctx.fill()});
+ seg_(6,O,0);seg_(4,'#cfcbe4',0);if(open>.4)seg_(1.6,'#bfe6ff',-1.2);
+ box(92,111,44,5,'#cfcbe4');R(96,112,34,1,'#8f89b0');
 }
 /* 01 컴퓨터 켜기 */
 function s1(t,a){
- if(a<2.3){
-  R(0,0,160,144,'#4a3b6b');shelves();skyWin(112,12,34,34,'#c96f7f');R(112,35,34,13,'#6b4a85');box(126,56,28,13,'#1d1a2e');digits('19:00',130,60,1,'#ffb37a');
-  R(0,80,160,64,'#a56f45');R(0,80,160,3,'#c48a5c');
-  const open=a<0?0:seg(a,.1,.7),h=Math.round(4+open*48),y=82-h,pick=a>=1.7;
-  box(45,y,70,h,'#2a2547');
-  if(h>44){R(48,y+3,64,h-6,'#141029');A(seg(a,.6,.9),()=>{R(48,y+3,64,h-6,'#f7f5ff');T('To-do list',80,y+10,6.5,'#2a1f3d');
-    if(pick)R(51,y+17,58,10,'#ffe27a');
-    ['阅读文献','预习专业课','复习笔记'].forEach((s,i)=>{const yy=y+22+i*10;box(54,yy-3,6,6,'#fff','#9d8ce8');T(s,65,yy,6.5,'#3b3360','left')})})}
-  box(40,82,80,6,'#cfcbe4');R(50,84,60,2,'#8f89b0');
-  backCat(48,94,4);
-  if(a>=1.3){const k=seg(a,1.3,1.7),x=132-k*40,yy=92-k*42+(a>=1.75&&a<1.95?2:0);box(x,yy,2,2,'#fff');paw(x-4,yy-2,150,166)}
-  return;
- }
- /* 옆에서 본 모습: 읽다가 점점 눈이 또렷해지고 살짝 미소 */
- const b=a-2.3,mood=b>=3.4?2:b>=2.4?1:0;
- R(0,0,160,144,'#4a3b6b');shelves();skyWin(100,12,46,36,'#c96f7f');R(100,36,46,14,'#6b4a85');
- sideCat(18,44,t,mood,mood===0);
- R(0,116,160,28,'#a56f45');R(0,116,160,3,'#c48a5c');
- /* 노트북 옆모습 */
- for(let i=0;i<24;i++){const x=128+i*.7,y=110-i*2.2;R(x-1,y-1,8,5,O)}
- for(let i=0;i<24;i++){const x=128+i*.7,y=110-i*2.2;R(x+1,y,4,3,'#cfcbe4');R(x,y,2,3,'#bfe6ff')}
- box(80,111,54,5,'#cfcbe4');R(84,112,42,1,'#8f89b0');
- A(.13,()=>{for(let i=0;i<10;i++)R(100+i*3,70-i*1.5,3,30+i*3,'#bfe6ff')});
- const tap=b>.4&&b<4&&Math.floor(t*5)%2?2:0;if(tap){R(98,108,8,3,'#ffe0b5')}
- if(mood===2)[[14,40],[100,56]].forEach(([px,py],i)=>{if((Math.floor(t*3)+i)%2)spark(px,py,'#ffd166')});
+ const room=(night)=>{R(0,0,160,144,'#4a3b6b');shelves();skyWin(100,12,46,36,'#c96f7f');R(100,36,46,14,'#6b4a85')};
+ const desk=()=>{R(0,116,160,28,'#a56f45');R(0,116,160,3,'#c48a5c')};
+ const veil=v=>A(v,()=>R(0,0,160,144,'#241c45'));
+ if(a<1.5){ /* 노트북 열기 */
+  room();sideCat(26,44,t,0,true);desk();laptopSide(a<0?0:seg(a,.1,1));veil(a<0?0:seg(a,1.15,1.5));return}
+ if(a<3.7){ /* 화면 전환: 할 일 목록 */
+  R(0,0,160,144,'#4a3b6b');box(8,8,144,108,'#2a2547');R(14,14,132,96,'#f7f5ff');R(14,14,132,18,'#7a6bb0');
+  T('To-do list',80,23,10,'#fff');const pick=a>=2.7;
+  ['阅读文献','预习专业课','复习笔记'].forEach((s,i)=>{const y=48+i*22;box(24,y-8,112,16,pick&&i===0?'#ffe27a':'#fff','#cfc9ee');box(31,y-4,8,8,'#fff','#9d8ce8');if(pick&&i===0)T('✓',35,y,9,'#2e9e62','center',900);T(s,48,y,9.5,'#2a1f3d','left')});
+  R(0,124,160,20,'#cfcbe4');for(let i=0;i<12;i++)R(10+i*12,129,9,5,'#8f89b0');
+  const k=seg(a,1.9,2.6),px=150-k*42,py=130-k*76+(a>=2.7&&a<2.9?3:0);paw(px,py,158,170);
+  veil(a<1.85?1-seg(a,1.5,1.85):seg(a,3.4,3.7));return}
+ /* 다시 옆모습: 읽다가 점점 또렷해지고 살짝 미소 */
+ const b=a-3.7,mood=b>=2.2?2:b>=1.2?1:0;
+ room();sideCat(26,44,t,mood,true);desk();laptopSide(1);
+ if(mood===2)[[22,36],[96,50]].forEach(([px,py],i)=>{if((Math.floor(t*3)+i)%2)spark(px,py,'#ffd166')});
+ veil(1-seg(a,3.7,4.05));
 }
 /* 02 연습 문제: 상관관계와 인과관계 */
 function s2(t,a){
@@ -375,7 +405,7 @@ function s3(t,a){
  const arm=(x1,y1,x2,y2,c,hc)=>{for(const [g,col] of [[1,O],[0,c]])for(let i=0;i<=16;i++)oval(Math.round(x1+(x2-x1)*i/16),Math.round(y1+(y2-y1)*i/16),2+g,2+g,col);if(hc==='#fff'){oval(x2,y2,5,5,O);oval(x2,y2,4,4,hc)}else mitt(x2,y2,1,hc)};
  const ask=!answer;
  arm(114,113,ask?100:104,ask?108:122,'#ff9f7a','#fff');arm(141,113,149,124,'#ff9f7a','#fff');
- arm(24,113,answer?11:17,answer?112-b:126,'#3fb8a8','#f2a65a');arm(68,113,answer?81:75,answer?112+b:126,'#3fb8a8','#f2a65a');
+ arm(28,124,answer?12:19,answer?118-b:130,'#3fb8a8','#f2a65a');arm(64,124,answer?80:73,answer?118+b:130,'#3fb8a8','#f2a65a');
  /* 토끼의 질문 */
  A((a<0?seg(t,.2,.6):1)*(1-seg(n,2.6,3)),()=>{bubble(40,30,116,22,126);T('最近都在学什么呀？',98,41,9)});
  /* 머릿속에 하나씩 떠올랐다가 사라져요 */
@@ -460,27 +490,19 @@ const BIRD=["..oooo..",".obbbbo.","kkebbbbo",".oyybbbo",".oyywwwoo","..oooooo.",
 function s6(t,a){
  R(0,0,160,144,'#f7e3c8');
  box(74,8,78,72,'#bfe6ff','#fff');R(112,8,2,72,'#fff');R(74,44,78,2,'#fff');R(70,81,86,4,'#8a6340');
- const cx=(t*.7)%14;[[82,20,16],[86,16,10],[124,58,16]].forEach(([x,y,w])=>R(x+cx,y,w,5,'#fff'));
- R(92,38,60,4,'#8a6340');
- [[136,20],[143,25],[139,29],[145,34],[92,32],[97,42]].forEach(([x,y],i)=>R(x,y,8,6,i%2?'#8fbf6a':'#79ad5c'));
+ const cx=(t*.7)%14;[[82,18,16],[86,14,10],[124,28,16]].forEach(([x,y,w])=>R(x+cx,y,w,5,'#fff'));
+ R(98,66,54,4,'#8a6340');
+ [[138,48],[145,53],[141,57],[147,62],[100,60]].forEach(([x,y],i)=>R(x,y,8,6,i%2?'#8fbf6a':'#79ad5c'));
  /* 새: 가만히 앉아 있어요 */
- spr(BIRD,{o:O,b:'#ffd23f',y:'#fff3d6',w:'#ffd23f',e:O,k:'#ff9f43'},102,24,2);
- spr(BIRD,{o:O,b:'#7cc4ff',y:'#fff3d6',w:'#7cc4ff',e:O,k:'#ff9f43'},120,24,2);
- const writing=a>=.4,mood=a>=5.5?2:0;
- sideCat(18,44,t*.6,mood,true);
+ spr(BIRD,{o:O,b:'#ffd23f',y:'#fff3d6',w:'#ffd23f',e:O,k:'#ff9f43'},105,52,2);
+ spr(BIRD,{o:O,b:'#7cc4ff',y:'#fff3d6',w:'#7cc4ff',e:O,k:'#ff9f43'},122,52,2);
+ const typing=a>=.3&&a<6.2,tap=typing&&Math.floor(t*5)%2;
+ sideCat(26,44,t*.6,a>=4?2:0,true,tap);
  R(0,116,160,28,'#a56f45');R(0,116,160,3,'#c48a5c');
- /* 펼쳐 세운 책 */
- box(134,88,11,28,'#fffdf6');box(146,88,10,28,'#fffdf6');for(let i=0;i<5;i++){R(136,93+i*5,7,1,'#8a84a8');R(148,93+i*5,6,1,'#8a84a8')}R(132,115,26,3,'#8a6340');
- /* 공책 */
- box(66,118,64,23,'#fffdf6');
- const k=writing?seg(a,.4,8):0;let px=100,py=123;
- [50,42,48,34].forEach((w,n)=>{const q=cl(k*4-n,0,1);if(q>0){R(73,123+n*5,w*q,1.5,'#4a4560');if(q<1){px=Math.max(92,73+w*q);py=123+n*5}else if(n===3){px=108;py=138}}});
- /* 고양이 바로 옆의 컵 */
- box(114,101,12,15,'#ff9f7a');box(127,104,3,7,'#ff9f7a');
- R(Math.floor(t)%2?117:121,94,2,4,'#fff');
- /* 앞발에 쥔 펜 */
- const wob=writing&&k<1?Math.round(Math.sin(t*9)):0,qx=88+wob,qy=102;
- for(let i=0;i<=14;i++){const f=i/14;R(Math.round(px+(qx-px)*f)-1,Math.round(py+(qy-py)*f)-1,3,3,i<2?O:i>11?'#ef476f':'#ffd166')}
+ laptopSide(1);
+ /* 고양이 바로 앞의 커피 */
+ box(52,104,14,16,'#ff9f7a');R(54,105,10,3,'#7a4a34');box(67,108,3,7,'#ff9f7a');
+ const st=Math.floor(t*1.5)%2;R(55+st*2,95,2,5,'#fff');R(61-st*2,93,2,5,'#fff');
 }
 /* 07 노트 넘겨 보기: 9월~12월, 스르르 넘어가요 */
 const NB=[['课堂笔记','#cfe6ff','9月8日'],['错题记录','#ffd0d8','10月13日'],['知识亮点','#fff0a8','11月10日'],['思维导图','#c9f0d4','12月1日'],['复习总结','#e6dcff','12月14日']];
@@ -544,14 +566,14 @@ function s8(t,a){
 /* 09 시간: 내 눈에 보이는 책상. 19:00에서 20:12까지 스르르 */
 const mix=(c1,c2,k)=>{const n=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),a=n(c1),b=n(c2);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 function s9(t,a){
- const k=a<0?0:seg(a,1,5.6),min=19*60+Math.round(k*72),writing=a>=.3&&a<5.8;
+ const k=a<0?0:seg(a,2.4,4.8),writing=a>=.3&&a<5.8;
  R(0,0,160,144,mix('#f3e4ee','#d3c9e8',k));
  skyWin(12,10,66,48,mix('#e58a80','#161233',k));
  A(1-k,()=>{R(48,20,8,8,'#ffd166')});
  A(seg(k,.55,1),()=>{R(62,18,7,7,'#ffe9b0');[[20,18],[30,44],[68,46],[44,28]].forEach(([x,y],i)=>{if((Math.floor(t*2)+i)%3)R(x,y,2,2,'#fff')})});
  /* 책상 위 시계 */
  box(90,26,60,28,'#ff7f8e');R(95,30,50,20,'#1d1a2e');R(96,22,10,4,O);R(134,22,10,4,O);R(96,55,6,4,O);R(138,55,6,4,O);
- digits(String(min/60|0)+':'+String(min%60).padStart(2,'0'),101,35,2,mix('#8be0a4','#ffb37a',k));
+ A(1-k*1.8,()=>digits('19:00',101,35,2,'#8be0a4'));A(k*1.8-.8,()=>digits('20:12',101,35,2,'#ffb37a'));
  R(0,60,160,84,'#a56f45');R(0,60,160,3,'#c48a5c');
  box(34,68,92,76,'#fffdf6');
  const n=Math.floor(2+k*30);let px=44,py=76;
@@ -562,31 +584,34 @@ function s9(t,a){
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 속마음이 뜨는 시점(초) */
-const MT=[5.7,3.9,5.9,3.4,4.4,5.8,8.8,3,5.3];
+const MT=[6.4,3.9,5.9,3.4,4.4,1.5,8.8,3,5.3];
 let mindT=null;
 function mindLater(k,delay){clearTimeout(mindT);mindT=setTimeout(()=>{mindTx=SC9[k][3];mindAt=performance.now()},delay*1000)}
 /* 마음의 소리: 그림 안 말풍선. [가운데 x, 위 y] */
-const MPOS=[[80,6],[80,111],[80,16],[80,2],[80,84],[46,8],[80,92],[80,6],[80,62]];
+const MPOS=[[108,8,96,70],[80,100,80,142],[50,28,46,65],[100,76,94,108],[80,98,80,141],[108,6,93,70],[80,98,80,142],[80,102,80,143],[80,98,80,142]];
+/* 말풍선 꼬리: 말하는 쪽을 가리켜요 */
+function tail(x,y,w,h,tx,ty){const bx=cl(tx,x+9,x+w-9),down=ty>y,by=down?y+h:y;
+ ctx.beginPath();ctx.moveTo(bx-5,by);ctx.lineTo(tx,ty);ctx.lineTo(bx+5,by);ctx.fillStyle='#fff8e7';ctx.fill();ctx.strokeStyle=O;ctx.lineWidth=1;ctx.lineJoin='round';ctx.stroke();
+ R(bx-4,down?by-1:by,8,1,'#fff8e7')}
 let mindAt=null,mindTx='';
 function mind(k){
  if(mindAt===null)return;
- const lin=cl((performance.now()-mindAt)/800,0,1),q=1-Math.pow(1-lin,3),ls=mindTx.split('/'),[cx,y0]=MPOS[k];
+ const lin=cl((performance.now()-mindAt)/800,0,1),tx0=0,q=1-Math.pow(1-lin,3),ls=mindTx.split('/'),[cx,y0]=MPOS[k];
  if(k===3){ /* 4번: 선생님 말풍선이 있던 자리 */
-  A(q,()=>{const y=76+(1-q)*6;box(46,y,108,15,'#fff8e7');R(70,y+17,4,3,O);R(71,y+18,2,1,'#fff8e7');R(67,y+21,2,2,O);T(mindTx,100,y+8,7,'#2a1f3d')});return}
+  A(q,()=>{const y=75+(1-q)*6;box(46,y,108,15,'#fff8e7');tail(46,y,108,15,96,108);T(mindTx,100,y+8,7,'#2a1f3d')});return}
  ctx.font='800 8.5px system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
- const w=Math.round(Math.max(...ls.map(s=>ctx.measureText(s).width)))+12,h=ls.length*12+7,y=y0+(1-q)*9,x=Math.round(cl(cx-w/2,3,157-w));
- A(q,()=>{box(x,y,w,h,'#fff8e7');R(x,y-1,2,2,O);R(x+w-2,y-1,2,2,O);
-  R(x+w/2-10,y+h+2,5,4,O);R(x+w/2-9,y+h+3,3,2,'#fff8e7');R(x+w/2-15,y+h+7,3,3,O);
+ const w=Math.round(Math.max(...ls.map(s=>ctx.measureText(s).width)))+12,h=ls.length*12+7,y=y0+(1-q)*7,x=Math.round(cl(cx-w/2,3,157-w));
+ A(q,()=>{box(x,y,w,h,'#fff8e7');tail(x,y,w,h,MPOS[k][2],MPOS[k][3]);
   ls.forEach((s,i)=>T(s,x+w/2,y+9.5+i*12,8.5,'#2a1f3d'))});
 }
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
 const SC9=[
- ['电脑亮起来了','晚上七点，/你在图书馆找了个空位，/面前的电脑还没开。','开机','好像有股劲儿/冒出来了。','学着学着，/你会感觉浑身都来了劲儿吗？',7],
+ ['电脑亮起来了','晚上七点，/你在图书馆找了个空位，/面前的电脑还没开。','开机','好像有股劲儿/冒出来了。','学着学着，/你会感觉浑身都来了劲儿吗？',7.8],
  ['今天的课堂练习','第二天上午，/老师在黑板上留了一道练习题。/你面前摊着一张草稿纸。','拿起笔','接下来这几步，/我也能试试。','学习或上课时，/你会觉得自己既有精神，/也有能力完成眼前的任务吗？',4.6],
  ['最近都在学什么呀？','课间，你在走廊遇到了朋友。/对方问你：/“最近都在学什么呀？”','','说到这门课，/还有件挺有意思的事……','你会对自己正在学的东西/充满热情吗？',6.6],
  ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','想一想','如果让大家直接选一张表情呢？','学到的东西/会让你冒出新的想法吗？',6.4],
  ['再躺一会儿','早上七点半，闹钟响了。/你还裹在被子里，/只露出半张脸。','关闭闹钟','还有点困……/今天第一节是什么课来着？','早上刚醒来，/你会有想去上课的念头吗？',6.2],
- ['安安静静地学一会儿','午后的自习室里，/窗外的树影落在书页上。/你翻到上次放书签的地方。','','这样静静地学一会儿，/感觉挺好。','专心学习的时候，/你会感到开心吗？',8.5],
+ ['安安静静地学一会儿','午后的自习室里，/窗外的树影落在书页上。/你翻到上次放书签的地方。','','这样静静地学一会儿，/感觉挺好。','专心学习的时候，/你会感到开心吗？',6.5],
  ['原来已经学了这么多','整理书包时，/你翻出开学时用的笔记本。/封面上还留着一个小爪印。','翻一翻','这些都是我/一点点学会的呀。','回头看看自己一路学过的东西，/你会为此感到自豪吗？',9.4],
  ['周围慢慢安静了','傍晚，图书馆里的人渐渐多了。/你接着读刚才没看完的那一页。','','这会儿，/心思全在书里了。','学习时，/你会渐渐沉浸在所学的内容里吗？',4.6],
  ['已经这个点了？','晚上七点，/你坐在窗边整理笔记。/窗外还有一丝天光。','看看时间','咦，/刚才不还是七点吗？','你会学得特别入迷，/连时间和周围的一切都忘了吗？',6.6]
@@ -618,12 +643,12 @@ const chime=(fs,gap=.09,vol=.09)=>fs.forEach((f,i)=>tone(f,.4,vol,'sine',0,i*gap
 const pop=(f=600)=>tone(f,.09,.12,'triangle',f*1.7),scratch=()=>{noise(.09,.07,4200,1.3);setTimeout(()=>noise(.11,.06,3600,1.3),120)},flip=()=>noise(.3,.3,1500,.6),step=v=>noise(.07,v,350,1.2),tick=()=>tone(1900,.03,.07,'square');
 /* 버튼을 누른 뒤 [초, 소리] — 순서는 문항 01~09 */
 const SFX=[
- [[.1,flip],[1.75,()=>pop(520)],[2.3,flip],...[2.8,3.2,3.6,4,4.4,4.8,5.2].map(t=>[t,()=>noise(.03,.2,2600,1.5)]),[5.7,()=>chime([784,988],.09,.05)]],
+ [[.1,flip],[1.5,flip],[2.7,()=>pop(520)],[3.6,flip],[6,()=>chime([784,988],.09,.05)]],
  [...[.2,.5,.8,1.6,1.9,2.2,3.2,3.5,3.8].map(t=>[t,scratch]),...[1.3,2.7].map(t=>[t,()=>chime([1319,1760],.06,.05)])],
  [[.3,()=>pop(660)],...[3.2,3.5,3.8,4.1,4.4,4.7,5].map((t,i)=>[t,()=>pop(420+i*60)])],
  [[.1,()=>tone(330,.3,.06,'triangle',440)],[3.1,()=>chime([1568,2093],.05,.09)],...[0,1,2,3,4].map(i=>[3.8+i*.32,()=>pop(500+i*90)])],
  [[.45,()=>pop(300)],[2.3,()=>chime([1318,1760],.14,.11)]],
- [.5,1.4,2.3,3.2,4.1,5,5.9,6.8,7.6].map(t=>[t,scratch]),
+ [.4,.58,.76,1.1,1.28,1.8,1.98,2.16,2.7,2.88,3.4,3.58,3.76,4.4,4.58,5.1,5.28,5.46].map(t=>[t,()=>noise(.03,.09,2400,1.6)]),
  [.1,.9+1.1,.9+3,.9+4.9,.9+6.8].map(t=>[t,()=>noise(.6,.14,1300,.6)]),
  [.3,1.4,2.5,3.6].map(t=>[t,scratch]),
  [...[.4,1.4,2.4,3.4,4.4,5.2].map(t=>[t,scratch]),...[1,2.1,3.2,4.3,5.4].map(t=>[t,()=>tone(1900,.025,.025,'square')])]
