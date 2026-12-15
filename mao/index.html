@@ -501,21 +501,20 @@ function s5(t,a){
 function s5phone(t,b){
  R(0,0,160,144,'#fff3d6');for(let i=0;i<8;i++)R((i*47)%150,(i*31)%136,16,9,'#ffe6b8');
  const F='#f2a65a',TOE='#c9773a';
- /* 폰 뒤: 손바닥과 팔 */
- const back={},put=(o,i,j,c)=>o[i+','+j]=c;
- for(let j=38;j<=72;j++)for(let i=16;i<=64;i++){
-  const palm=((i-40)/22)**2+((j-53)/11)**2<=1,arm=j>=58&&Math.abs(i-(44+(j-58)*.55))<=8;
-  if(palm)put(back,i,j,F);else if(arm)put(back,i,j,j<63?F:j<66?'#fff0d6':'#3fb8a8')}
- blocks(0,0,2,back);
- box(48,14,64,104,'#2a2547');R(52,18,56,96,'#4a4280');R(70,18,20,3,'#2a2547');
- digits('07:31',56.5,27,2.5,'#fff');T('周二',80,46,6.5,'#d9d3f5');
+ /* 한 손: 손이 전부 폰 뒤에 있고, 발가락 끝만 살짝살짝 보여요 */
+ const hand={},toes={};
+ for(let j=30;j<=72;j++)for(let i=18;i<=62;i++){
+  const e=(cx,cy,rx,ry)=>((i-cx)/rx)**2+((j-cy)/ry)**2<=1;
+  const palm=e(40,55,17,10),tip=e(55,36,5,4.2)||e(56,45,5,4.2)||e(55,54,5,4.2),thumb=e(25,49,4.5,7),arm=j>=60&&Math.abs(i-(43+(j-60)*.5))<=8;
+  if(palm||tip||thumb)hand[i+','+j]=F;else if(arm)hand[i+','+j]=j<66?F:j<69?'#fff0d6':'#3fb8a8'}
+ blocks(0,0,2,hand);
+ /* 발가락 사이 선과 콕콕 */
+ [81,99].forEach(y=>R(111,y,9,2,O));[72,90,108].forEach(y=>R(113,y-1,4,3,TOE));R(46,97,3,4,TOE);
+ box(50,12,60,102,'#2a2547');R(54,16,52,94,'#4a4280');R(70,16,20,3,'#2a2547');
+ digits('07:31',56.5,25,2.5,'#fff');T('周二',80,44,6.5,'#d9d3f5');
  const k=seg(b,.7,1.05);
- if(k>0){const y=Math.round(34+k*22);A(k,()=>{box(54,y,52,30,'#fff');box(57,y+4,7,7,'#ff9f6e','#ff9f6e');T('课程提醒',68,y+8,5.5,'#8a84a8','left');T('专业课八点上课',80,y+21,6.6,'#2a1f3d')})}
- if(b>.7&&b<2.4)T('叮咚～',134,30+Math.floor(t*3)%2,9,'#e0455f','center',900);
- /* 폰 앞: 옆에서 감싼 발가락과 엄지 */
- const toe=(x,y,w,h)=>{const c={};for(let i=0;i<w;i++)for(let j=0;j<h;j++)if(!((i===0||i===w-1)&&(j===0||j===h-1)))put(c,i,j,F);put(c,2,2,TOE);put(c,3,2,TOE);blocks(x,y,2,c)};
- [88,99,110].forEach((y,i)=>toe(106-i,y-6,7,5));
- toe(40,92,8,11);
+ if(k>0){const y=Math.round(32+k*22);A(k,()=>{box(56,y,48,30,'#fff');box(59,y+4,7,7,'#ff9f6e','#ff9f6e');T('课程提醒',70,y+8,5.5,'#8a84a8','left');T('专业课八点上课',80,y+21,6.2,'#2a1f3d')})}
+ if(b>.7&&b<2.4)T('叮咚～',136,30+Math.floor(t*3)%2,9,'#e0455f','center',900);
  const open=seg(b,0,.8),hh=Math.round(40*(1-open)+9);
  R(0,0,160,hh,'rgba(20,14,40,.55)');R(0,144-hh,160,hh,'rgba(20,14,40,.55)');
 }
