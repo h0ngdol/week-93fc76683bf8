@@ -157,6 +157,8 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
 .row2{display:flex;gap:9px;margin-top:8px}.row2>div{flex:1;min-width:0}
 .card2.warn{background:#fff6e0;border:3px solid #ffb055}
 #pre .qc{padding:20px 11px 16px;margin-bottom:18px}#pre .opts{margin-top:18px}#pre .opts button{min-height:54px}#pre .intro-note{margin-bottom:20px}
+.qbox .frame{margin:0 0 6px;font-size:13px;font-weight:800;color:#8a7bc4;white-space:nowrap}
+#play .top{display:none}
 </style>
 </head>
 <body>
@@ -168,10 +170,10 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
  <button class="btn" id="startBtn"><span class="blink">▶</span> 开始</button>
  <div class="rs hide" id="rsIntro"><p class="note">연구자 모드 · 응답 <b id="rsCount">0</b>건</p><div class="row"><button id="dlAll">전체 CSV 저장</button><button id="clearAll">비우기</button></div><p class="note" id="rsMsg"></p></div>
 </section>
-<section id="consent" class="hide"><h2>问卷说明与知情同意</h2><p class="intro-note"><span class="ln">您好！欢迎参与本次问卷调查。</span></p><div class="chips"><div><i>⏱</i>5～8分钟</div><div><i>🙈</i>不记姓名</div><div><i>✋</i>自愿参加</div></div><div class="card2 "><h3><i>🔍</i>研究目的</h3><p class="goal2"><span class="ln">了解大家对<mark>传统李克特量表</mark></span><span class="ln">和<mark>情境化量表</mark>的作答反应</span></p></div><div class="card2 "><h3><i>🗺️</i>作答流程</h3><div class="step"><i>1</i><b>基本信息</b><em>4项</em></div><div class="step"><i>2</i><b>学习投入量表</b><em>9题</em></div><div class="step"><i>3</i><b>情境化量表</b><em>9个场景</em></div><p class="sm"><span class="ln">情境化量表借助人工智能（AI）制作</span></p></div><div class="card2 warn"><h3><i>⚠️</i>注意事项</h3><div class="row2"><i>📅</i><div><span class="ln">按<mark>过去一个月</mark>的</span><span class="ln">实际情况作答</span></div></div><div class="row2"><i>⭕</i><div><span class="ln">答案<mark>没有对错</mark>之分</span></div></div><div class="row2"><i>💬</i><div><span class="ln">两部分内容相近，</span><span class="ln">按<mark>真实感受</mark>回答即可</span></div></div><div class="row2"><i>1️⃣</i><div><span class="ln">每台设备<mark>限作答一次</mark></span><span class="ln">中途请勿刷新页面</span></div></div><div class="row2"><i>🔊</i><div><span class="ln">有<mark>提示音</mark>，请留意音量</span></div></div></div><div class="card2 "><h3><i>🔒</i>隐私与同意</h3><div class="row2"><i>✔️</i><div><span class="ln">可随时关闭页面退出</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">不收集姓名和学号</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">点“提交”后，</span><span class="ln">研究者才会收到回答</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">仅用于学术研究，</span><span class="ln">结果只做整体分析</span></div></div></div><p class="intro-note hide" id="contact"></p><label class="agree"><input type="checkbox" id="agree"><span><span class="ln">我已年满18周岁，</span><span class="ln">已阅读以上内容，</span><span class="ln">自愿参加本研究。</span></span></label><button class="btn" id="agreeGo" disabled>下一步 ▶</button></section>
+<section id="consent" class="hide"><h2>问卷说明与知情同意</h2><p class="intro-note"><span class="ln">您好！欢迎参与本次问卷调查。</span></p><div class="chips"><div><i>⏱</i>5～8分钟</div><div><i>🙈</i>不记姓名</div><div><i>✋</i>自愿参加</div></div><div class="card2 "><h3><i>🔍</i>研究目的</h3><p class="goal2"><span class="ln">了解大家对<mark>传统李克特量表</mark></span><span class="ln">和<mark>情境化量表</mark>的作答反应</span></p></div><div class="card2 "><h3><i>🗺️</i>作答流程</h3><div class="step"><i>1</i><b>基本信息</b><em>4项</em></div><div class="step"><i>2</i><b>学习投入量表</b><em>9题</em></div><div class="step"><i>3</i><b>情境化量表</b><em>9个场景</em></div><p class="sm"><span class="ln">情境化量表借助人工智能（AI）制作</span></p></div><div class="card2 warn"><h3><i>⚠️</i>注意事项</h3><div class="row2"><i>📅</i><div><span class="ln">按<mark>过去一个月</mark>的实际情况作答</span></div></div><div class="row2"><i>⭕</i><div><span class="ln">答案<mark>没有对错</mark>之分</span></div></div><div class="row2"><i>💬</i><div><span class="ln">两部分相近，按<mark>真实感受</mark>回答</span></div></div><div class="row2"><i>1️⃣</i><div><span class="ln">每台设备<mark>限作答一次</mark></span></div></div><div class="row2"><i>🔄</i><div><span class="ln">请勿中途刷新页面</span></div></div><div class="row2"><i>🔊</i><div><span class="ln">有<mark>提示音</mark>，请留意音量</span></div></div></div><div class="card2 "><h3><i>🔒</i>隐私与同意</h3><div class="row2"><i>✔️</i><div><span class="ln">可随时关闭页面退出</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">不收集姓名和学号</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">点“提交”后研究者才会收到</span></div></div><div class="row2"><i>✔️</i><div><span class="ln">仅用于学术研究和整体分析</span></div></div></div><p class="intro-note hide" id="contact"></p><label class="agree"><input type="checkbox" id="agree"><span><span class="ln">我已满18周岁，同意参加本研究</span></span></label><button class="btn" id="agreeGo" disabled>下一步 ▶</button></section>
 <section id="info" class="hide"><h2>基本信息</h2><p class="intro-note"><span class="ln">请如实填写，仅用于统计分析。</span></p><div id="infoList"></div><div class="nav"><button class="btn back" id="infoBack">◀ 上一步</button><button class="btn" id="infoBtn" disabled></button></div></section>
 <section id="pre" class="hide"><h2>第一部分　学习投入量表</h2><p class="intro-note"><span class="ln">请根据<b>过去一个月</b>的学习情况，</span><span class="ln">选出每种感受出现的频率。</span></p><div id="preList"></div><div class="nav"><button class="btn back" id="preBack">◀ 上一步</button><button class="btn" id="preBtn" disabled></button></div></section>
-<section id="guide" class="hide"><div class="game"><div class="gtag">第二部分 · 情境化量表</div><h2>游戏规则</h2><p class="mission"><span class="ln">任务：陪猫猫闯过 9 个场景</span></p><div class="rule"><i>1</i><div><b>行动</b><span class="ln">按下画面下方的按钮，</span><span class="ln">看看会发生什么。</span><span class="ln">不想等可以点“跳过”。</span></div></div><div class="rule"><i>2</i><div><b>心声</b><span class="ln">看看猫猫在想什么，</span><span class="ln">再点“下一步”。</span></div></div><div class="rule"><i>3</i><div><b>能量条</b><span class="ln">回想过去一个月，</span><span class="ln">上下滑动能量条，</span><span class="ln">选出这种感受的频率。</span></div></div><div class="demo"><div class="dbar"><u></u></div><div class="dlab"><b style="background:#ff8534">总是</b><b style="background:#ff9a45">十分频繁</b><b style="background:#ffb055">经常</b><b style="background:#ffc766">有时</b><b style="background:#ffdc7a">很少</b><b style="background:#ffeaa3">几乎没有过</b><b style="background:#fff6d1">从来没有</b></div></div><div class="goal"><span class="ln">🏁 通关条件</span><span class="ln">完成全部场景后点“提交”</span></div></div><div class="nav"><button class="btn back" id="guideBack">◀ 上一步</button><button class="btn" id="guideGo">开始闯关 ▶</button></div></section>
+<section id="guide" class="hide"><div class="game"><div class="gtag">第二部分 · 情境化量表</div><h2>规则</h2><p class="mission"><span class="ln">你就是这只猫猫！</span><span class="ln">请代入自己，经历 9 个场景。</span></p><div class="rule"><i>1</i><div><b>行动</b><span class="ln">点击按钮</span><span class="ln">点击“跳过”可快进</span></div></div><div class="rule"><i>2</i><div><b>能量条</b><span class="ln">回想过去一个月的类似时刻</span><span class="ln">滑动能量条选择频率</span></div></div><div class="demo"><div class="dbar"><u></u></div><div class="dlab"><b style="background:#ff8534">总是</b><b style="background:#ff9a45">十分频繁</b><b style="background:#ffb055">经常</b><b style="background:#ffc766">有时</b><b style="background:#ffdc7a">很少</b><b style="background:#ffeaa3">几乎没有过</b><b style="background:#fff6d1">从来没有</b></div></div><div class="goal"><span class="ln">🏁 最后一步</span><span class="ln">完成全部场景后点“提交”</span></div></div><div class="nav"><button class="btn back" id="guideBack">◀ 上一步</button><button class="btn" id="guideGo">开始 ▶</button></div></section>
 <section id="play" class="hide">
  <div class="top"><b id="sceneTitle"></b></div>
  <div class="stagebox" id="stage"><div class="col"><div class="view"><canvas id="cv" width="640" height="576"></canvas></div></div>
@@ -179,7 +181,7 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
  <div id="dlg" class="dlg hide"><span id="who" class="who"></span><div id="txt"></div><span class="arrow">▼</span></div>
  <button class="btn hide" id="act"></button>
  <button class="btn back hide" id="skip">跳过动画 ⏩</button>
- <div id="qbox" class="qbox hide"><div id="qtext"></div><span class="lv" id="chip"></span></div>
+ <div id="qbox" class="qbox hide"><p class="frame">过去一个月里，遇到类似的时刻</p><div id="qtext"></div><span class="lv" id="chip"></span></div>
  <div id="gbox" class="hide nav"><button class="btn back" id="backBtn">◀ 上一步</button><button class="btn" id="nextBtn" disabled>下一步 ▶</button></div>
  <p id="hint" class="hint"></p>
 </section>
@@ -225,7 +227,18 @@ function dorm(night,t){
 const BUN=["..oo..oo..","..ow..ow..","..ow..ow..",".owwwwwwo.","owwwwwwwwo","owewwwwewo","owwwppwwwo",".owwwwwwo.","..oooooo.."];
 const BUNF=(c)=>({o:O,w:c,e:O,p:'#ff8fa3'});
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-function paw(x,y){R(x-1,y-1,18,30,O);R(x,y,16,28,'#f2a65a');R(x+1,y+1,14,8,'#ffe0b5');R(x+5,y+1,1,5,O);R(x+10,y+1,1,5,O)}
+/* 고양이 손: 몸(ax,ay)에서 팔이 이어지고 끝은 둥근 발. (x,y)는 예전과 같은 위치 기준 */
+const disk=(cx,cy,r,c)=>{for(let d=-r;d<=r;d++){const w=Math.round(Math.sqrt(r*r-d*d+r*.8));R(cx-w,cy+d,w*2+1,1,c)}};
+function paw(x,y,ax,ay){
+ const hx=x+8,hy=y+9;if(ax===undefined){ax=hx+(hx<80?-16:16);ay=Math.max(162,hy+40)}
+ const len=Math.hypot(hx-ax,hy-ay)||1,ux=(hx-ax)/len,uy=(hy-ay)/len,n=Math.ceil(len/2);
+ const arm=(grow,c,from)=>{for(let i=from;i<=n;i++){const k=i/n;disk(Math.round(ax+(hx-ax)*k),Math.round(ay+(hy-ay)*k),Math.round(7.5-1.5*k)+grow,c)}};
+ arm(1,O,0);disk(hx,hy,9,O);arm(0,'#f2a65a',0);disk(hx,hy,8,'#f2a65a');
+ for(let i=n*.45|0;i<n*.6;i++){const k=i/n;disk(Math.round(ax+(hx-ax)*k),Math.round(ay+(hy-ay)*k),3,'#e8954f')}
+ disk(Math.round(hx+ux*2),Math.round(hy+uy*2),5,'#ffe0b5');
+ for(const side of [-2,2])for(let t=3;t<=6;t++)R(Math.round(hx+ux*t-uy*side),Math.round(hy+uy*t+ux*side),1,1,O);
+}
+
 const DIG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
 function digits(str,x,y,s,c){[...str].forEach((ch,k)=>[...DIG[ch]].forEach((b,i)=>{if(b==='1')R(x+k*4*s+(i%3)*s,y+((i/3)|0)*s,s,s,c)}))}
 /* 눈빛: 0 초롱초롱, 1 보통, 2 안광 없음 */
@@ -278,7 +291,7 @@ function s1(t,a){
   ['预习 专业课','复习 课堂笔记','阅读 文献一篇'].forEach((s,i)=>A(seg(a,.9+i*.4,1.2+i*.4),()=>{const y=36+i*12;box(44,y-3,6,6,'#fff','#9d8ce8');T(s,55,y,7,'#3b3360','left')}))});
  R(22,79,116,11,'#cfcbe4');R(22,90,116,2,'#8f89b0');for(let i=0;i<13;i++)R(27+i*8.5,82,5,2,'#8f89b0');
  const up=a<0?0:seg(a,1.6,2.2);
- paw(27,96-up*12);paw(117,96-up*12);
+ paw(27,96-up*12,56,134);paw(117,96-up*12,104,134);
  backCat(48,88,4);
  if(a>2.3&&a<3.8){[[38,130],[122,128],[46,116]].forEach(([x,y],i)=>{const k=seg(a,2.3+i*.22,3+i*.22);if(k>0&&k<1){spark(x,y-k*10);R(x+5,y-k*14,2,2,'#ffb000')}})}
 }
@@ -336,7 +349,7 @@ function s5(t,a){
  const sh=off?0:(Math.floor(t*14)%2?1:-1);
  box(112+sh,56,40,24,'#ff7f8e');R(116+sh,60,32,16,'#1d1a2e');digits(off?'07:31':'07:30',119+sh,64,1.5,'#8be0a4');
  if(!off){R(112+sh,50,9,5,O);R(143+sh,50,9,5,O);T('铃铃铃',132,42,9,'#e0455f')}
- if(off){const k=seg(a,0,.5),b=seg(a,.6,1);const px=44+k*74-b*66,py=110-k*66+b*54;R(px-30*(1-b),py+18,30*(1-b)+4,12,'#f2a65a');paw(px,py);
+ if(off){const k=seg(a,0,.5),b=seg(a,.6,1);const px=44+k*74-b*84,py=104-k*60+b*46;paw(px,py,60,112);
   A(seg(a,1.3,1.7),()=>{box(56,100,62,40,'#2a2547');R(59,103,56,34,'#f7f5ff');T('课程提醒',87,111,7,'#8a84a8');T('八点上课',87,125,11)})}
 }
 /* 06 조용히 읽기 */
@@ -351,7 +364,7 @@ function s6(t,a){
  R(122,70,5,20,'#ef476f');
  A(.18,()=>[[34,70],[88,88],[112,74],[60,96]].forEach(([x,y],i)=>{R(x+sw*2,y+(i%2),16,9,'#3d6b45');R(x+5+sw*2,y-3,8,15,'#3d6b45')}));
  const k=a<0?0:seg(a,.4,1.8);if(k>0){R(30,97,42*k,3,'#ff9f6e')}
- paw(a<0?8:26+42*k-6,a<0?106:100);paw(132,104);
+ paw(a<0?22:26+42*k-6,a<0?104:100,48,132);paw(124,104,112,132);
  /* 책상 아래 */
  R(0,120,160,10,'#8a6340');R(0,130,160,110,'#6b5478');R(0,214,160,30,'#8a7660');
  R(10,130,8,86,'#5e4028');R(142,130,8,86,'#5e4028');
@@ -364,6 +377,7 @@ function s6(t,a){
 }
 /* 07 노트 넘겨 보기 */
 function s7(t,a){
+ if(a>0)a=a/1.7;
  R(0,0,160,144,'#d9ad82');for(let i=0;i<10;i++)R(0,i*16+6,160,1,'#c49468');
  box(108,8,44,44,'#7a6bb0');box(116,28,28,18,'#9d8ce8');R(122,4,16,6,O);
  if(a<0){box(38,42,80,92,'#ff9f7a');R(44,42,4,92,'#e8805c');box(56,54,50,18,'#fff');R(62,62,38,2,'#8a8fa3');
@@ -411,7 +425,7 @@ function s9(t,a){
  box(x,y,w,h,'#fffdf6');
  const n=a<0?2:Math.floor(2+seg(a,.2,3)*14);
  for(let i=0;i<Math.min(n,(h-10)/6|0);i++){const yy=y+6+i*Math.max(6,(h-10)/16);R(x+5,yy,(w-10)*(.55+((i*7)%5)/11),2,'#4a4560');if(i%5===4)R(x+5,yy+3,(w-10)*.3,2,'#ef476f')}
- if(zoom<.3){const wx=a<0||look?0:Math.sin(t*9)*4;paw(x+w-8+wx,y+h-24);paw(x-12,y+h-22)}
+ if(zoom<.3){const wx=a<0||look?0:Math.sin(t*9)*4;paw(x+w-8+wx,y+h-24,108,152);paw(x-12,y+h-22,52,152)}
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
@@ -422,7 +436,7 @@ const SC9=[
  ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','想一想','「如果让大家直接选/一张表情呢？」','学到的东西/会让你冒出新的想法吗？',4.2],
  ['再躺一会儿','早上七点半，闹钟响了。/你还裹在被子里，/只露出半张脸。','关闭闹钟','「还有点困……/今天第一节是什么课来着？」','早上刚醒来，/你会有想去上课的念头吗？',3],
  ['安安静静地学一会儿','午后的自习室里，/窗外的树影落在书页上。/你翻到上次放书签的地方。','开始阅读','「这样静静地读一会儿，/感觉挺好。」','专心学习的时候，/你会感到开心吗？',5],
- ['原来已经学了这么多','整理书包时，/你翻出开学时用的笔记本。/封面上还留着一个小爪印。','翻一翻','「这些，/都是一点点学会的呀。」','回头看看自己一路学过的东西，/你会为此感到自豪吗？',3.8],
+ ['原来已经学了这么多','整理书包时，/你翻出开学时用的笔记本。/封面上还留着一个小爪印。','翻一翻','「这些，/都是一点点学会的呀。」','回头看看自己一路学过的东西，/你会为此感到自豪吗？',6.6],
  ['周围慢慢安静了','傍晚，图书馆里的人渐渐多了。/你接着读刚才没看完的那一页。','继续阅读','「这会儿，/心思全在书里了。」','学习时，/你会渐渐沉浸在所学的内容里吗？',4.6],
  ['已经这个点了？','晚上七点，/你坐在窗边整理笔记。/窗外还有一丝天光。','看看时间','「咦，/刚才不还是七点吗？」','你会学得特别入迷，/连时间和周围的一切都忘了吗？',4.8]
 ];
@@ -454,17 +468,17 @@ function setScene(n){
 const hint=t=>{$('hint').textContent=t};
 function runScene(n){
  setScene(n);const k=sceneI,s=SC9[k],b=$('act'),sk=$('skip');
- b.textContent=s[2];b.classList.remove('hide');hint('👆 点按钮，看看会发生什么');
+ b.textContent=s[2];b.classList.remove('hide');hint('点击按钮');
  if(k===4)startAlarm();
  b.onclick=()=>{
-  b.classList.add('hide');sk.classList.remove('hide');hint('动画播放中… 想快一点可以点“跳过”');stopSound();audio();actAt=performance.now();
+  b.classList.add('hide');sk.classList.remove('hide');hint('点击“跳过”可快进');stopSound();audio();actAt=performance.now();
   if(k===5)timer=setTimeout(()=>{startPurr();timer=setTimeout(think,(s[5]-3)*1000+400)},3000);
   else timer=setTimeout(think,s[5]*1000);
  };
  sk.onclick=()=>{clearTimeout(timer);stopSound();actAt=performance.now()-12000;think()};
  function think(){
-  sk.classList.add('hide');say('心声',s[3],'mind');
-  b.textContent='下一步 ▶';b.classList.remove('hide');hint('👆 看完心声，点“下一步”');
+  sk.classList.add('hide');say('心声',s[3].replace(/\//g,''),'mind');
+  b.textContent='下一步 ▶';b.classList.remove('hide');hint('点击“下一步”');
   b.onclick=()=>gaugePhase(n);
  }
 }
@@ -487,7 +501,7 @@ $('gauge').addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowUp'||k==='A
 (function(){const tk=$('gtrack');for(let i=0;i<7;i++){const d=document.createElement('i');d.className='tick';d.style.bottom=(i/6*100)+'%';tk.appendChild(d)}})();
 function gaugePhase(n){
  const k=S.ord[n],s=SC9[k];
- $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');hint('滑动能量条后，点“下一步”');$('qbox').classList.remove('hide');$('qtext').innerHTML=lines(s[4]);fitLn($('qtext'));
+ $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');hint('滑动能量条，点击“下一步”');$('qbox').classList.remove('hide');$('qtext').innerHTML=lines(s[4]);fitLn($('qtext'));
  gv=0;gTouched=false;gMoves=0;drag=false;if(S.val[k]!==''){gv=S.val[k];gTouched=true}upd();gT=performance.now();
  $('gauge').classList.remove('off');$('gbox').classList.remove('hide');$('backBtn').style.visibility='visible';
  const keep=()=>{S.rt[k]=(S.rt[k]||0)+Math.round(performance.now()-gT);S.mv[k]=(S.mv[k]||0)+gMoves;if(gTouched){S.val[k]=gv;if(S.first[k]==='')S.first[k]=gv}$('gauge').classList.add('off')};
