@@ -213,45 +213,16 @@ const O='#2a1f3d';
 /* ---- 고양이 ---- */
 const CAT=["..oo........oo..",".obbo......obbo.","..obpbooooobpbo..".slice(0,16),"obbbbbbbbbbbbbbo","obbbbbbbbbbbbbbo","obbeebbbbbbeebbo","obbeebbbbbbeebbo","obpbbbllllbbbpbo","obbbblllllllbbbo",".obbbbbbbbbbbbo.","..oooooooooooo..","..osssssssssso..",".osssssssssssso.",".osssssssssssso.",".osssssssssssso.","..obboo..oobbo..","..oooo....oooo.."].map(r=>r.padEnd(16,'.').slice(0,16));
 const CP={o:O,b:'#f2a65a',l:'#ffe0b5',p:'#ff8fa3',e:O,s:'#3fb8a8'};
-/* 촘촘한 도트 고양이: 도형을 작은 칸에 찍고 테두리를 자동으로 둘러요 */
-const PIX={};
-function pix(key,W,H,layers){
- if(PIX[key])return PIX[key];
- const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
- layers.forEach(([fn,line])=>{const m=[];for(let y=0;y<H;y++){m[y]=[];for(let x=0;x<W;x++)m[y][x]=fn(x+.5,y+.5)||null}
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(m[y][x]){g.fillStyle=m[y][x];g.fillRect(x,y,1,1)}
-   else if(line!==false&&(m[y][x-1]||m[y][x+1]||(m[y-1]&&m[y-1][x])||(m[y+1]&&m[y+1][x]))){g.fillStyle=O;g.fillRect(x,y,1,1)}}});
- return PIX[key]=cv;
+function cat(x,y,s,m){
+ spr(CAT,CP,x,y,s);const p=(i,j,c=O)=>R(x+i*s,y+j*s,s,s,c);
+ const brows=()=>{p(2,4);p(3,3);p(4,3);p(13,4);p(12,3);p(11,3)};
+ if(m==='worry'){brows();p(7,8);p(8,8)}
+ else if(m==='sad'){brows();p(3,7,'#6ec1ff');p(3,8,'#6ec1ff');p(6,9);p(7,8);p(8,8);p(9,9)}
+ else if(m==='calm'){p(6,8);p(7,9);p(8,9);p(9,8)}
+ else if(m==='shock'){for(let i=2;i<=5;i++)for(let j=4;j<=6;j++){p(i,j,'#fff');p(i+8,j,'#fff')}p(3,5);p(4,5);p(11,5);p(12,5);p(7,8);p(8,8);p(7,9);p(8,9)}
+ else if(m==='tired'){[3,4,11,12].forEach(i=>{p(i,5,'#f2a65a');p(i,6,'#f2a65a')});p(3,6);p(4,6);p(11,6);p(12,6);p(7,8);p(8,8);p(9,8)}
+ else{p(7,8);p(8,8)}
 }
-const blit=(cv,x,y,u)=>{ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(cv,Math.round(x),Math.round(y),cv.width*u,cv.height*u);ctx.restore()};
-const EL=(cx,cy,rx,ry)=>(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
-const TRI=(a,b,c)=>(x,y)=>{const s=(p,q)=>(q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0]),d=s(a,b),e=s(b,c),f=s(c,a);return (d>=0&&e>=0&&f>=0)||(d<=0&&e<=0&&f<=0)};
-const PATH=(pts,r)=>(x,y)=>pts.some(([px,py])=>(x-px)**2+(y-py)**2<=r*r);
-const bez=(p0,p1,p2,n=40)=>Array.from({length:n+1},(_,i)=>{const k=i/n,m=1-k;return [m*m*p0[0]+2*m*k*p1[0]+k*k*p2[0],m*m*p0[1]+2*m*k*p1[1]+k*k*p2[1]]});
-const FUR='#f4a95c',FUR2='#e08a45',CRM='#fff0d6',PNK='#ff94a6',SWT='#3fb8a8',SWT2='#2f9d8f';
-const paint=(...ps)=>(x,y)=>{let c=null;for(const [f,col] of ps)if(f(x,y))c=col;return c};
-/* 눈: open 초롱, big 반짝, half 졸림, happy 웃음 */
-function eyePix(g,cx,cy,e){const p=(x,y,w,hh,c=O)=>{g.fillStyle=c;g.fillRect(x,y,w,hh)};
- if(e==='half'){p(cx-2,cy+1,5,1);p(cx-1,cy+2,3,1);return}
- if(e==='happy'){p(cx-2,cy+1,1,1);p(cx-1,cy,3,1);p(cx+2,cy+1,1,1);return}
- p(cx-1,cy-2,3,1);p(cx-2,cy-1,5,4);p(cx-1,cy+3,3,1);
- p(cx-1,cy-1,2,2,'#fff');p(cx+1,cy+2,1,1,'#fff');if(e==='big'){p(cx+1,cy-1,1,1,'#fff');p(cx-1,cy+2,1,1,'#fff')}}
-function catArt(e,smile){
- const key='f'+e+smile;if(PIX[key])return PIX[key];
- const head=EL(16,16.5,14.4,10),ears=(x,y)=>TRI([2,15],[4,0],[15,8])(x,y)||TRI([30,15],[28,0],[17,8])(x,y);
- const cv=pix(key,34,36,[
-  [paint([EL(11,32.5,3.6,2.8),CRM],[EL(21,32.5,3.6,2.8),CRM])],
-  [paint([(x,y)=>y>=23&&y<=32&&Math.abs(x-16)<=6+(y-23)*.35,SWT],[(x,y)=>y>=30&&y<=32&&Math.abs(x-16)<=8.6,SWT2],[(x,y)=>y>=24&&y<=26.4&&Math.abs(x-16)<=6.6,CRM])],
-  [paint([ears,FUR],[TRI([4.4,10],[5.2,3],[11,8]),PNK],[TRI([27.6,10],[26.8,3],[21,8]),PNK],[head,FUR],
-    [(x,y)=>head(x,y)&&y<11&&(Math.abs(x-16)<1||(Math.abs(Math.abs(x-16)-3.5)<1&&y<9.5)),FUR2],
-    [EL(16,21.6,7.4,4.2),CRM],[EL(5.6,21,2.4,1.3),PNK],[EL(26.4,21,2.4,1.3),PNK])]]);
- const g=cv.getContext('2d'),p=(x,y,w=1,hh=1,c=O)=>{g.fillStyle=c;g.fillRect(x,y,w,hh)};
- eyePix(g,9,16,e);eyePix(g,23,16,e);
- p(15,19,2,1,'#e8607a');p(15,20,2,1);p(13,21,2,1);p(17,21,2,1);p(12,20);p(19,20);
- if(smile){p(14,22,4,1,'#c4455a')}
- return cv;
-}
-function cat(x,y,s,m,e){blit(catArt(e||'open',m==='calm'),x-s/2*0,y-s/4,s/2)}
 /* ---- 배경 ---- */
 function dorm(night,t){
  R(0,0,160,96,night?'#2b2350':'#f6dcc8');R(0,66,160,30,night?'#3b2f68':'#c9966a');R(0,64,160,3,night?'#1f1840':'#a9774f');
@@ -276,13 +247,13 @@ const disk=(cx,cy,r,c)=>{for(let d=-r;d<=r;d++){const w=Math.round(Math.sqrt(r*r
 function qdisk(cx,cy,r,c){for(let d=-r;d<r;d+=2){const w=2*Math.round(Math.sqrt(r*r-(d+1)*(d+1))/2);R(cx-w,cy+d,w*2,2,c)}}
 function oval(cx,cy,rx,ry,c){for(let d=-ry;d<=ry;d++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-d*d/(ry*ry+ry*.6))));R(cx-w,cy+d,w*2+1,1,c)}}
 const TOES=["...oo.oo.oo...","..obbobbobbo..",".obbbobbobbbo.",".obbbbbbbbbbo.","obbbbbbbbbbbbo","obbbbbbbbbbbbo","obbbbbbbbbbbbo",".obbbbbbbbbbo.","..obbbbbbbbo..","..obbbbbbbbo.."];
-function mitt(hx,hy,u=1.5,col='#f2a65a'){
+function mitt(hx,hy,u=1,col='#f2a65a'){
  const x0=Math.round(hx)-7*u,y0=Math.round(hy)-5*u;
  TOES.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){ctx.fillStyle=ch==='o'?O:col;ctx.fillRect(x0+i*u,y0+j*u,u,u)}}));
 }
 const PALM=[".oooooo.","oblblblo","obbbbbbo","obbllbbo","obllllbo",".obbbbo.","..oooo.."];
 const HP={o:O,b:'#f2a65a',l:'#ffe0b5',p:'#ff8fa3'};
-function sleeve(ax,ay,hx,hy,w=12){
+function sleeve(ax,ay,hx,hy,w=8){
  const cx=hx,cy=hy+26,N=70,pts=[];
  for(let i=0;i<=N;i++){const k=i/N,m=1-k;pts.push([m*m*ax+2*m*k*cx+k*k*hx,m*m*ay+2*m*k*cy+k*k*hy])}
  const pass=(g,col)=>pts.forEach(([x,y])=>{const d=Math.hypot(hx-x,hy-y);ctx.fillStyle=typeof col==='function'?col(d):col;ctx.fillRect(Math.round(x-w/2)-g,Math.round(y-w/2)-g,w+g*2,w+g*2)});
@@ -298,7 +269,15 @@ function grip(x,y,side){
 }
 const DIG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
 function digits(str,x,y,s,c){[...str].forEach((ch,k)=>[...DIG[ch]].forEach((b,i)=>{if(b==='1')R(x+k*4*s+(i%3)*s,y+((i/3)|0)*s,s,s,c)}))}
-function eyes(x,y,s,lv){if(lv===0)cat(x,y,s,'calm','big')}
+/* 눈빛: 0 초롱초롱, 1 보통, 2 안광 없음 */
+function eyes(x,y,s,lv){
+ const p=(i,j,c=O)=>R(x+i*s,y+j*s,s,s,c),B='#f2a65a';
+ [2,3,4,5,10,11,12,13].forEach(i=>[4,5,6].forEach(j=>p(i,j,B)));
+ if(lv===0){[2,3,4,11,12,13].forEach(i=>[4,5,6].forEach(j=>p(i,j)));[2,11].forEach(i=>{R(x+i*s,y+4*s,s*1.6,s*1.6,'#fff');R(x+(i+2)*s,y+6*s,s*.8,s*.8,'#fff')})}
+ else if(lv===1){[3,4,11,12].forEach(i=>{p(i,5);p(i,6)});R(x+3*s,y+5*s,s/2,s/2,'#fff');R(x+11*s,y+5*s,s/2,s/2,'#fff')}
+ else{[2,3,4,11,12,13].forEach(i=>p(i,5));[3,4,11,12].forEach(i=>p(i,6,'#6d6480'));
+  [6,7,8,9].forEach(i=>[8,9].forEach(j=>p(i,j,'#ffe0b5')));p(7,8);p(8,8)}
+}
 /* ---- 그리기 도구: 논리 크기 160×144, 4배 캔버스라 글씨도 또렷해요 ---- */
 const T=(s,x,y,sz,c=O,al='center',w=800)=>{ctx.font=`${w} ${sz}px system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif`;ctx.textAlign=al;ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(s,x,y)};
 const box=(x,y,w,h,c,line=O)=>{R(x-1,y,w+2,h,line);R(x,y-1,w,h+2,line);R(x,y,w,h,c)};
@@ -308,12 +287,21 @@ const BEAR=[".oo....oo.","obbo..obbo","obboooobbo","obbbbbbbbo","obebbbbebo","ob
 const friend=(x,y,s,kind)=>kind==='bear'?spr(BEAR,{o:O,b:'#a9785a',e:O,w:'#f3dcc3'},x,y,s):spr(BUN,BUNF('#fff'),x,y,s);
 const spark=(x,y,c='#ffe27a')=>{R(x-3,y,7,1,c);R(x,y-3,1,7,c);R(x-1,y-1,3,3,'#fff')};
 /* 뒷모습 고양이 */
-const backCat=(x,y,s)=>{const head=EL(16,13,14.6,11.2),ears=(a,b)=>TRI([2,11],[5,0],[14,4])(a,b)||TRI([30,11],[27,0],[18,4])(a,b);
- blit(pix('back',34,36,[
-  [paint([(a,b)=>b>=22&&b<=35&&Math.abs(a-16)<=7+(b-22)*.5,SWT],[(a,b)=>b>=22&&b<=24.4&&Math.abs(a-16)<=7.6,CRM])],
-  [paint([ears,FUR],[head,FUR],[(a,b)=>head(a,b)&&b<10&&(Math.abs(a-16)<1.2||(Math.abs(Math.abs(a-16)-4)<1.2&&b<8)),FUR2])]]),x,y,s/2)};
-function perk(){}
-function lids(x,y,s,kind){cat(x,y,s,'normal',kind==='happy'?'happy':'half')}
+const BACK=["..oo........oo..",".obbo......obbo.",".obbboooooobbbo.","obbbbbdbbdbbbbbo","obbbbbdbbdbbbbbo","obbbbbbbbbbbbbbo","obbbbbbbbbbbbbbo","obbbbbbbbbbbbbbo",".obbbbbbbbbbbbo.","..oooooooooooo..",".osssssssssssso.","osssssssssssssso","osssssssssssssso","osssssssssssssso"];
+const backCat=(x,y,s)=>spr(BACK,{o:O,b:'#f2a65a',d:'#d9874a',s:'#3fb8a8'},x,y,s);
+/* 귀 쫑긋 */
+function perk(x,y,s){[[1,1],[12,1]].forEach(([i])=>{R(x+i*s,y-s,s*3,s*2,O);R(x+(i+1)*s,y,s,s*2,'#f2a65a')})}
+/* 눈 덮어 그리기 */
+function lids(x,y,s,kind){const p=(i,j,c=O)=>R(x+i*s,y+j*s,s,s,c),B='#f2a65a';
+ [2,3,4,5,10,11,12,13].forEach(i=>[4,5,6].forEach(j=>p(i,j,B)));
+ if(kind==='happy'){[[3,5],[2,6],[4,6],[12,5],[11,6],[13,6]].forEach(([i,j])=>p(i,j))}
+ else{[2,3,4,11,12,13].forEach(i=>p(i,5));[3,4,11,12].forEach(i=>p(i,6))}}
+/* 가만히 선 고양이의 짧은 팔: 원래 고양이와 같은 도트 */
+function standArms(x,y,s){[-1,1].forEach(d=>{const x0=d<0?1:14,c={},put=(i,j,col)=>c[i+','+j]=col;
+ put(x0,11,'#3fb8a8');put(x0+d,11,'#3fb8a8');put(x0+d,12,'#3fb8a8');for(let i=0;i<=1;i++)for(let j=13;j<=14;j++)put(x0+d+d*i,j,'#f2a65a');
+ const each=f=>Object.keys(c).forEach(k=>{const [i,j]=k.split(',').map(Number);f(i,j,c[k])});
+ each((i,j)=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(!c[(i+a)+','+(j+b)])R(x+(i+a)*s,y+(j+b)*s,s,s,O)}));
+ each((i,j,col)=>R(x+i*s,y+j*s,s,s,col))})}
 function miniCat(cx,cy,k){ /* 표정 다섯 가지: 0 아주 안 좋음 ~ 4 아주 좋음 */
  const c=['#9db8e8','#b9c9e6','#f6d9a0','#f7bd72','#ff9f6e'][k];
  R(cx-9,cy-10,5,4,O);R(cx+4,cy-10,5,4,O);R(cx-8,cy-9,3,4,c);R(cx+5,cy-9,3,4,c);box(cx-8,cy-6,16,13,c);
@@ -326,30 +314,19 @@ function skyWin(x,y,w,h,c){box(x,y,w,h,c,'#fff');R(x+w/2-1,y,2,h,'#fff');R(x,y+h
 function shelves(){const C=['#ef476f','#6ec1ff','#ffd166','#8be0a4','#b8a6f0','#ff9aa2'];
  for(let k=0;k<2;k++){const x=6+k*38;box(x,10,32,70,'#6b4a31');for(let r=0;r<4;r++){const y=13+r*17;R(x,y+14,32,2,'#8a6340');let bx=x+2;for(let i=0;i<6&&bx<x+28;i++){const w=3+((i+r+k)%3);R(bx,y+2+(i%2),w,12-(i%2),C[(i+r*2+k)%6]);bx+=w+1}}}}
 
-/* 옆모습 고양이: mood 0 집중, 1 또렷, 2 미소. tap 은 타자 치는 앞발 */
-function sideArt(mood,blink,sw,tap){
- const key='s'+mood+blink+sw+tap;if(PIX[key])return PIX[key];
- const O8=8,sh=f=>(x,y)=>f(x-O8,y);
- const head=EL(18,17,13.4,10.2),muz=EL(28,20.6,6,4.4),ears=(x,y)=>TRI([5,15],[6,0],[17,8])(x,y)||TRI([19,8],[28,0],[31,15])(x,y);
- const tail=PATH(bez([9,37],[-7,36],[-3+sw,19]),2.7),arm=PATH(bez([17,27],[22,34],[31,32-tap]),3);
- const cv=pix(key,50,42,[
-  [sh(paint([tail,FUR],[(x,y)=>tail(x,y)&&y<23,CRM]))],
-  [sh(paint([(x,y)=>y>=22&&y<=42&&x>=9-(y-22)*.2&&x<=23+(y-22)*.3,SWT],[(x,y)=>y>=37&&y<=42&&x>=6&&x<=28,SWT2],[(x,y)=>y>=23&&y<=26&&x>=10&&x<=24,CRM]))],
-  [sh(paint([ears,FUR],[TRI([7,11],[7.6,3],[13.5,8]),PNK],[TRI([22.5,8],[27,3],[28.6,11]),PNK],[head,FUR],[muz,CRM],
-    [(x,y)=>head(x,y)&&x<10&&(Math.abs(y-15)<1||Math.abs(y-20)<1),FUR2],
-    [(x,y)=>head(x,y)&&y<11&&Math.abs(x-18)<1.2,FUR2],[EL(20,23,2.6,1.3),PNK]))],
-  [sh(arm),false]]);
- const g=cv.getContext('2d');
- /* 팔과 발 */
- pix(key+'a',50,42,[[sh(paint([arm,SWT],[(x,y)=>arm(x,y)&&x>27,CRM],[EL(33,32-tap,4.4,3.3),FUR],[EL(35,32-tap,2.4,2.4),CRM]))]]);
- g.drawImage(PIX[key+'a'],0,0);
- const p=(x,y,w=1,hh=1,c=O)=>{g.fillStyle=c;g.fillRect(x+O8,y,w,hh)};
- if(blink)p(23,17,5,1);else{g.save();g.translate(O8,0);eyePix(g,25,16,mood>0?'big':'open');g.restore()}
- p(32,18,2,2,'#e8607a');p(31,22,1,1);p(29,23,2,1);p(28,22,1,1);if(mood===2){p(29,24,3,1,'#c4455a')}
- p(30,21,4,1,'#d8a878');p(30,23,4,1,'#d8a878');
- return cv;
+/* 옆모습 고양이의 표정: mood 0 읽는 중, 1 또렷, 2 미소 */
+function sideCat(x,y,t,mood,eyeDown,tap){
+ const s=4,sw=Math.round(Math.sin(t*1.4))*4,tail=[[14,66],[9,67],[4,66],[-1,63],[-5,59],[-7,54],[-7,49],[-6+sw/3,44],[-4+sw/2,40],[-1+sw,37]];
+ tail.forEach(([i,j])=>qdisk(x+i+4,y+j+4,8,O));tail.forEach(([i,j])=>qdisk(x+i+4,y+j+4,6,'#f2a65a'));
+ spr(SIDE,{o:O,b:'#f2a65a',d:'#d9874a',l:'#ffe0b5',p:'#ff8fa3',s:'#3fb8a8'},x,y,s);
+ const ey=eyeDown?5:4,blink=Math.floor(t*10)%38===0;
+ if(blink)R(x+11*s,y+(ey+1)*s,2*s,2,O);
+ else if(mood===0){R(x+11*s,y+ey*s,2*s,2*s,O);R(x+11*s,y+ey*s,3,3,'#fff')}
+ else{R(x+11*s-1,y+4*s-1,2*s+2,2*s+2,O);R(x+11*s,y+4*s,4,4,'#fff');R(x+11*s+5,y+4*s+5,2,2,'#fff')}
+ if(mood===2){R(x+13*s,y+9*s,3,3,O);R(x+13*s+3,y+9*s+3,7,3,O);R(x+13*s+10,y+9*s,3,3,O)}
+ R(x+17*s,y+9*s,6,1,'#c98d5a');R(x+17*s,y+10*s,6,1,'#c98d5a');
+ box(x+36,101,28,6,'#3fb8a8');box(x+64,tap?100:102,7,6,'#f2a65a');
 }
-function sideCat(x,y,t,mood,down,tap){blit(sideArt(mood,Math.floor(t*10)%38===0?1:0,Math.sin(t*1.6)>0?2:0,tap?2:0),x-16,y,2)}
 /* 옆에서 본 노트북: open 0 닫힘 ~ 1 열림 */
 function laptopSide(open){
  const hx=132,hy=111,L=46,th=(178-110*open)*Math.PI/180;
@@ -385,15 +362,18 @@ function s2(t,a){
  friend(132,24,2,'bear');R(130,42,24,18,'#7a6bb0');R(124,40,10,2,'#8a6340');
  R(0,62,160,82,'#c9a27a');R(0,62,160,3,'#8a6340');
  box(26,68,108,74,'#fffdf6');
- const n=a<0?0:a;
+ const n=a<0?0:a-1.1;
  const line=(x,y,w,s,e)=>{const k=seg(n,s,e);if(k>0)for(let i=0;i<w*k;i+=4)R(x+i,y+((i/4)%2),3,2,'#4a4560')};
- const step=(s,y,on)=>T(s,31,y,8,on?'#2a1f3d':'#b9b3cc','left',900);
- step('① 例子',80,true);step('② 分析',95,n>=1.5);step('③ 结论',110,n>=3);
- line(62,80,52,.2,1.2);line(62,95,44,1.6,2.6);line(62,110,20,3.2,4);
- [[124,80,1.3],[124,95,2.7]].forEach(([x,y,at])=>{if(n>=at)T('✓',x,y,12,'#2e9e62','center',900)});
- let px,py;if(a<0){px=128;py=112}else if(n<1.5){px=62+52*seg(n,.2,1.2);py=80}else if(n<3){px=62+44*seg(n,1.6,2.6);py=95}else{px=62+20*seg(n,3.2,4);py=110}
+ const step=(s,y,on)=>T(s,31,y,7.5,on?'#2a1f3d':'#b9b3cc','left',900);
+ step('① 例子',75,true);step('② 分析',86,n>=1.1);step('③ 结论',97,n>=2.2);step('④ 补充',108,n>=3.3);
+ line(62,75,52,.1,.9);line(62,86,48,1.2,2);line(62,97,40,2.3,3.1);line(62,108,50,3.4,5.2);
+ [[124,75,1],[124,86,2.1],[124,97,3.2]].forEach(([x,y,at])=>{if(n>=at)T('✓',x,y,11,'#2e9e62','center',900)});
+ const q=[[n<1.1,.1,.9,52,75],[n<2.2,1.2,2,48,86],[n<3.3,2.3,3.1,40,97],[true,3.4,5.2,50,108]].find(v=>v[0]);
+ let px=62+q[3]*seg(n,q[1],q[2]),py=q[4];if(a<0){px=128;py=112}
  for(let i=0;i<17;i++)R(px+i*.9,py-2-i*1.5,3,3,i<2?O:i>14?'#ef476f':'#ffd166');
  paw(px,py-18,px+34,172);paw(8,116,2,172);
+ /* 선생님이 과제를 내 주는 말 */
+ if(a>=0)A(1-seg(a,1.3,1.7),()=>{box(30,50,94,14,'#fff');R(124,54,5,4,'#fff');T('这道题留作作业。',77,57.5,8,'#2a1f3d')});
 }
 /* 03 복도의 친구 */
 function s3(t,a){
@@ -406,7 +386,7 @@ function s3(t,a){
  const arm=(x1,y1,x2,y2,c,hc)=>{for(const [g,col] of [[1,O],[0,c]])for(let i=0;i<=16;i++)oval(Math.round(x1+(x2-x1)*i/16),Math.round(y1+(y2-y1)*i/16),2+g,2+g,col);if(hc==='#fff'){oval(x2,y2,5,5,O);oval(x2,y2,4,4,hc)}else mitt(x2,y2,1,hc)};
  const ask=!answer;
  arm(114,113,ask?100:104,ask?108:122,'#ff9f7a','#fff');arm(141,113,149,124,'#ff9f7a','#fff');
- arm(28,124,answer?12:19,answer?118-b:130,'#3fb8a8','#f2a65a');arm(64,124,answer?80:73,answer?118+b:130,'#3fb8a8','#f2a65a');
+ standArms(14,68,4);
  /* 토끼의 질문 */
  A((a<0?seg(t,.2,.6):1)*(1-seg(n,2.6,3)),()=>{bubble(40,30,116,22,126);T('最近都在学什么呀？',98,41,9)});
  /* 머릿속에 하나씩 떠올랐다가 사라져요 */
@@ -585,11 +565,11 @@ function s9(t,a){
 }
 const DRAW=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
 /* 속마음이 뜨는 시점(초) */
-const MT=[6.4,3.9,5.9,3.4,4.4,1.5,8.8,3,5.3];
+const MT=[6.4,5.2,5.9,3.4,4.4,1.5,8.8,3,5.3];
 let mindT=null;
 function mindLater(k,delay){clearTimeout(mindT);mindT=setTimeout(()=>{mindTx=SC9[k][3];mindAt=performance.now()},delay*1000)}
 /* 마음의 소리: 그림 안 말풍선. [가운데 x, 위 y] */
-const MPOS=[[108,8,96,70],[80,100,80,142],[50,28,46,65],[100,76,94,108],[80,98,80,141],[108,6,93,70],[80,98,80,142],[80,102,80,143],[80,98,80,142]];
+const MPOS=[[108,8,96,70],[80,117,80,144],[50,28,46,65],[100,76,94,108],[80,98,80,141],[108,6,93,70],[80,98,80,142],[80,102,80,143],[80,98,80,142]];
 /* 말풍선 꼬리: 말하는 쪽을 가리켜요 */
 function tail(x,y,w,h,tx,ty){const bx=cl(tx,x+9,x+w-9),down=ty>y,by=down?y+h:y;
  ctx.beginPath();ctx.moveTo(bx-5,by);ctx.lineTo(tx,ty);ctx.lineTo(bx+5,by);ctx.fillStyle='#fff8e7';ctx.fill();ctx.strokeStyle=O;ctx.lineWidth=1;ctx.lineJoin='round';ctx.stroke();
@@ -608,7 +588,7 @@ function mind(k){
 /* ---- 문서 《某一天》 문장 그대로 ('/'는 줄바꿈 위치) ---- */
 const SC9=[
  ['电脑亮起来了','晚上七点，/你在图书馆找了个空位，/面前的电脑还没开。','开机','好像有股劲儿/冒出来了。','学着学着，/你会感觉浑身都来了劲儿吗？',7.8],
- ['今天的课堂练习','第二天上午，/老师在黑板上留了一道练习题。/你面前摊着一张草稿纸。','拿起笔','接下来这几步，/我也能试试。','学习或上课时，/你会觉得自己既有精神，/也有能力完成眼前的任务吗？',4.6],
+ ['今天的课堂练习','第二天上午，/老师在黑板上留了一道练习题。/你面前摊着一张草稿纸。','拿起笔','有劲儿，接着做吧。','学习或上课时，/你会觉得自己既有精神，/也有能力完成眼前的任务吗？',6.6],
  ['最近都在学什么呀？','课间，你在走廊遇到了朋友。/对方问你：/“最近都在学什么呀？”','','说到这门课，/还有件挺有意思的事……','你会对自己正在学的东西/充满热情吗？',6.6],
  ['咦，如果这样呢？','下午的课上，老师问：/“要怎么知道大家今天的心情呢？”/屏幕上是一排从“很不开心”/到“很开心”的文字选项。','想一想','如果让大家直接选一张表情呢？','学到的东西/会让你冒出新的想法吗？',6.4],
  ['再躺一会儿','早上七点半，闹钟响了。/你还裹在被子里，/只露出半张脸。','关闭闹钟','还有点困……/今天第一节是什么课来着？','早上刚醒来，/你会有想去上课的念头吗？',6.2],
@@ -645,7 +625,7 @@ const pop=(f=600)=>tone(f,.09,.12,'triangle',f*1.7),scratch=()=>{noise(.09,.07,4
 /* 버튼을 누른 뒤 [초, 소리] — 순서는 문항 01~09 */
 const SFX=[
  [[.1,flip],[1.5,flip],[2.7,()=>pop(520)],[3.6,flip],[6,()=>chime([784,988],.09,.05)]],
- [...[.2,.5,.8,1.6,1.9,2.2,3.2,3.5,3.8].map(t=>[t,scratch]),...[1.3,2.7].map(t=>[t,()=>chime([1319,1760],.06,.05)])],
+ [...[1.3,1.6,1.9,2.4,2.7,3,3.5,3.8,4.1,4.6,4.9,5.3,5.7].map(t=>[t,scratch]),...[2.1,3.2,4.3].map(t=>[t,()=>chime([1319,1760],.06,.05)])],
  [[.3,()=>pop(660)],...[3.2,3.5,3.8,4.1,4.4,4.7,5].map((t,i)=>[t,()=>pop(420+i*60)])],
  [[.1,()=>tone(330,.3,.06,'triangle',440)],[3.1,()=>chime([1568,2093],.05,.09)],...[0,1,2,3,4].map(i=>[3.8+i*.32,()=>pop(500+i*90)])],
  [[.45,()=>pop(300)],[2.3,()=>chime([1318,1760],.14,.11)]],
