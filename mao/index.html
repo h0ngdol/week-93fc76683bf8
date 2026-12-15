@@ -520,7 +520,7 @@ let FREQ=true;
 /* ---- 흐름 ---- */
 let S,sceneI=0,actAt=null,timer=null,t0=0,raf,gv=0,gTouched=false,gMoves=0,gT=0,drag=false;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),val:Array(9).fill(''),rt:Array(9).fill(''),mv:Array(9).fill(''),u:[],first:Array(9).fill(''),back:0,ord:shuffle([0,1,2,3,4,5,6,7,8])});
+const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),start:Date.now(),skip:0,rep:0,st:Array(9).fill(0),val:Array(9).fill(''),rt:Array(9).fill(''),mv:Array(9).fill(''),u:[],first:Array(9).fill(''),back:0,ord:shuffle([0,1,2,3,4,5,6,7,8])});
 function show(id){['intro','consent','info','pre','guide','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));if(id==='consent')$(id).querySelectorAll('.ln').forEach(l=>fitLn(l.parentElement));window.scrollTo(0,0)}
 function loop(){const n=performance.now();const c=$('cv');ctx=c.getContext('2d');ctx.setTransform(4,0,0,4,0,0);const a=actAt===null?-1:(n-actAt)/1000;DRAW[sceneI]((n-t0)/1000,a);emo(sceneI,a);raf=requestAnimationFrame(loop)}
 let AC=null,alIv=null,purr=null;
@@ -559,6 +559,7 @@ function stopSound(){stopAmb();sfxT.forEach(clearTimeout);sfxT=[];if(alIv){clear
 function say(who,txt,cls){const d=$('dlg');d.className='dlg '+cls;$('who').textContent=who;$('txt').innerHTML=lines(txt);fitLn($('txt'))}
 let rpT=null;
 function replay(){
+ S.rep++;
  const k=sceneI,b=$('replay'),lead=(k===4||k===7)?1500:0;
  clearTimeout(rpT);stopSound();audio();b.classList.add('hide');actAt=performance.now()+lead;
  if(k===4)startAlarm();if(k===7)startAmb();
@@ -568,7 +569,9 @@ function replay(){
  },lead);
 }
 $('replay').onclick=replay;
+let scT=0;
 function setScene(n){
+ scT=performance.now();
  clearTimeout(rpT);$('replay').classList.add('hide');clearTimeout(timer);stopSound();sceneI=S.ord[n];actAt=null;t0=performance.now();
  $('sceneTitle').textContent=SC9[sceneI][0];
  ['dlg','act','skip','qbox','gbox'].forEach(i=>$(i).classList.add('hide'));$('gauge').classList.add('off');$('dlg').onclick=null;$('cv').onclick=null;
@@ -583,7 +586,7 @@ function runScene(n){
   playSfx(k);if(k===7)startAmb(4.3);
   timer=setTimeout(think,s[5]*1000);
  };
- sk.onclick=()=>{clearTimeout(timer);stopSound();actAt=performance.now()-12000;think()};
+ sk.onclick=()=>{S.skip++;clearTimeout(timer);stopSound();actAt=performance.now()-12000;think()};
  function think(){
   sk.classList.add('hide');$('replay').classList.remove('hide');say('心声',s[3].replace(/\//g,''),'mind');
   b.textContent='下一步 ▶';b.classList.remove('hide');
@@ -612,7 +615,7 @@ function gaugePhase(n){
  $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');$('qbox').classList.remove('hide');qFit(s[4]);clearTimeout(rpT);stopSound();$('replay').classList.remove('hide');
  gv=0;gTouched=false;gMoves=0;drag=false;if(S.val[k]!==''){gv=S.val[k];gTouched=true}upd();gT=performance.now();
  $('gauge').classList.remove('off');$('gbox').classList.remove('hide');$('backBtn').style.visibility='visible';
- const keep=()=>{S.rt[k]=(S.rt[k]||0)+Math.round(performance.now()-gT);S.mv[k]=(S.mv[k]||0)+gMoves;if(gTouched){S.val[k]=gv;if(S.first[k]==='')S.first[k]=gv}$('gauge').classList.add('off')};
+ const keep=()=>{const nw=performance.now();S.st[k]+=nw-scT;scT=nw;S.rt[k]=(S.rt[k]||0)+Math.round(performance.now()-gT);S.mv[k]=(S.mv[k]||0)+gMoves;if(gTouched){S.val[k]=gv;if(S.first[k]==='')S.first[k]=gv}$('gauge').classList.add('off')};
  $('backBtn').onclick=()=>{keep();S.back++;if(n>0)review(n-1);else show('guide')};
  $('nextBtn').onclick=()=>{if(!gTouched)return;keep();if(n+1>=9)finish();else goTo(n+1)};
 }
@@ -694,6 +697,13 @@ function formUrl(){
  for(let i=0;i<9;i++)f.push(['量表'+(i+1),x[8][i]]);
  for(let i=0;i<9;i++)f.push(['动画'+(i+1),x[2][i]]);
  f.push(['场景顺序',x[3]],['返回次数',String(+x[5].slice(1))],['动画用时秒',String(+x[6])]);
+ /* 시간 기록 (초) */
+ const two=n=>String(n).padStart(2,'0'),sd=new Date(S.start||S.t0),sec=ms=>((ms||0)/1000).toFixed(1);
+ f.push(['开始时间',`${sd.getFullYear()}-${two(sd.getMonth()+1)}-${two(sd.getDate())} ${two(sd.getHours())}:${two(sd.getMinutes())}:${two(sd.getSeconds())}`],
+  ['总用时秒',String(Math.round((Date.now()-(S.start||S.t0))/1000))],['量表用时秒',String(S.likertSec||0)],['重播次数',String(S.rep||0)],['跳过次数',String(S.skip||0)]);
+ for(let i=0;i<9;i++)f.push(['作答秒'+(i+1),sec(S.rt[i])]);
+ for(let i=0;i<9;i++)f.push(['场景秒'+(i+1),sec(S.st&&S.st[i])]);
+ for(let i=0;i<9;i++)f.push(['初选'+(i+1),String(S.first[i])]);
  const e=encodeURIComponent;
  return SUBMIT_URL+'?'+f.map(([k,v])=>'prefill_'+e(k)+'='+e(v)+'&hide_'+e(k)+'=1').join('&');
 }
