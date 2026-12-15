@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>某一天 · 猫猫故事</title>
+<title>大学生学习投入量表（UWES-S）</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{--ink:#2a1f3d;--cream:#fff4ec;--acc:#ff9f7a;--bg:#1a1433}
@@ -117,7 +117,7 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .qc input[type=text],.qc select{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #cfc9e8;font-size:16px;background:#fff;color:#1f1a3a}
 .qc .q{white-space:nowrap;overflow:hidden}.qc{padding-left:11px;padding-right:11px}.opts{display:flex;gap:4px;margin-top:9px}.opts button{flex:1;min-width:0;min-height:46px;padding:4px 2px;border:0;border-radius:10px;background:#efecfb;color:#4a3f7a;font-size:12px;font-weight:800;line-height:1.25;white-space:nowrap}
 .opts button.on{background:#ff8f6e;color:#fff}@media(max-width:360px){.opts{gap:2px}.opts button{font-size:10px;padding:4px 0}}
-.intro-note{font-size:13px;line-height:1.7;color:#ddd8f5;margin:0 0 12px}
+.intro-note{font-size:14px;line-height:1.7;color:#ddd8f5;margin:0 0 12px;text-align:center}
 .top{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px;font-weight:900;color:#fff}
 .top span{flex:none;font-size:12px;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 10px}
 #play .stagebox{grid-template-columns:minmax(0,1fr) 62px;align-items:stretch}#cv{image-rendering:auto;height:auto}
@@ -131,30 +131,51 @@ canvas{border:0;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .guidebox{background:#fff;color:#1f1a3a;border-radius:20px;padding:20px 14px;text-align:center;font-weight:800;font-size:17px;line-height:1.9;margin-top:40px}
 .scale{display:flex;flex-direction:column-reverse;gap:6px;margin:16px auto 0;width:170px}.scale b{border-radius:99px;padding:3px;font-size:14px}
 .nav .btn{white-space:nowrap;padding-left:4px;padding-right:4px;font-size:16px}#play .gauge{padding:34px 0 52px}
+#ttl{font-size:27px;line-height:1.45;letter-spacing:1px}
+section h2{font-size:19px;margin:4px 0 10px;text-align:center}
+.doc{background:#fff;color:#1f1a3a;border-radius:18px;padding:16px 16px 8px;font-size:14.5px;line-height:1.8;font-weight:600}
+.doc h3{font-size:15px;margin:16px 0 4px;color:#6a5aa8;border-top:1px solid #e6e2f5;padding-top:12px}.doc p{margin:0 0 6px}.doc ul,.doc ol{margin:0 0 6px;padding-left:20px}.doc .sm{font-size:12.5px;color:#7b7598}
+.agree{display:flex;gap:10px;align-items:center;margin-top:12px;padding:13px;border-radius:16px;background:rgba(255,255,255,.12);font-weight:800;font-size:14.5px;line-height:1.7;cursor:pointer}.agree input{flex:none;width:22px;height:22px;accent-color:#ff8f6e}.agree>span{min-width:0}
+.hint{text-align:center;font-size:13px;font-weight:700;color:#d9ccea;margin:10px 0 0;line-height:1.6}
+#skip{font-size:15px;padding:12px}#play .dlg .arrow{display:none}#play .dlg.mind{cursor:default}
+.game{background:#1d1840;border:3px solid #ffd166;border-radius:20px;padding:16px 14px;box-shadow:0 0 22px rgba(255,209,102,.25)}
+.gtag{text-align:center;font-size:12px;font-weight:800;color:#c9c0f0}.game h2{font-size:25px;color:#ffd166;letter-spacing:6px;margin:2px 0 6px}
+.mission{margin:0 0 12px;text-align:center;font-weight:900;font-size:15px}
+.rule{display:flex;gap:11px;background:rgba(255,255,255,.09);border-radius:14px;padding:11px 12px;margin-bottom:8px;font-size:14px;line-height:1.7;font-weight:700}
+.rule i{flex:none;width:26px;height:26px;border-radius:8px;background:#ff8f6e;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}.rule>div{min-width:0;flex:1}.rule b{display:block;color:#ffd166;font-size:15px}
+.demo{display:flex;gap:14px;justify-content:center;margin:12px 0}.dbar{position:relative;width:16px;border-radius:9px;background:rgba(255,255,255,.18)}
+.dbar u{position:absolute;left:-7px;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#fff;border:5px solid #ff9f6e;animation:demo 2.6s ease-in-out infinite alternate}@keyframes demo{from{top:calc(100% - 30px)}to{top:0}}
+.dlab{display:flex;flex-direction:column;gap:4px;width:130px}.dlab b{border-radius:99px;color:#1f1a3a;text-align:center;font-size:13px;line-height:1.9}
+.goal{text-align:center;border-top:2px dashed rgba(255,209,102,.5);padding-top:10px;font-weight:900;font-size:14.5px;line-height:1.8}
+#play .who{display:none}#play .dlg .arrow{display:none}#play .dlg.mind{cursor:default;text-align:center;margin-top:12px;padding:14px 12px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <section id="intro">
  <canvas id="c0" width="160" height="96"></canvas>
- <div class="title" id="ttl">某一天</div>
- <p class="sub">和猫猫过一过学习日常<br>约5分钟</p>
+ <div class="title" id="ttl"><span class="ln">大学生学习投入量表</span><span class="ln">（UWES-S）</span></div>
+ <p class="sub">问卷调查 · 约5～8分钟</p>
  <button class="btn" id="startBtn"><span class="blink">▶</span> 开始</button>
  <div class="rs hide" id="rsIntro"><p class="note">연구자 모드 · 응답 <b id="rsCount">0</b>건</p><div class="row"><button id="dlAll">전체 CSV 저장</button><button id="clearAll">비우기</button></div><p class="note" id="rsMsg"></p></div>
 </section>
-<section id="pre" class="hide"><h2>大学生学习投入量表</h2><p class="intro-note">您好！本问卷用于研究大学生学习投入情况。<br>请根据<b>过去一个月</b>的真实学习状态作答，<br>答案没有对错之分。<br>先填基本信息和 9 道题，<br>然后和猫猫过两天。</p><div id="preList"></div><button class="btn" id="preBtn" disabled></button></section>
-<section id="guide" class="hide"><div class="guidebox"><span class="ln">每幕结束时，</span><span class="ln">回想过去一个月的学习生活，</span><span class="ln">滑动刻度条，</span><span class="ln">选出这种感受出现的频率。</span><div class="scale"><b style="background:#fff6d1">从来没有</b><b style="background:#ffeaa3">几乎没有过</b><b style="background:#ffdc7a">很少</b><b style="background:#ffc766">有时</b><b style="background:#ffb055">经常</b><b style="background:#ff9a45">十分频繁</b><b style="background:#ff8534">总是</b></div></div><button class="btn" id="guideGo">开始故事 ▶</button></section>
+<section id="consent" class="hide"><h2>问卷说明与知情同意</h2><div class="doc"><p><span class="ln">您好！欢迎参与本次问卷调查。</span></p><h3>研究目的</h3><p><span class="ln">本研究关注大学生的学习投入，</span><span class="ln">了解大家对传统量表</span><span class="ln">与情境版量表的作答反应。</span></p><h3>问卷内容（约5～8分钟）</h3><ol><li><span class="ln">基本信息</span></li><li><span class="ln">第一部分：学习投入量表（9题）</span></li><li><span class="ln">第二部分：情境版量表</span><span class="ln">（9个学习情境）</span></li></ol><p class="sm"><span class="ln">情境版的故事与画面</span><span class="ln">借助人工智能（AI）工具制作。</span></p><h3>注意事项</h3><ul><li><span class="ln">请根据过去一个月的</span><span class="ln">实际学习情况作答。</span></li><li><span class="ln">答案没有对错之分。</span></li><li><span class="ln">两部分内容相近，</span><span class="ln">请按真实感受作答，</span><span class="ln">不必刻意保持一致。</span></li><li><span class="ln">请独立完成，</span><span class="ln">中途请勿刷新页面。</span></li><li><span class="ln">情境版含提示音，</span><span class="ln">请留意手机音量。</span></li></ul><h3>知情同意</h3><ul><li><span class="ln">参与完全自愿，</span><span class="ln">可随时关闭页面退出。</span></li><li><span class="ln">不收集姓名和学号。</span></li><li><span class="ln">只有点击“提交”后，</span><span class="ln">研究者才会收到您的回答。</span></li><li><span class="ln">数据仅用于学术研究，</span><span class="ln">结果只做整体分析。</span></li></ul><p class="sm hide" id="contact"></p></div><label class="agree"><input type="checkbox" id="agree"><span><span class="ln">我已年满18周岁，</span><span class="ln">已阅读以上内容，</span><span class="ln">自愿参加本研究。</span></span></label><button class="btn" id="agreeGo" disabled>下一步 ▶</button></section>
+<section id="info" class="hide"><h2>基本信息</h2><p class="intro-note"><span class="ln">请如实填写，仅用于统计分析。</span></p><div id="infoList"></div><div class="nav"><button class="btn back" id="infoBack">◀ 上一步</button><button class="btn" id="infoBtn" disabled></button></div></section>
+<section id="pre" class="hide"><h2>第一部分　学习投入量表</h2><p class="intro-note"><span class="ln">请根据<b>过去一个月</b>的学习情况，</span><span class="ln">选出每种感受出现的频率。</span></p><div id="preList"></div><div class="nav"><button class="btn back" id="preBack">◀ 上一步</button><button class="btn" id="preBtn" disabled></button></div></section>
+<section id="guide" class="hide"><div class="game"><div class="gtag">第二部分 · 情境版量表</div><h2>游戏规则</h2><p class="mission"><span class="ln">任务：陪猫猫闯过 9 个场景</span></p><div class="rule"><i>1</i><div><b>行动</b><span class="ln">按下画面下方的按钮，</span><span class="ln">看看会发生什么。</span><span class="ln">不想等可以点“跳过”。</span></div></div><div class="rule"><i>2</i><div><b>心声</b><span class="ln">看看猫猫在想什么，</span><span class="ln">再点“下一步”。</span></div></div><div class="rule"><i>3</i><div><b>能量条</b><span class="ln">回想过去一个月，</span><span class="ln">上下滑动能量条，</span><span class="ln">选出这种感受的频率。</span></div></div><div class="demo"><div class="dbar"><u></u></div><div class="dlab"><b style="background:#ff8534">总是</b><b style="background:#ff9a45">十分频繁</b><b style="background:#ffb055">经常</b><b style="background:#ffc766">有时</b><b style="background:#ffdc7a">很少</b><b style="background:#ffeaa3">几乎没有过</b><b style="background:#fff6d1">从来没有</b></div></div><div class="goal"><span class="ln">🏁 通关条件</span><span class="ln">完成全部场景后点“提交”</span></div></div><div class="nav"><button class="btn back" id="guideBack">◀ 上一步</button><button class="btn" id="guideGo">开始闯关 ▶</button></div></section>
 <section id="play" class="hide">
- <div class="top"><span id="sceneNo"></span><b id="sceneTitle"></b></div>
+ <div class="top"><b id="sceneTitle"></b></div>
  <div class="stagebox" id="stage"><div class="col"><div class="view"><canvas id="cv" width="640" height="576"></canvas></div></div>
  <div id="gauge" class="gauge off" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="6" aria-label="刻度"><em class="t">总是</em><div class="gtrack" id="gtrack"><div id="gfill"></div><div id="ghandle" class="hint"></div></div><em class="b">从来没有</em></div></div>
  <div id="dlg" class="dlg hide"><span id="who" class="who"></span><div id="txt"></div><span class="arrow">▼</span></div>
  <button class="btn hide" id="act"></button>
+ <button class="btn back hide" id="skip">跳过动画 ⏩</button>
  <div id="qbox" class="qbox hide"><div id="qtext"></div><span class="lv" id="chip"></span></div>
  <div id="gbox" class="hide nav"><button class="btn back" id="backBtn">◀ 上一步</button><button class="btn" id="nextBtn" disabled>下一步 ▶</button></div>
+ <p id="hint" class="hint"></p>
 </section>
 <section id="end" class="hide"><p id="sendMsg" class="note hide"></p><button id="resend" class="btn hide">重新提交</button>
- <div class="center"><div class="title">THE END</div><p class="sub">谢谢你陪猫猫一起学习。<br>感谢参与!</p><div id="codeBox"><p class="sub" style="margin-top:14px"><b>最后一步:点下面的按钮<br>再点“提交”</b></p><button class="btn" id="copyCode">去提交 ▶</button></div><button class="linkbtn" id="again">回到开头</button></div>
+ <div class="center"><div class="title">作答完成</div><p class="sub">感谢您的参与！</p><div id="codeBox"><p class="sub" style="margin-top:14px"><b>最后一步:点下面的按钮<br>再点“提交”</b></p><button class="btn" id="copyCode">去提交 ▶</button></div><button class="linkbtn" id="again">回到开头</button></div>
  <div class="rs hide" id="rsEnd"><p class="note">연구자 모드 · 이번 응답</p><textarea id="csv" readonly></textarea><div class="row"><button id="dl">CSV 저장</button><button id="cp">복사</button></div><p class="note" id="msg"></p></div>
 </section>
 </div>
@@ -240,6 +261,7 @@ function shelves(){const C=['#ef476f','#6ec1ff','#ffd166','#8be0a4','#b8a6f0','#
 /* 01 컴퓨터 켜기 */
 function s1(t,a){
  R(0,0,160,144,'#4a3b6b');shelves();skyWin(112,14,34,36,'#c96f7f');R(112,38,34,14,'#6b4a85');R(136,18,4,4,'#ffe9b0');
+ box(128,58,28,13,'#1d1a2e');digits('19:00',132,62,1,'#ffb37a');
  R(0,104,160,40,'#a56f45');R(0,104,160,3,'#c48a5c');
  const on=a<0?0:seg(a,.2,.9);
  box(34,10,92,66,'#2a2547');R(38,14,84,58,'#141029');
@@ -405,7 +427,7 @@ let FREQ=true;
 let S,sceneI=0,actAt=null,timer=null,t0=0,raf,gv=0,gTouched=false,gMoves=0,gT=0,drag=false;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fresh=()=>({pid:'P'+Math.random().toString(36).slice(2,8).toUpperCase(),t0:Date.now(),val:Array(9).fill(''),rt:Array(9).fill(''),mv:Array(9).fill(''),u:[],first:Array(9).fill(''),back:0,ord:shuffle([0,1,2,3,4,5,6,7,8])});
-function show(id){['intro','pre','guide','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function show(id){['intro','consent','info','pre','guide','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
 function loop(){const n=performance.now();const c=$('cv');ctx=c.getContext('2d');ctx.setTransform(4,0,0,4,0,0);DRAW[sceneI]((n-t0)/1000,actAt===null?-1:(n-actAt)/1000);raf=requestAnimationFrame(loop)}
 let AC=null,alIv=null,purr=null;
 function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
@@ -416,21 +438,26 @@ function stopSound(){if(alIv){clearInterval(alIv);alIv=null}if(purr){purr.forEac
 function say(who,txt,cls){const d=$('dlg');d.className='dlg '+cls;$('who').textContent=who;$('txt').innerHTML=lines(txt);fitLn($('txt'))}
 function setScene(n){
  clearTimeout(timer);stopSound();sceneI=S.ord[n];actAt=null;t0=performance.now();
- $('sceneNo').textContent=(n+1)+' / 9';$('sceneTitle').textContent=SC9[sceneI][0];
- ['dlg','act','qbox','gbox'].forEach(i=>$(i).classList.add('hide'));$('gauge').classList.add('off');$('dlg').onclick=null;$('cv').onclick=null;
+ $('sceneTitle').textContent=SC9[sceneI][0];
+ ['dlg','act','skip','qbox','gbox'].forEach(i=>$(i).classList.add('hide'));$('gauge').classList.add('off');$('dlg').onclick=null;$('cv').onclick=null;
  $('gfill').style.height='0%';$('ghandle').style.bottom='0%';window.scrollTo(0,0);
 }
+const hint=t=>{$('hint').textContent=t};
 function runScene(n){
- setScene(n);const k=sceneI,s=SC9[k];
- say('旁白',s[1],'nar');
- const b=$('act');b.textContent=s[2];b.classList.remove('hide');
+ setScene(n);const k=sceneI,s=SC9[k],b=$('act'),sk=$('skip');
+ b.textContent=s[2];b.classList.remove('hide');hint('👆 点按钮，看看会发生什么');
  if(k===4)startAlarm();
  b.onclick=()=>{
-  b.classList.add('hide');$('dlg').classList.add('hide');stopSound();audio();actAt=performance.now();
+  b.classList.add('hide');sk.classList.remove('hide');hint('动画播放中… 想快一点可以点“跳过”');stopSound();audio();actAt=performance.now();
   if(k===5)timer=setTimeout(()=>{startPurr();timer=setTimeout(think,(s[5]-3)*1000+400)},3000);
   else timer=setTimeout(think,s[5]*1000);
  };
- function think(){say('心声',s[3],'mind');$('dlg').onclick=$('cv').onclick=()=>{$('dlg').onclick=$('cv').onclick=null;gaugePhase(n)}}
+ sk.onclick=()=>{clearTimeout(timer);stopSound();actAt=performance.now()-12000;think()};
+ function think(){
+  sk.classList.add('hide');say('心声',s[3],'mind');
+  b.textContent='下一步 ▶';b.classList.remove('hide');hint('👆 看完心声，点“下一步”');
+  b.onclick=()=>gaugePhase(n);
+ }
 }
 /* 이미 답한 장면: 마지막 모습에서 바로 고치기 */
 function review(n){setScene(n);actAt=performance.now()-12000;gaugePhase(n)}
@@ -439,7 +466,7 @@ function goTo(n){S.val[S.ord[n]]!==''?review(n):runScene(n)}
 function upd(){
  const f=gv/6*100;$('gfill').style.height=f+'%';$('ghandle').style.bottom=f+'%';
  $('gfill').style.background=['#fff1b8','#ffe38a','#ffd166','#ffb84d','#ff9f3d','#ff8a2b','#ff7417'][gv];
- $('chip').textContent=gTouched?W[gv]:'请滑动右边的刻度条';$('chip').classList.toggle('on',gTouched);
+ $('chip').textContent=gTouched?W[gv]:'请滑动右边的能量条';$('chip').classList.toggle('on',gTouched);
  $('nextBtn').disabled=!gTouched;$('ghandle').classList.toggle('hint',!gTouched);
 }
 function gSet(i){if(i!==gv){gv=i;gMoves++}upd()}
@@ -451,7 +478,7 @@ $('gauge').addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowUp'||k==='A
 (function(){const tk=$('gtrack');for(let i=0;i<7;i++){const d=document.createElement('i');d.className='tick';d.style.bottom=(i/6*100)+'%';tk.appendChild(d)}})();
 function gaugePhase(n){
  const k=S.ord[n],s=SC9[k];
- $('dlg').classList.add('hide');$('qbox').classList.remove('hide');$('qtext').innerHTML=lines(s[4]);fitLn($('qtext'));
+ $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');hint('滑动能量条后，点“下一步”');$('qbox').classList.remove('hide');$('qtext').innerHTML=lines(s[4]);fitLn($('qtext'));
  gv=0;gTouched=false;gMoves=0;drag=false;if(S.val[k]!==''){gv=S.val[k];gTouched=true}upd();gT=performance.now();
  $('gauge').classList.remove('off');$('gbox').classList.remove('hide');$('backBtn').style.visibility='visible';
  const keep=()=>{S.rt[k]=(S.rt[k]||0)+Math.round(performance.now()-gT);S.mv[k]=(S.mv[k]||0)+gMoves;if(gTouched){S.val[k]=gv;if(S.first[k]==='')S.first[k]=gv}$('gauge').classList.add('off')};
@@ -463,22 +490,35 @@ $('guideGo').onclick=()=>{audio();show('play');cancelAnimationFrame(raf);goTo(0)
 const LQ=['在学习时，感到自己迸发出能量。','在学习或上课时，我感到精力充沛、很有能力。','我对学业富有热情。','学业给了我灵感。','早上一起床，我想要去上课。','专心学习时，我感到快乐。','我为我的学业感到自豪。','我沉浸在学习之中。','学习时，我会达到忘我的境界。'];
 const GRADE=['本科预科','本科一年级','本科二年级','本科三年级','本科四年级','本科五年级'];
 const DISC=['哲学','经济学','法学','教育学','文学','历史学','理学','工学','农学','医学','军事学','管理学','艺术学','交叉学科'];
+/* 동의 화면 아래에 표시할 연구자 정보. 비워두면 안 보여요. */
+const CONTACT='';
+if(CONTACT){$('contact').textContent='研究者联系方式：'+CONTACT;$('contact').classList.remove('hide')}
+let preAt=0;
 function buildPre(){
- S.u=Array(9).fill('');S.demo={g:'',school:'',grade:'',disc:''};const tp=Date.now();
+ S.u=Array(9).fill('');S.demo={g:'',school:'',grade:'',disc:''};S.likertSec=0;
  const sel=(k,t,a)=>`<div class="qc">${t}<select data-k="${k}"><option value="">请选择</option>${a.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('')}</select></div>`;
- $('preList').innerHTML=sel('g','您的性别',['男','女'])+'<div class="qc">学校名称<input type="text" data-k="school" maxlength="40"></div>'+sel('grade','当前年级',GRADE)+sel('disc','学科门类',DISC)+
-  LQ.map((q,i)=>`<div class="qc"><div class="q">${i+1}. ${q}</div><div class="opts">${W.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${["从来<br>没有","几乎<br>没有过","很少","有时","经常","十分<br>频繁","总是"][v]}</button>`).join('')}</div></div>`).join('');
- const check=()=>{const left=Object.values(S.demo).filter(v=>v==='').length+S.u.filter(v=>v==='').length;$('preBtn').disabled=left>0;$('preBtn').textContent=left?`还有 ${left} 项未填`:'进入猫猫故事 ▶'};
- $('preList').oninput=e=>{const k=e.target.dataset.k;if(k){S.demo[k]=e.target.value.trim();check()}};
- $('preList').onchange=$('preList').oninput;
+ $('infoList').innerHTML=sel('g','您的性别',['男','女'])+'<div class="qc">学校名称<input type="text" data-k="school" maxlength="40"></div>'+sel('grade','当前年级',GRADE)+sel('disc','学科门类',DISC);
+ $('preList').innerHTML=LQ.map((q,i)=>`<div class="qc"><div class="q">${i+1}. ${q}</div><div class="opts">${W.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${["从来<br>没有","几乎<br>没有过","很少","有时","经常","十分<br>频繁","总是"][v]}</button>`).join('')}</div></div>`).join('');
+ const check=()=>{
+  for(const [btn,left] of [['infoBtn',Object.values(S.demo).filter(v=>v==='').length],['preBtn',S.u.filter(v=>v==='').length]]){$(btn).disabled=left>0;$(btn).textContent=left?`还有 ${left} 项未填`:'下一步 ▶'}
+ };
+ $('infoList').oninput=$('infoList').onchange=e=>{const k=e.target.dataset.k;if(k){S.demo[k]=e.target.value.trim();check()}};
  $('preList').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));S.u[+b.dataset.i]=+b.dataset.v;check()};
- $('preBtn').onclick=()=>{S.likertSec=Math.round((Date.now()-tp)/1000);S.t0=Date.now();audio();show('guide')};
- check();fitQ();
+ check();
 }
+function toLikert(){show('pre');fitQ();preAt=Date.now()}
+const leaveLikert=()=>{S.likertSec+=Math.round((Date.now()-preAt)/1000)};
+$('agree').onchange=()=>{$('agreeGo').disabled=!$('agree').checked};
+$('agreeGo').onclick=()=>show('info');
+$('infoBack').onclick=()=>show('consent');
+$('infoBtn').onclick=toLikert;
+$('preBack').onclick=()=>{leaveLikert();show('info')};
+$('preBtn').onclick=()=>{leaveLikert();if(S.val.every(v=>v===''))S.t0=Date.now();audio();show('guide')};
+$('guideBack').onclick=toLikert;
 /* 문항은 항상 한 줄: 넘치면 글자를 조금씩 줄임 */
 function fitQ(){document.querySelectorAll('#preList .q').forEach(q=>{let f=16;q.style.fontSize=f+'px';while(q.scrollWidth>q.clientWidth&&f>11){f-=.5;q.style.fontSize=f+'px'}})}
 addEventListener('resize',fitQ);
-$('startBtn').onclick=()=>{S=fresh();show('pre');buildPre()};
+$('startBtn').onclick=()=>{S=fresh();buildPre();$('agree').checked=false;$('agreeGo').disabled=true;show('consent')};
 /* 시작 화면 */
 (function(){const c=$('c0');let a=performance.now();(function f(){const t=(performance.now()-a)/1000;ctx=c.getContext('2d');dorm(true,t);cat(28,44,3,Math.floor(t/2)%2?'calm':'normal');requestAnimationFrame(f)})()})();
 /* ---- 저장 ---- */
