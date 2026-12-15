@@ -157,7 +157,7 @@ section h2{font-size:19px;margin:4px 0 10px;text-align:center}
 .row2{display:flex;gap:9px;margin-top:8px}.row2>div{flex:1;min-width:0}
 .card2.warn{background:#fff6e0;border:3px solid #ffb055}
 #pre .qc{padding:16px 11px 13px;margin-bottom:13px}#pre .opts{margin-top:13px}#pre .opts button{min-height:50px}#pre .intro-note{margin-bottom:20px}
-.qbox .frame{margin:0 0 6px;font-size:13px;font-weight:800;color:#8a7bc4;white-space:nowrap}
+.qbox{padding-left:6px;padding-right:6px}.qbox .frame{margin:0 0 6px;font-size:13px;font-weight:800;color:#8a7bc4;white-space:nowrap}
 #play .top{display:none}
 </style>
 </head>
@@ -481,6 +481,15 @@ const SC9=[
 ];
 const lines=s=>s.split('/').map(x=>`<span class="ln">${x}</span>`).join('');
 /* 긴 줄은 글자를 살짝 줄여 한 줄로 유지 */
+function qFit(q){
+ const el=$('qtext'),p=q.split('/');$('qbox').classList.remove('hide');
+ el.innerHTML=lines(p.join(''));el.style.fontSize='';
+ const l=el.querySelector('.ln');let f=18;
+ while(f>14&&l.scrollWidth>l.clientWidth){f-=.5;el.style.fontSize=f+'px'}
+ if(l.scrollWidth<=l.clientWidth)return;
+ let best=null;for(let i=1;i<p.length;i++){const two=[p.slice(0,i).join(''),p.slice(i).join('')],m=Math.max(two[0].length,two[1].length);if(!best||m<best.m)best={m,two}}
+ el.innerHTML=lines(best.two.join('/'));fitLn(el);
+}
 function fitLn(el){el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);while(f>12&&[...el.querySelectorAll('.ln')].some(l=>l.scrollWidth>l.clientWidth)){f-=.5;el.style.fontSize=f+'px'}}
 const ICON9=[0,1,2,3,4,5,6,7,8];
 const W=['从来没有','几乎没有过','很少','有时','经常','十分频繁','总是'];
@@ -555,7 +564,7 @@ function goTo(n){S.val[S.ord[n]]!==''?review(n):runScene(n)}
 function upd(){
  const f=gv/6*100;$('gfill').style.height=f+'%';$('ghandle').style.bottom=f+'%';
  $('gfill').style.background=['#fff1b8','#ffe38a','#ffd166','#ffb84d','#ff9f3d','#ff8a2b','#ff7417'][gv];
- $('chip').textContent=gTouched?W[gv]:'请滑动右边的能量条';$('chip').classList.toggle('on',gTouched);
+ $('chip').textContent=gTouched?W[gv]:'请滑动右上方的能量条';$('chip').classList.toggle('on',gTouched);
  $('nextBtn').disabled=!gTouched;$('ghandle').classList.toggle('hint',!gTouched);
 }
 function gSet(i){if(i!==gv){gv=i;gMoves++}upd()}
@@ -567,7 +576,7 @@ $('gauge').addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowUp'||k==='A
 (function(){const tk=$('gtrack');for(let i=0;i<7;i++){const d=document.createElement('i');d.className='tick';d.style.bottom=(i/6*100)+'%';tk.appendChild(d)}})();
 function gaugePhase(n){
  const k=S.ord[n],s=SC9[k];
- $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');$('qbox').classList.remove('hide');$('qtext').innerHTML=lines(s[4]);fitLn($('qtext'));
+ $('dlg').classList.add('hide');$('act').classList.add('hide');$('skip').classList.add('hide');$('qbox').classList.remove('hide');qFit(s[4]);
  gv=0;gTouched=false;gMoves=0;drag=false;if(S.val[k]!==''){gv=S.val[k];gTouched=true}upd();gT=performance.now();
  $('gauge').classList.remove('off');$('gbox').classList.remove('hide');$('backBtn').style.visibility='visible';
  const keep=()=>{S.rt[k]=(S.rt[k]||0)+Math.round(performance.now()-gT);S.mv[k]=(S.mv[k]||0)+gMoves;if(gTouched){S.val[k]=gv;if(S.first[k]==='')S.first[k]=gv}$('gauge').classList.add('off')};
