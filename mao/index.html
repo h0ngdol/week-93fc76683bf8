@@ -373,8 +373,8 @@ function laptopSide(open){
  if(open>.6)A(.16*(open-.6)/.4,()=>{for(let y=68;y<108;y+=4){const k=(y-68)/40;R(92+Math.round(k*2)*2,y,Math.round((52-44*k)/2)*2,4,'#cfe8ff')}});
  const lid={},glow={};
  for(let d=0;d<=L;d+=.5)for(let w=-1.5;w<=1.5;w+=.5){
-  const i=Math.floor((hx+cs*d+sn*w)/2),j=Math.floor((hy-sn*d+cs*w)/2);lid[i+','+j]='#cfcbe4';if(open>.4&&w<=-1&&d>4&&d<L-3)glow[i+','+j]='#bfe6ff'}
- blocks(0,0,2,Object.assign(lid,glow));
+  const i=Math.floor(hx+cs*d+sn*w),j=Math.floor(hy-sn*d+cs*w);lid[i+','+j]='#cfcbe4';if(open>.4&&w<=-1&&d>4&&d<L-3)glow[i+','+j]='#bfe6ff'}
+ blocks(0,0,1,Object.assign(lid,glow));
  box(84,111,44,5,'#cfcbe4');R(88,112,34,2,'#8f89b0');
 
 }
