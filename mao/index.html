@@ -822,7 +822,8 @@ function buildPre(){
  S.u=Array(9).fill('');S.demo={g:'',school:'',grade:'',disc:''};S.likertSec=0;
  const sel=(k,t,a)=>`<div class="qc">${t}<select data-k="${k}"><option value="">请选择</option>${a.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('')}</select></div>`;
  $('infoList').innerHTML=sel('g','您的性别',['男','女'])+'<div class="qc">学校名称<input type="text" data-k="school" maxlength="40"></div>'+sel('grade','当前年级',GRADE)+sel('disc','学科门类',DISC);
- $('preList').innerHTML=LQ.map((q,i)=>`<div class="qc"><div class="q">${i+1}. ${q}</div><div class="opts">${W.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${["从来<br>没有","几乎<br>没有过","很少","有时","经常","十分<br>频繁","总是"][v]}</button>`).join('')}</div></div>`).join('');
+ S.lord=[...LQ.keys()];for(let i=8;i>0;i--){const j=Math.floor(Math.random()*(i+1));[S.lord[i],S.lord[j]]=[S.lord[j],S.lord[i]]}
+ $('preList').innerHTML=S.lord.map((i,n)=>[LQ[i],i,n]).map(([q,i,n])=>`<div class="qc"><div class="q">${n+1}. ${q}</div><div class="opts">${W.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${["从来<br>没有","几乎<br>没有过","很少","有时","经常","十分<br>频繁","总是"][v]}</button>`).join('')}</div></div>`).join('');
  const check=()=>{
   for(const [btn,left] of [['infoBtn',Object.values(S.demo).filter(v=>v==='').length],['preBtn',S.u.filter(v=>v==='').length]]){$(btn).disabled=left>0;$(btn).textContent=left?`还有 ${left} 项未填`:'下一步 ▶'}
  };
