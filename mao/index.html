@@ -502,19 +502,20 @@ function s5phone(t,b){
  R(0,0,160,144,'#fff3d6');for(let i=0;i<8;i++)R((i*47)%150,(i*31)%136,16,9,'#ffe6b8');
  const F='#f2a65a',TOE='#c9773a';
  /* 한 손: 손이 전부 폰 뒤에 있고, 발가락 끝만 살짝살짝 보여요 */
- const hand={},toes={};
- for(let j=30;j<=72;j++)for(let i=18;i<=62;i++){
+ const hand={};
+ for(let j=28;j<=72;j++)for(let i=0;i<=68;i++){
   const e=(cx,cy,rx,ry)=>((i-cx)/rx)**2+((j-cy)/ry)**2<=1;
-  const palm=e(40,55,17,10),tip=e(55,36,5,4.2)||e(56,45,5,4.2)||e(55,54,5,4.2),thumb=e(25,49,4.5,7),arm=j>=60&&Math.abs(i-(43+(j-60)*.5))<=8;
-  if(palm||tip||thumb)hand[i+','+j]=F;else if(arm)hand[i+','+j]=j<66?F:j<69?'#fff0d6':'#3fb8a8'}
+  const palm=e(39,58,20,11),tip=e(58,34,5.5,4.6)||e(59,45,5.5,4.6)||e(58,56,5.5,4.6),thumb=e(21,50,5,8);
+  /* 왼손: 팔은 왼쪽 아래로 */
+  const c=28-(j-62)*1.25,arm=j>=58&&Math.abs(i-c)<=9;
+  if(palm||tip||thumb)hand[i+','+j]=F;else if(arm)hand[i+','+j]=j<65?F:j<68?'#fff0d6':'#3fb8a8'}
  blocks(0,0,2,hand);
- /* 발가락 사이 선과 콕콕 */
- [81,99].forEach(y=>R(111,y,9,2,O));[72,90,108].forEach(y=>R(113,y-1,4,3,TOE));R(46,97,3,4,TOE);
- box(50,12,60,102,'#2a2547');R(54,16,52,94,'#4a4280');R(70,16,20,3,'#2a2547');
- digits('07:31',56.5,25,2.5,'#fff');T('周二',80,44,6.5,'#d9d3f5');
+ [77,99].forEach(y=>R(117,y,9,2,O));[68,90,112].forEach(y=>R(119,y-1,4,3,TOE));R(37,99,3,4,TOE);
+ box(44,6,72,118,'#2a2547');R(48,10,64,110,'#4a4280');R(68,10,24,4,'#2a2547');
+ digits('07:31',51.5,20,3,'#fff');T('周二',80,42,7,'#d9d3f5');
  const k=seg(b,.7,1.05);
- if(k>0){const y=Math.round(32+k*22);A(k,()=>{box(56,y,48,30,'#fff');box(59,y+4,7,7,'#ff9f6e','#ff9f6e');T('课程提醒',70,y+8,5.5,'#8a84a8','left');T('专业课八点上课',80,y+21,6.2,'#2a1f3d')})}
- if(b>.7&&b<2.4)T('叮咚～',136,30+Math.floor(t*3)%2,9,'#e0455f','center',900);
+ if(k>0){const y=Math.round(30+k*24);A(k,()=>{box(51,y,58,35,'#fff');box(54,y+4,9,9,'#ff9f6e','#ff9f6e');T('课程提醒',68,y+9.5,6.5,'#8a84a8','left');T('专业课八点上课',80,y+25,7.5,'#2a1f3d')})}
+ if(b>.7&&b<2.4)T('叮咚～',139,30+Math.floor(t*3)%2,9,'#e0455f','center',900);
  const open=seg(b,0,.8),hh=Math.round(40*(1-open)+9);
  R(0,0,160,hh,'rgba(20,14,40,.55)');R(0,144-hh,160,hh,'rgba(20,14,40,.55)');
 }
